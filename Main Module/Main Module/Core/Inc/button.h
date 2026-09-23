@@ -14,6 +14,8 @@
 /******************************************************************************
  SETTINGS
  *****************************************************************************/
+#define EXTI_CALLBACK
+
 #define DEBOUNCE_MS						50//debounce timer in ms
 #define LONG_PRESS_MS					500										//duration of a long press in ms
 #define TIMEOUT_MS						50										//timeout timer in ms

@@ -132,3 +132,44 @@ BTN_State_t button_get_state(BTN_HandleTypeDef *hbtn)
 	return state;
 }
 
+
+#ifndef EXTI_CALLBACK
+
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+
+	/********************************************
+	 * BUTTON CALLBACK
+	 ********************************************/
+    // Check what button the interrupt came from
+	for(uint8_t i = 0; i < button_count; i++)
+	{
+		BTN_HandleTypeDef *btn = pbuttonhandler[i];
+
+		if (btn->GPIO_Pin == GPIO_Pin)
+		{
+			GPIO_PinState btn_state = HAL_GPIO_ReadPin(btn->GPIO_Port, btn->GPIO_Pin);
+			uint32_t current_tick = HAL_GetTick();
+
+			//button is pressed (active low)
+			if(btn_state == GPIO_PIN_RESET)
+			{
+				btn->event = BTN_EVT_SET;
+				btn->dbs_last_tick = current_tick;
+			}
+			//button is released
+			else
+			{
+				btn->event = BTN_EVT_RESET;
+				btn->dbr_last_tick = current_tick;
+				btn->timeout_last_tick = current_tick;
+			}
+
+
+			break;
+		}
+	}
+}
+
+#endif

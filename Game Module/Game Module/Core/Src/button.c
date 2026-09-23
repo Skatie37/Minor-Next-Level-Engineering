@@ -129,10 +129,17 @@ BTN_State_t button_get_state(BTN_HandleTypeDef *hbtn)
 	return state;
 }
 
+
+
+#ifndef EXTI_CALLBACK
+
+
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
 
-
+	/********************************************
+	 * BUTTON CALLBACK
+	 ********************************************/
     // Check what button the interrupt came from
 	for(uint8_t i = 0; i < button_count; i++)
 	{
@@ -162,3 +169,5 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 		}
 	}
 }
+
+#endif
