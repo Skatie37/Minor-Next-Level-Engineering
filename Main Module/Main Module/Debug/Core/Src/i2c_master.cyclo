@@ -1,0 +1,6 @@
+../Core/Src/i2c_master.c:24:6:i2c_init	1
+../Core/Src/i2c_master.c:35:13:i2c_read	1
+../Core/Src/i2c_master.c:62:13:i2c_write	1
+../Core/Src/i2c_master.c:88:6:HAL_I2C_MasterRxCpltCallback	7
+../Core/Src/i2c_master.c:144:6:HAL_I2C_MasterTxCpltCallback	1
+../Core/Src/i2c_master.c:150:6:HAL_I2C_ErrorCallback	2

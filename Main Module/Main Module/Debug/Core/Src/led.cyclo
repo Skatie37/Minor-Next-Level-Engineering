@@ -1,0 +1,7 @@
+../Core/Src/led.c:15:6:update	4
+../Core/Src/led.c:35:6:led_init	1
+../Core/Src/led.c:48:6:led_do	12
+../Core/Src/led.c:121:6:led_set	7
+../Core/Src/led.c:176:6:led_rgb_init	1
+../Core/Src/led.c:183:6:led_rgb_do	1
+../Core/Src/led.c:190:6:led_rgb_set	2
