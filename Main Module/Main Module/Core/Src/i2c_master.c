@@ -28,8 +28,6 @@ void i2c_init(void)
 
 }
 
-uint8_t count = 0;
-
 
 // non blocking function
 ErrorStatus i2c_read_IT(uint8_t DevAddress, uint8_t ReadAddr, uint8_t WriteToAddr, uint16_t RxSize)
@@ -150,21 +148,9 @@ void HAL_I2C_MasterRxCpltCallback(I2C_HandleTypeDef *hi2c)
 
 	uint8_t ReadWriteAddr = pHframe[RW_ADDR_REG];								//byte 3 contains the read/write reg address
 
-	//slave has to do this
-//	uint8_t WriteToReadFromAddr = pBuffer[3];
-
 	uint16_t size = ((uint16_t)pHframe[DATA_SIZE_MSB_REG] << 8) | pHframe[DATA_SIZE_LSB_REG];		//byte 4 and 5 contains the data size
 
 
-
-//	if(game_data.int_available_flag != true)
-//	{
-//		if((rwDRdyBit & DRDY_MASK) != DRDY_RDY)
-//		{
-//			//if there is no data ready bit present, break out of the callback function
-//			return;
-//		}
-//	}
 
 	/********************************************
 	* READ MODE (SLAVE WANTS TO READ)
@@ -188,9 +174,6 @@ void HAL_I2C_MasterRxCpltCallback(I2C_HandleTypeDef *hi2c)
 	else if(transmit_step == 1)
 	{
 		transmit_step = 0;
-//		game_data.slave_int_counter--;
-//		game_data.int_available_flag = true;
-//		game_data.conn_reading_drdy_flag = false;
 	}
 
 }
@@ -204,8 +187,6 @@ void HAL_I2C_MasterTxCpltCallback(I2C_HandleTypeDef *hi2c)
 	uint8_t DevAddress = pHframe[DEV_ADDR_REG];									//byte 1 contains the Device Address
 
 	uint8_t rwDRdyBit = pHframe[RW_DRDY_REG];									//byte 2 contains the read/write bit
-
-//	uint8_t ReadWriteAddr = pHframe[RW_ADDR_REG];								//byte 3 contains the read/write reg address
 
 	uint8_t ReadFromWriteTo = pHframe[W_TO_R_FROM_ADDR_REG];
 
@@ -233,8 +214,6 @@ void HAL_I2C_MasterTxCpltCallback(I2C_HandleTypeDef *hi2c)
 	{
 		transmit_step = 0;
 	}
-
-	count++;
 
 }
 

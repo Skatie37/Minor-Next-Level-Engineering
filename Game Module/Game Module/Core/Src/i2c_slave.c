@@ -33,12 +33,8 @@ void i2c_init(void)
 }
 
 
-/*	BLOCKING READ FUNCTION
- * 	1. send interrupt
- * param:
- * 	- adress to read
- * 	- size of the adress
- */
+// NON BLOCKING READ FUNCTION
+
 ErrorStatus i2c_read_IT(uint8_t ReadFromAddr, uint8_t WriteToAddr, uint16_t RxSize)
 {
 	//check if RxSize is large enough
@@ -69,14 +65,7 @@ ErrorStatus i2c_read_IT(uint8_t ReadFromAddr, uint8_t WriteToAddr, uint16_t RxSi
 	return SUCCESS;
 }
 
-/*	BLOCKING WRITE FUNCTION
- * 	1. send interrupt
- * param:
- * 	- write bit
- * 	- adress to write
- * 	- size of the adress
- */
-
+// NON BLOCKING WRITE FUNCTION
 ErrorStatus i2c_write_IT(uint8_t WriteToAddr, uint8_t ReadFromAddr, uint16_t TxSize)
 {
 	uint8_t *pHframe = (uint8_t*)&header_frame;

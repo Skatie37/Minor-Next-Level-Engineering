@@ -74,8 +74,6 @@ extern Header_Frame_TypeDef header_frame;
 extern Game_Data_TypeDef game_data;
 uint8_t *pGameData = (uint8_t *)&main_module_data;
 
-uint8_t slave_int_flag = 0;
-
 
 /* USER CODE END PV */
 
@@ -127,7 +125,9 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 			break;
 		}
 	}
+
 	uint8_t *pHframe = (uint8_t*)&header_frame;
+
 	/********************************************
 	* GAME MODULE 1 INTERRUPT CALLBACK
 	********************************************/
@@ -135,7 +135,6 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	{
 		//counter that counts howmany interrupts have been triggered
 		game_data.slave_int_counter++;
-
 		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_4_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
 	}
 	/********************************************
@@ -146,7 +145,6 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 		//counter that counts howmany interrupts have been triggered
 		game_data.slave_int_counter++;
 		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_3_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
-
 	}
 	/********************************************
 	* GAME MODULE 3 INTERRUPT CALLBACK
@@ -156,11 +154,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 		//counter that counts howmany interrupts have been triggered
 		game_data.slave_int_counter++;
 		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_2_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
-
 	}
-
-
-
 
 }
 
@@ -231,9 +225,6 @@ HAL_Delay(1000);
   GAME_State_t gamestate = GAME_START_UP;
 
 
-//  if (HAL_I2C_EnableListen_IT(&hi2c1) != HAL_OK)
-//          Error_Handler();
-
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -244,12 +235,6 @@ HAL_Delay(1000);
 	  addr_led_do();
 	  led_rgb_do(&hrgb1);
 	  button_do();
-
-	  if(timer_is_flag(T100MS))
-	  {
-//		  main_module_data.DUMMY_ADDR_5++;
-	  }
-
 
 
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
@@ -282,7 +267,6 @@ HAL_Delay(1000);
 		  //SHORT BUTTON PRESS
 		  if(btn1_state == BTN_SHORT_PRESS)
 		  {
-			  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, RESET);
 			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_3_REG, 1);
 
 		  }
@@ -290,10 +274,6 @@ HAL_Delay(1000);
 		  else if(btn1_state == BTN_LONG_PRESS)
 		  {
 			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_4_REG, 1);
-
-			  if(pGameData[DUMMY_ADDR_1_REG] == 0xAC)
-				  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, SET);
-
 		  }
 
 		  break;

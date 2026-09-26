@@ -1,8 +1,8 @@
 ../Core/Src/i2c_master.c:24:6:i2c_init	1
-../Core/Src/i2c_master.c:35:13:i2c_read_IT	1
-../Core/Src/i2c_master.c:59:13:i2c_write_IT	1
-../Core/Src/i2c_master.c:83:13:i2c_read	1
-../Core/Src/i2c_master.c:112:13:i2c_write	1
-../Core/Src/i2c_master.c:140:6:HAL_I2C_MasterRxCpltCallback	6
-../Core/Src/i2c_master.c:198:6:HAL_I2C_MasterTxCpltCallback	6
-../Core/Src/i2c_master.c:242:6:HAL_I2C_ErrorCallback	1
+../Core/Src/i2c_master.c:33:13:i2c_read_IT	1
+../Core/Src/i2c_master.c:57:13:i2c_write_IT	1
+../Core/Src/i2c_master.c:81:13:i2c_read	1
+../Core/Src/i2c_master.c:110:13:i2c_write	1
+../Core/Src/i2c_master.c:138:6:HAL_I2C_MasterRxCpltCallback	6
+../Core/Src/i2c_master.c:181:6:HAL_I2C_MasterTxCpltCallback	6
+../Core/Src/i2c_master.c:221:6:HAL_I2C_ErrorCallback	1
