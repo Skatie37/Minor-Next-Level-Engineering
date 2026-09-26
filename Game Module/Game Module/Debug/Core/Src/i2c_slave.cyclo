@@ -1,8 +1,8 @@
 ../Core/Src/i2c_slave.c:24:6:i2c_init	1
 ../Core/Src/i2c_slave.c:42:13:i2c_read_IT	1
 ../Core/Src/i2c_slave.c:80:13:i2c_write_IT	1
-../Core/Src/i2c_slave.c:103:6:HAL_I2C_AddrCallback	16
-../Core/Src/i2c_slave.c:184:6:HAL_I2C_SlaveTxCpltCallback	2
-../Core/Src/i2c_slave.c:204:6:HAL_I2C_SlaveRxCpltCallback	2
-../Core/Src/i2c_slave.c:212:6:HAL_I2C_ListenCpltCallback	1
-../Core/Src/i2c_slave.c:221:6:HAL_I2C_ErrorCallback	1
+../Core/Src/i2c_slave.c:103:6:HAL_I2C_AddrCallback	14
+../Core/Src/i2c_slave.c:163:6:HAL_I2C_SlaveTxCpltCallback	2
+../Core/Src/i2c_slave.c:183:6:HAL_I2C_SlaveRxCpltCallback	2
+../Core/Src/i2c_slave.c:191:6:HAL_I2C_ListenCpltCallback	1
+../Core/Src/i2c_slave.c:200:6:HAL_I2C_ErrorCallback	1

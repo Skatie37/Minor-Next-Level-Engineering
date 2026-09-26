@@ -184,19 +184,14 @@ int main(void)
 
 	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
-		  i2c_write_IT(DUMMY_ADDR_5_REG, DUMMY_ADDR_2_REG, 1);
+		  i2c_read_IT(DUMMY_ADDR_4_REG, DUMMY_ADDR_3_REG, 1);
 
 	  }
 	  else if(btn1_state == BTN_LONG_PRESS)
 	  {
-		  i2c_write_IT(DUMMY_ADDR_5_REG, DUMMY_ADDR_3_REG, 1);
+		  i2c_read_IT(DUMMY_ADDR_5_REG, DUMMY_ADDR_3_REG, 1);
 	  }
 
-	  if(pGameData[DUMMY_ADDR_5_REG] == 0x11)
-	  {
-		  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, SET);
-		  pGameData[DUMMY_ADDR_5_REG] = 0x00;
-	  }
 //
 //		HAL_Delay(10);
 //

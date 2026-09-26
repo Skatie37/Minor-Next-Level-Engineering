@@ -129,37 +129,33 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	}
 	uint8_t *pHframe = (uint8_t*)&header_frame;
 	/********************************************
-	* GAME MODULE INTERRUPT CALLBACK
+	* GAME MODULE 1 INTERRUPT CALLBACK
 	********************************************/
 	if(MODULE_1_INT_PIN ==  GPIO_Pin)
 	{
 		//counter that counts howmany interrupts have been triggered
 		game_data.slave_int_counter++;
 
-		//
-		game_data.int_available_flag = true;
-		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_8_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
-
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_4_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
 	}
 	/********************************************
-	* GAME MODULE INTERRUPT CALLBACK
+	* GAME MODULE 2 INTERRUPT CALLBACK
 	********************************************/
 	if(MODULE_2_INT_PIN ==  GPIO_Pin)
 	{
 		//counter that counts howmany interrupts have been triggered
 		game_data.slave_int_counter++;
 		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_3_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
-		//
-		game_data.int_available_flag = true;
 
 	}
+	/********************************************
+	* GAME MODULE 3 INTERRUPT CALLBACK
+	********************************************/
 	if(MODULE_3_INT_PIN ==  GPIO_Pin)
 	{
 		//counter that counts howmany interrupts have been triggered
 		game_data.slave_int_counter++;
 		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_2_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
-		//
-		game_data.int_available_flag = true;
 
 	}
 
@@ -233,7 +229,6 @@ HAL_Delay(1000);
 //  addr_led_set_color(2, BLUE, 100);
 
   GAME_State_t gamestate = GAME_START_UP;
-  main_module_data.DUMMY_ADDR_5 = 0;
 
 
 //  if (HAL_I2C_EnableListen_IT(&hi2c1) != HAL_OK)
@@ -252,42 +247,7 @@ HAL_Delay(1000);
 
 	  if(timer_is_flag(T100MS))
 	  {
-		  main_module_data.DUMMY_ADDR_5++;
-	  }
-
-	  if(pGameData[DUMMY_ADDR_5_REG] == 0xAB)
-	  {
-		  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, SET);
-//		  pGameData[DUMMY_ADDR_5_REG] = 0x00;
-	  }
-
-
-	/*******************************************************************
-	* 	SLAVE INTERRUPT TRIGGER HANDLER
-	*******************************************************************/
-
-	  //make slave_int_flag a counter, to track if there are multiple messages to read.
-	  if(game_data.slave_int_counter > 0) //TODO ADD SO IT CANT GO IN HERE IF PROCESSING_INT_FLAG IS TRUE
-	  {
-		  if(game_data.int_available_flag == true)
-		  {
-			  //verplaatsen naar na de master_receive_it?
-			  game_data.int_available_flag = false;
-			  uint8_t *pHframe = (uint8_t*)&header_frame;
-
-
-			  //check what devices are active
-	//		  uint16_t conn_devices;
-	//		  conn_devices = app_mm_scan_modules();
-
-			  HAL_StatusTypeDef status = 0;
-			  //TODO NEED TO CHECK IF HAL IS RDY, TO PREVENT COLISION WITH I2C THAT MASTER CALLS WITH I2C_READ_IT
-//			  status = HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_8_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
-
-
-//			  mm_handle_int_data(&game_data);
-
-		  }
+//		  main_module_data.DUMMY_ADDR_5++;
 	  }
 
 
@@ -323,24 +283,17 @@ HAL_Delay(1000);
 		  if(btn1_state == BTN_SHORT_PRESS)
 		  {
 			  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, RESET);
-			  i2c_write_IT(GAME_MODULE_2_DEV_ADDR, DUMMY_ADDR_1_REG, DUMMY_ADDR_5_REG, 1);
-//			  RxBuffer = 0;
+			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_3_REG, 1);
 
 		  }
 		  //LONG BUTTON PRESS
 		  else if(btn1_state == BTN_LONG_PRESS)
 		  {
-			  i2c_write_IT(GAME_MODULE_2_DEV_ADDR, DUMMY_ADDR_1_REG, DUMMY_ADDR_3_REG, 1);
+			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_4_REG, 1);
 
 			  if(pGameData[DUMMY_ADDR_1_REG] == 0xAC)
 				  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, SET);
 
-//			  HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_8_DEV_ADDR<<1), RxBuffer, RxBufferSize);
-
-//			  uint16_t status = app_mm_scan_modules();
-//
-//			  if(status == GAME_MODULE_8_DEV_ADDR_MASK)
-//				  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, SET);
 		  }
 
 		  break;
@@ -393,16 +346,6 @@ HAL_Delay(1000);
 		  }
 		  break;
 
-	  }
-
-
-	  if(timer_is_flag(T1S))
-	  {
-//		  addr_led_pulse_all(YELLOW, 10, 500);
-//		  led_rgb_set(&hrgb1, LED_MODE_PULSE, YELLOW, 1000);
-//		  led_rgb_set(&hrgb1, LED_MODE_IDLE, YELLOW, 50, 500);
-//		  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, RESET);
-//		  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, RESET);
 	  }
 
     /* USER CODE END WHILE */

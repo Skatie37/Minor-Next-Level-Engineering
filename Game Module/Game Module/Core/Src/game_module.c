@@ -19,16 +19,16 @@ void app_gm_init(void)
 {
 	Header_Frame_TypeDef *pHframe = &header_frame;
 
-	pHframe->Device_address = 			GAME_MODULE_2_DEV_ADDR;
+	pHframe->Device_address = 			MODULE_DEV_ADDR;
 
 
 	Data_Structure_TypeDef *app_data = &game_module_data;
 
-	app_data->DUMMY_ADDR_1 				= 0x11;
-	app_data->DUMMY_ADDR_2 				= 0x22;
-	app_data->DUMMY_ADDR_3 				= 0x33;
-	app_data->DUMMY_ADDR_4 				= 0x44;
-	app_data->DUMMY_ADDR_5 				= 0xAC;
+	app_data->DUMMY_ADDR_1 				= 0x11;	//17
+	app_data->DUMMY_ADDR_2 				= 0x22;	//34
+	app_data->DUMMY_ADDR_3 				= 0x33;	//51
+	app_data->DUMMY_ADDR_4 				= 0x44; //68
+	app_data->DUMMY_ADDR_5 				= 0x55;	//85
 
 
 }

@@ -21,9 +21,9 @@ typedef enum
 
 
 /*****************************************
- * GAME MODULE REGISTERS
+ * GAME MODULE DEFINES
  ****************************************/
-
+#define MODULE_DEV_ADDR						GAME_MODULE_3_DEV_ADDR
 
 
 /*****************************************

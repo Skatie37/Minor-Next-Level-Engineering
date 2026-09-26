@@ -18,9 +18,6 @@ Game_Data_TypeDef game_data = {0};
 
 extern I2C_HandleTypeDef hi2c1;
 
-//On the left side its virtual register address
-//On the right side the data present in the register
-static uint16_t connected_module_mask = 0;
 
 /*****************************************
  * LOCAL FUNCTION DEFINES
@@ -55,10 +52,6 @@ void app_mm_init(void)
 	pgame_data->module_dev_address[9] = GAME_MODULE_9_DEV_ADDR;
 	pgame_data->module_dev_address[10] = GAME_MODULE_10_DEV_ADDR;
 
-	pgame_data->conn_reading_drdy_flag = false;
-
-
-
 }
 
 //Blocking function
@@ -87,45 +80,10 @@ void app_mm_scan_modules(Game_Data_TypeDef *pgame_data)
 	//TODO ADD CHECK FOR IF NO MODULE IS READY
 }
 
-//app_mm_get_drdy_modules(conn_devices);
 
-
-uint8_t mm_handle_int_data(Game_Data_TypeDef *pgame_data)
-{
-	uint8_t *pHframe = (uint8_t*)&header_frame;
-
-	//check whos listening
-	if(pgame_data->conn_reading_drdy_flag == false)
-	{
-		pgame_data->conn_reading_drdy_flag = true;
-		//set flag for if we scanned or not if not we scan
-		//add scanned modules into a bitmask
-		app_mm_scan_modules(pgame_data);
-		pgame_data->conn_module_read_mask = pgame_data->conn_modules_mask;
-
-	}
-
-
-	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
-	{
-		//check if LSB is a 1
-		if(pgame_data->conn_module_read_mask & (1 << i))
-		{
-			pgame_data->conn_module_read_mask &= ~(1 << i);
-			HAL_I2C_Master_Receive_IT(&hi2c1, (pgame_data->module_dev_address[i] << 1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
-
-			return 0;
-		}
-	}
-
-
-	pgame_data->conn_reading_drdy_flag = false;
-
-	return 0;
-}
 
 uint16_t app_mm_get_mod_conn_mask(void)
 {
-	return connected_module_mask;
+	return game_data.conn_modules_mask;
 }
 

@@ -26,7 +26,7 @@ void i2c_init(void)
 	HAL_I2C_DeInit(&hi2c1);
 
 	//TODO a scan needs to be added. The game modules needs to discover its dev address by reading a resistor
-	hi2c1.Init.OwnAddress1 = (GAME_MODULE_2_DEV_ADDR << 1);
+	hi2c1.Init.OwnAddress1 = (MODULE_DEV_ADDR << 1);
 
 	HAL_I2C_Init(&hi2c1);
 
@@ -113,50 +113,29 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 	switch(step)
 	{
 	case MASTER_FIRST_TRIG:
+	case SLAVE_FIRST_TRIG:
 		if(TransferDirection == I2C_DIRECTION_TRANSMIT)
 		{
-			// HERE COMES THE MASTER_READ AND MASTER_WRITE (both begin with a write, to send the discovery packet)
-
 			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE, I2C_FIRST_AND_LAST_FRAME);
 
 		}
-		/********************************************
-		* READING DATA READY BIT (requested by the master)
-		********************************************/
 		else if(TransferDirection == I2C_DIRECTION_RECEIVE)
 		{
-
-			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pHframe[RW_DRDY_REG], RW_DRDY_SIZE, I2C_FIRST_AND_LAST_FRAME);
-
-//			step = SLAVE_FIRST_TRIG;
+			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE, I2C_FIRST_AND_LAST_FRAME);
 		}
+
 		break;
 
 	case MASTER_SECOND_TRIG:
-		if(TransferDirection == I2C_DIRECTION_RECEIVE)
+		if(TransferDirection == I2C_DIRECTION_TRANSMIT)
 		{
-			// IF READ BIT IS SEND, SET UP A SLAVE SEQ TRANSMIT_IT
-			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pGameData[ReadWriteAddr], size, I2C_FIRST_AND_LAST_FRAME);
-		}
-		else if(TransferDirection == I2C_DIRECTION_TRANSMIT)
-		{
-			// IF WRITE BIT IS SEND, SET UP SLAVE SEQ RECEIVE_IT
 			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pGameData[ReadWriteAddr], size, I2C_FIRST_AND_LAST_FRAME);
 		}
-		break;
-
-	case SLAVE_FIRST_TRIG:
-		if(TransferDirection == I2C_DIRECTION_RECEIVE)
+		else if(TransferDirection == I2C_DIRECTION_RECEIVE)
 		{
-			if((pHframe[RW_DRDY_REG] & RW_MASK) == RW_SET_READ)
-			{
-				HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE, I2C_FIRST_AND_LAST_FRAME);
-			}
-			else if((pHframe[RW_DRDY_REG] & RW_MASK) == RW_SET_WRITE)
-			{
-				HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE, I2C_FIRST_AND_LAST_FRAME);
-			}
+			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pGameData[ReadWriteAddr], size, I2C_FIRST_AND_LAST_FRAME);
 		}
+
 		break;
 
 	case SLAVE_SECOND_TRIG:
@@ -169,9 +148,9 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 		{
 			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pGameData[WriteToReadFromAddr], size, I2C_LAST_FRAME);
 		}
+
 		break;
 
-	default:
 	}
 
 	//reset int pin

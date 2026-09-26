@@ -5,4 +5,4 @@
 ../Core/Src/i2c_master.c:112:13:i2c_write	1
 ../Core/Src/i2c_master.c:140:6:HAL_I2C_MasterRxCpltCallback	6
 ../Core/Src/i2c_master.c:198:6:HAL_I2C_MasterTxCpltCallback	6
-../Core/Src/i2c_master.c:242:6:HAL_I2C_ErrorCallback	2
+../Core/Src/i2c_master.c:242:6:HAL_I2C_ErrorCallback	1

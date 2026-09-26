@@ -16,12 +16,9 @@
 typedef struct
 {
 	uint16_t conn_modules_mask;											//connected modules as a bitmask
-	uint16_t conn_module_read_mask;										//counts howmany modules are left to read
-	bool conn_reading_drdy_flag;
 
-	uint8_t slave_int_counter;
-	uint8_t module_dev_address[MAX_GAME_MODULES];					//dev addresses of the modules
-	bool int_available_flag;
+	uint8_t slave_int_counter;											//store the amount of slave interrupts received
+	uint8_t module_dev_address[MAX_GAME_MODULES];						//dev addresses of the modules
 
 }Game_Data_TypeDef;
 

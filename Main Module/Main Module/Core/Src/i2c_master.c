@@ -241,9 +241,5 @@ void HAL_I2C_MasterTxCpltCallback(I2C_HandleTypeDef *hi2c)
 // Foutafhandeling voor busfouten
 void HAL_I2C_ErrorCallback(I2C_HandleTypeDef *hi2c)
 {
-	//decrement int counter
-	game_data.slave_int_counter--;
 
-	if(game_data.slave_int_counter > 0)
-		game_data.int_available_flag = true;
 }
