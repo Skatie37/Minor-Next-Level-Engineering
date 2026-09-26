@@ -111,6 +111,9 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 		else if(TransferDirection == I2C_DIRECTION_RECEIVE)
 		{
 			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE, I2C_FIRST_AND_LAST_FRAME);
+
+			//reset int pin
+			HAL_GPIO_WritePin(SLAVE_INT_GPIO_Port, SLAVE_INT_Pin, RESET);
 		}
 
 		break;
@@ -129,11 +132,11 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 
 	case SLAVE_SECOND_TRIG:
 
-		if(TransferDirection == I2C_DIRECTION_TRANSMIT && (pHframe[RW_DRDY_REG] & RW_MASK) == RW_SET_READ)
+		if(TransferDirection == I2C_DIRECTION_TRANSMIT)
 		{
 			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pGameData[WriteToReadFromAddr], size, I2C_FIRST_AND_LAST_FRAME);
 		}
-		else if(TransferDirection == I2C_DIRECTION_RECEIVE && (pHframe[RW_DRDY_REG] & RW_MASK) == RW_SET_WRITE)
+		else if(TransferDirection == I2C_DIRECTION_RECEIVE)
 		{
 			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pGameData[WriteToReadFromAddr], size, I2C_LAST_FRAME);
 		}
@@ -141,10 +144,6 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 		break;
 
 	}
-
-	//reset int pin
-	HAL_GPIO_WritePin(SLAVE_INT_GPIO_Port, SLAVE_INT_Pin, RESET);
-
 }
 
 
