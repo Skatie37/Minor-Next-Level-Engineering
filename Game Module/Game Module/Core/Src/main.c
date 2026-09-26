@@ -197,11 +197,11 @@ int main(void)
 		  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, SET);
 		  pGameData[DUMMY_ADDR_5_REG] = 0x00;
 	  }
-
-		HAL_Delay(10);
-
-		SS_set_numbers(game_module_data.DUMMY_ADDR_3, 0);
-		i2c_read_IT(DUMMY_ADDR_5_REG, DUMMY_ADDR_3_REG, 1);
+//
+//		HAL_Delay(10);
+//
+//		SS_set_numbers(game_module_data.DUMMY_ADDR_3, 0);
+//		i2c_read_IT(DUMMY_ADDR_5_REG, DUMMY_ADDR_3_REG, 1);
 
   }
   /* USER CODE END 3 */

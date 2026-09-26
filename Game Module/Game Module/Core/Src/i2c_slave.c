@@ -192,13 +192,11 @@ void HAL_I2C_SlaveTxCpltCallback(I2C_HandleTypeDef *hi2c)
 		//reset data ready bit to 0
 		pHframe[RW_DRDY_REG] &= ~DRDY_MASK;
 	}
-
-	else if(step == SLAVE_SECOND_TRIG)
-	{
-//		step = SLAVE_THIRD_TRIG;
-	}
 	else
+	{
 		step = MASTER_FIRST_TRIG;
+	}
+
 
 
 }

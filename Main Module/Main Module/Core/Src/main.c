@@ -323,13 +323,14 @@ HAL_Delay(1000);
 		  if(btn1_state == BTN_SHORT_PRESS)
 		  {
 			  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, RESET);
+			  i2c_write_IT(GAME_MODULE_2_DEV_ADDR, DUMMY_ADDR_1_REG, DUMMY_ADDR_5_REG, 1);
 //			  RxBuffer = 0;
 
 		  }
 		  //LONG BUTTON PRESS
 		  else if(btn1_state == BTN_LONG_PRESS)
 		  {
-			  i2c_write(GAME_MODULE_8_DEV_ADDR, DUMMY_ADDR_5_REG, DUMMY_ADDR_1_REG, 1);
+			  i2c_write_IT(GAME_MODULE_2_DEV_ADDR, DUMMY_ADDR_1_REG, DUMMY_ADDR_3_REG, 1);
 
 			  if(pGameData[DUMMY_ADDR_1_REG] == 0xAC)
 				  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, SET);
