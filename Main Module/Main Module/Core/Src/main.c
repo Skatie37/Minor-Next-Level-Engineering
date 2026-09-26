@@ -153,7 +153,15 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 		game_data.int_available_flag = true;
 
 	}
+	if(MODULE_3_INT_PIN ==  GPIO_Pin)
+	{
+		//counter that counts howmany interrupts have been triggered
+		game_data.slave_int_counter++;
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_2_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
+		//
+		game_data.int_available_flag = true;
 
+	}
 
 
 
@@ -225,7 +233,7 @@ HAL_Delay(1000);
 //  addr_led_set_color(2, BLUE, 100);
 
   GAME_State_t gamestate = GAME_START_UP;
-
+  main_module_data.DUMMY_ADDR_5 = 0;
 
 
 //  if (HAL_I2C_EnableListen_IT(&hi2c1) != HAL_OK)
@@ -242,10 +250,15 @@ HAL_Delay(1000);
 	  led_rgb_do(&hrgb1);
 	  button_do();
 
+	  if(timer_is_flag(T100MS))
+	  {
+		  main_module_data.DUMMY_ADDR_5++;
+	  }
+
 	  if(pGameData[DUMMY_ADDR_5_REG] == 0xAB)
 	  {
 		  HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, SET);
-		  pGameData[DUMMY_ADDR_5_REG] = 0x00;
+//		  pGameData[DUMMY_ADDR_5_REG] = 0x00;
 	  }
 
 
@@ -687,8 +700,8 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(USER_LED_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : SLAVE_1_INT_Pin SLAVE_2_INT_Pin */
-  GPIO_InitStruct.Pin = SLAVE_1_INT_Pin|SLAVE_2_INT_Pin;
+  /*Configure GPIO pins : SLAVE_1_INT_Pin SLAVE_2_INT_Pin SLAVE_3_INT_Pin */
+  GPIO_InitStruct.Pin = SLAVE_1_INT_Pin|SLAVE_2_INT_Pin|SLAVE_3_INT_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);

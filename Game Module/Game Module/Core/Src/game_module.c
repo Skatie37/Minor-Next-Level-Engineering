@@ -19,7 +19,7 @@ void app_gm_init(void)
 {
 	Header_Frame_TypeDef *pHframe = &header_frame;
 
-	pHframe->Device_address = 			GAME_MODULE_8_DEV_ADDR;
+	pHframe->Device_address = 			GAME_MODULE_2_DEV_ADDR;
 
 
 	Data_Structure_TypeDef *app_data = &game_module_data;

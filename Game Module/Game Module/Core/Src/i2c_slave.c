@@ -26,7 +26,7 @@ void i2c_init(void)
 	HAL_I2C_DeInit(&hi2c1);
 
 	//TODO a scan needs to be added. The game modules needs to discover its dev address by reading a resistor
-	hi2c1.Init.OwnAddress1 = (GAME_MODULE_8_DEV_ADDR << 1);
+	hi2c1.Init.OwnAddress1 = (GAME_MODULE_2_DEV_ADDR << 1);
 
 	HAL_I2C_Init(&hi2c1);
 

@@ -76,6 +76,9 @@ void Error_Handler(void);
 #define SLAVE_2_INT_Pin GPIO_PIN_6
 #define SLAVE_2_INT_GPIO_Port GPIOB
 #define SLAVE_2_INT_EXTI_IRQn EXTI9_5_IRQn
+#define SLAVE_3_INT_Pin GPIO_PIN_7
+#define SLAVE_3_INT_GPIO_Port GPIOB
+#define SLAVE_3_INT_EXTI_IRQn EXTI9_5_IRQn
 
 /* USER CODE BEGIN Private defines */
 

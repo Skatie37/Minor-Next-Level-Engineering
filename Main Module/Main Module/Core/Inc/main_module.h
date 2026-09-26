@@ -46,6 +46,9 @@ typedef struct
  ****************************************/
 #define MODULE_1_INT_PIN									SLAVE_1_INT_Pin
 #define MODULE_2_INT_PIN									SLAVE_2_INT_Pin
+#define MODULE_3_INT_PIN									SLAVE_3_INT_Pin
+//#define MODULE_4_INT_PIN									SLAVE_4_INT_Pin
+//#define MODULE_5_INT_PIN									SLAVE_5_INT_Pin
 
 
 /*****************************************

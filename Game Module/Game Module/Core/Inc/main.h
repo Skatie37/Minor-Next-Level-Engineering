@@ -60,10 +60,24 @@ void Error_Handler(void);
 #define BUTTON_Pin GPIO_PIN_1
 #define BUTTON_GPIO_Port GPIOA
 #define BUTTON_EXTI_IRQn EXTI1_IRQn
+#define SR_CA1_Pin GPIO_PIN_2
+#define SR_CA1_GPIO_Port GPIOA
+#define SR_CA2_Pin GPIO_PIN_3
+#define SR_CA2_GPIO_Port GPIOA
+#define SR_CA3_Pin GPIO_PIN_4
+#define SR_CA3_GPIO_Port GPIOA
+#define SR_CA4_Pin GPIO_PIN_5
+#define SR_CA4_GPIO_Port GPIOA
+#define SR_LATCH_Pin GPIO_PIN_6
+#define SR_LATCH_GPIO_Port GPIOA
+#define SR_DATA_Pin GPIO_PIN_7
+#define SR_DATA_GPIO_Port GPIOA
 #define LED_Pin GPIO_PIN_10
 #define LED_GPIO_Port GPIOB
 #define SLAVE_INT_Pin GPIO_PIN_12
 #define SLAVE_INT_GPIO_Port GPIOA
+#define SR_SRCLK_Pin GPIO_PIN_3
+#define SR_SRCLK_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
