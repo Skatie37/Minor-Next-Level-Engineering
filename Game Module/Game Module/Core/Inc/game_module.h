@@ -39,6 +39,6 @@ typedef enum
  * FUNCTION DEFINES
  ****************************************/
 void app_gm_init(void);
-
+void gm_process_comm_do(void);
 
 #endif /* INC_SPEL_MODULE_H_ */

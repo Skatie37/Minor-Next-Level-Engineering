@@ -179,17 +179,20 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 	  button_do();
+	  gm_process_comm_do();
 
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 
 	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
-		  i2c_read_IT(DUMMY_ADDR_4_REG, DUMMY_ADDR_3_REG, 1);
+		  i2c_write_IT(DUMMY_ADDR_3_REG, DUMMY_ADDR_5_REG, 1);
+//		  i2c_read_IT(DUMMY_ADDR_5_REG, DUMMY_ADDR_3_REG, 1);
 
 	  }
 	  else if(btn1_state == BTN_LONG_PRESS)
 	  {
-		  i2c_read_IT(DUMMY_ADDR_5_REG, DUMMY_ADDR_3_REG, 1);
+		  i2c_write_IT(DUMMY_ADDR_3_REG, DUMMY_ADDR_4_REG, 1);
+//		  i2c_read_IT(DUMMY_ADDR_4_REG, DUMMY_ADDR_3_REG, 1);
 	  }
 
 //

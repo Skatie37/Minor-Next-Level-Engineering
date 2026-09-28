@@ -1,3 +1,4 @@
-../Core/Src/main_module.c:29:6:app_mm_init	1
-../Core/Src/main_module.c:58:6:app_mm_scan_modules	3
-../Core/Src/main_module.c:85:10:app_mm_get_mod_conn_mask	1
+../Core/Src/main_module.c:36:6:app_mm_init	1
+../Core/Src/main_module.c:64:6:mm_process_comm_do	12
+../Core/Src/main_module.c:128:6:app_mm_scan_modules	3
+../Core/Src/main_module.c:155:10:app_mm_get_mod_conn_mask	1

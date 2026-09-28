@@ -18,16 +18,19 @@ typedef struct __attribute__((packed))
 	 ***********************************************************/
 
 	//BYTE 0 (0x00)
-	uint8_t MODULE_ID;
+	uint8_t DEV_ADDR;
 
 	//BYTE 1 (0x01)
-	uint8_t ERR_CODE;
+	uint8_t MODULE_ID;
 
 	//BYTE 2 (0x02)
+	uint8_t ERR_CODE;
+
+	//BYTE 3 (0x03)
 	uint8_t GAME_STATUS;
 
-	//BYTE 3 - 15 (0x03 - 0x0F)
-	uint8_t RESERVED1[13];
+	//BYTE 4 - 15 (0x03 - 0x0F)
+	uint8_t RESERVED1[12];
 
 	//BYTE 16 (0x10)
 	uint8_t DUMMY_ADDR_1;
@@ -68,19 +71,19 @@ typedef struct
 	//BYTE 0
 	uint8_t Device_address;
 
-	//BYTE 1
+	//BYTE 2
 	uint8_t RW_DRDY;
 
-	//BYTE 2
+	//BYTE 3
 	uint8_t ReadWriteAddr;
 
-	//BYTE 3
+	//BYTE 4
 	uint8_t WriteToReadFromAddr;
 
-	//BYTE 4
+	//BYTE 5
 	uint8_t DataSizeLSB;
 
-	//BYTE 5
+	//BYTE 6
 	uint8_t DataSizeMSB;
 
 
@@ -149,7 +152,8 @@ typedef struct
 
 #define DEV_ADDR_REG										UINT8_C(0x00)
 
-#define RW_DRDY_REG											UINT8_C(0x01)
+//Read Write Info
+#define RW_INFO_REG											UINT8_C(0x01)
 #define RW_DRDY_SIZE										UINT8_C(0x01)
 #define RW_SET_READ											UINT8_C(0x00)
 #define RW_SET_WRITE										UINT8_C(0x01)
@@ -157,6 +161,8 @@ typedef struct
 #define DRDY_RDY											UINT8_C(0x02)
 #define DRDY_NOT_RDY										UINT8_C(0x00)
 #define DRDY_MASK											UINT8_C(0x02)
+#define MSTR_DATA											UINT8_C(0x04)
+#define MSTR_DATA_MASK										UINT8_C(0x04)
 
 
 #define RW_ADDR_REG											UINT8_C(0x02)

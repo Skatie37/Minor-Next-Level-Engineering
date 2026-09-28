@@ -7,18 +7,23 @@
 
 
 
+#include "string.h"
 #include <general_settings.h>
 #include <i2c_slave.h>
 #include <game_module.h>
 
 extern I2C_HandleTypeDef hi2c1;
 
-I2C_MODE_TypeDef step = MASTER_FIRST_TRIG;
-
-uint8_t count = 0;
+static I2C_MODE_TypeDef step = MASTER_FIRST_TRIG;
 
 extern Data_Structure_TypeDef game_module_data;
-extern Header_Frame_TypeDef header_frame;
+
+uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE][HEADER_FRAME_SIZE] = {0};
+uint8_t RxTxBuffer[MAX_QUEUE_SIZE][MAX_BUFFER_SIZE] = {0};
+uint8_t QueCounter = 0;
+
+bool NewDataFlag = false;
+bool RxTxBusyFlag = false;
 
 
 void i2c_init(void)
@@ -34,29 +39,34 @@ void i2c_init(void)
 
 
 // NON BLOCKING READ FUNCTION
-
 ErrorStatus i2c_read_IT(uint8_t ReadFromAddr, uint8_t WriteToAddr, uint16_t RxSize)
 {
-	//check if RxSize is large enough
-	uint8_t *pHframe = (uint8_t*)&header_frame;
+	if(RxTxBusyFlag == true)
+		return ERROR;
 
+	RxTxBusyFlag = true;
+
+	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[QueCounter];
 
 	step = SLAVE_FIRST_TRIG;
 
+	//target device address
+	pRxTxBuffer[DEV_ADDR_REG]							= MODULE_DEV_ADDR;
+
 	//set READ bit and DATA READY bit
-	pHframe[RW_DRDY_REG] 						= RW_SET_READ | DRDY_RDY;
+	pRxTxBuffer[RW_INFO_REG] 							= RW_SET_READ | DRDY_RDY;
 
 	// set register address you want to read from
-	pHframe[RW_ADDR_REG] 						= ReadFromAddr;
+	pRxTxBuffer[RW_ADDR_REG] 							= ReadFromAddr;
 
 	// set register address you want to store the data to
-	pHframe[W_TO_R_FROM_ADDR_REG] 				= WriteToAddr;
+	pRxTxBuffer[W_TO_R_FROM_ADDR_REG] 					= WriteToAddr;
 
 	// MSB size of data
-	pHframe[DATA_SIZE_MSB_REG] 					= RxSize >> 8;
+	pRxTxBuffer[DATA_SIZE_MSB_REG] 						= RxSize >> 8;
 
 	// LSB size of data
-	pHframe[DATA_SIZE_LSB_REG] 					= RxSize & 0xFF;
+	pRxTxBuffer[DATA_SIZE_LSB_REG] 						= RxSize & 0xFF;
 
 	//trigger interrupt
 	HAL_GPIO_WritePin(SLAVE_INT_GPIO_Port, SLAVE_INT_Pin, SET);
@@ -68,20 +78,32 @@ ErrorStatus i2c_read_IT(uint8_t ReadFromAddr, uint8_t WriteToAddr, uint16_t RxSi
 // NON BLOCKING WRITE FUNCTION
 ErrorStatus i2c_write_IT(uint8_t WriteToAddr, uint8_t ReadFromAddr, uint16_t TxSize)
 {
-	uint8_t *pHframe = (uint8_t*)&header_frame;
+	if(RxTxBusyFlag == true)
+		return ERROR;
+
+	RxTxBusyFlag = true;
+
+	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[QueCounter];
+	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[QueCounter];
+
+	uint8_t* pData = (uint8_t*)&game_module_data + ReadFromAddr;
+
 
 	step = SLAVE_FIRST_TRIG;
 
+	pRxTxBuffer[DEV_ADDR_REG]						= MODULE_DEV_ADDR;
 	//set WRITE bit and DATA READY bit
-	pHframe[RW_DRDY_REG] 						= RW_SET_WRITE | DRDY_RDY;
+	pRxTxBuffer[RW_INFO_REG] 						= RW_SET_WRITE | DRDY_RDY;
 
-	pHframe[RW_ADDR_REG] 						= WriteToAddr;														// set register address you want to write to.
+	pRxTxBuffer[RW_ADDR_REG] 						= WriteToAddr;														// set register address you want to write to.
 
-	pHframe[W_TO_R_FROM_ADDR_REG] 				= ReadFromAddr;														// set the address you want to send data from
+	pRxTxBuffer[W_TO_R_FROM_ADDR_REG] 				= ReadFromAddr;														// set the address you want to send data from
 
-	pHframe[DATA_SIZE_MSB_REG] 					= TxSize >> 8;														// MSB size of data
+	pRxTxBuffer[DATA_SIZE_MSB_REG] 					= TxSize >> 8;														// MSB size of data
 
-	pHframe[DATA_SIZE_LSB_REG] 					= TxSize & 0xFF;													// LSB size of data
+	pRxTxBuffer[DATA_SIZE_LSB_REG] 					= TxSize & 0xFF;													// LSB size of data
+
+	memcpy(pBuffer, pData, TxSize);
 
 	//trigger interrupt
 	HAL_GPIO_WritePin(SLAVE_INT_GPIO_Port, SLAVE_INT_Pin, SET);
@@ -91,13 +113,16 @@ ErrorStatus i2c_write_IT(uint8_t WriteToAddr, uint8_t ReadFromAddr, uint16_t TxS
 
 void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, uint16_t AddrMatchCode)
 {
-	uint8_t *pGameData = (uint8_t*)&game_module_data;
-	uint8_t *pHframe = (uint8_t*)&header_frame;
+	uint8_t *pData = (uint8_t*)&game_module_data;
 
-	uint8_t ReadWriteAddr = pHframe[RW_ADDR_REG];
-	uint8_t WriteToReadFromAddr = pHframe[W_TO_R_FROM_ADDR_REG];
+	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[QueCounter];
+	uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[QueCounter];
 
-	uint16_t size = ((uint16_t)pHframe[DATA_SIZE_MSB_REG] << 8) | pHframe[DATA_SIZE_LSB_REG];
+	uint8_t ReadWriteAddr = pBufferHeader[RW_ADDR_REG];
+
+	uint8_t WriteToReadFromAddr = pBufferHeader[W_TO_R_FROM_ADDR_REG];
+
+	uint16_t size = ((uint16_t)pBufferHeader[DATA_SIZE_MSB_REG] << 8) | pBufferHeader[DATA_SIZE_LSB_REG];
 
 	switch(step)
 	{
@@ -105,12 +130,12 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 	case SLAVE_FIRST_TRIG:
 		if(TransferDirection == I2C_DIRECTION_TRANSMIT)
 		{
-			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE, I2C_FIRST_AND_LAST_FRAME);
+			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE, I2C_FIRST_AND_LAST_FRAME);
 
 		}
 		else if(TransferDirection == I2C_DIRECTION_RECEIVE)
 		{
-			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE, I2C_FIRST_AND_LAST_FRAME);
+			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE, I2C_FIRST_AND_LAST_FRAME);
 
 			//reset int pin
 			HAL_GPIO_WritePin(SLAVE_INT_GPIO_Port, SLAVE_INT_Pin, RESET);
@@ -121,11 +146,13 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 	case MASTER_SECOND_TRIG:
 		if(TransferDirection == I2C_DIRECTION_TRANSMIT)
 		{
-			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pGameData[ReadWriteAddr], size, I2C_FIRST_AND_LAST_FRAME);
+			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pBuffer[0], size, I2C_FIRST_AND_LAST_FRAME);
 		}
 		else if(TransferDirection == I2C_DIRECTION_RECEIVE)
 		{
-			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pGameData[ReadWriteAddr], size, I2C_FIRST_AND_LAST_FRAME);
+			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pData[ReadWriteAddr], size, I2C_FIRST_AND_LAST_FRAME);
+
+			memcpy(pBuffer, pData + ReadWriteAddr, size);
 		}
 
 		break;
@@ -134,11 +161,13 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 
 		if(TransferDirection == I2C_DIRECTION_TRANSMIT)
 		{
-			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pGameData[WriteToReadFromAddr], size, I2C_FIRST_AND_LAST_FRAME);
+			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pBuffer[0], size, I2C_FIRST_AND_LAST_FRAME);
 		}
 		else if(TransferDirection == I2C_DIRECTION_RECEIVE)
 		{
-			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pGameData[WriteToReadFromAddr], size, I2C_LAST_FRAME);
+			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pData[WriteToReadFromAddr], size, I2C_LAST_FRAME);
+
+			memcpy(pBuffer, pData + WriteToReadFromAddr, size);
 		}
 
 		break;
@@ -152,36 +181,53 @@ void HAL_I2C_SlaveTxCpltCallback(I2C_HandleTypeDef *hi2c)
 {
 	if(step == SLAVE_FIRST_TRIG)
 	{
-		uint8_t *pHframe = (uint8_t*)&header_frame;
+		uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[QueCounter];
 
 		step = SLAVE_SECOND_TRIG;
 
 		//reset data ready bit to 0
-		pHframe[RW_DRDY_REG] &= ~DRDY_MASK;
+		pBufferHeader[RW_INFO_REG] &= ~DRDY_MASK;
 	}
 	else
 	{
 		step = MASTER_FIRST_TRIG;
+
+		//increment RxTxBuffer(Header) counter
+		QueCounter++;
+		RxTxBusyFlag = false;
+		NewDataFlag = true;
+
+		//wrap around if the que hit the last segment
+		if(QueCounter >= MAX_QUEUE_SIZE)
+			QueCounter = 0;
 	}
-
-
 
 }
 
 void HAL_I2C_SlaveRxCpltCallback(I2C_HandleTypeDef *hi2c)
 {
 	if(step == MASTER_FIRST_TRIG)
+	{
 		step = MASTER_SECOND_TRIG;
+	}
 	else
+	{
 		step = MASTER_FIRST_TRIG;
+
+		//increment RxTxBuffer(Header) counter
+		QueCounter++;
+		RxTxBusyFlag = false;
+		NewDataFlag = true;
+
+		//wrap around if the que hit the last segment
+		if(QueCounter >= MAX_QUEUE_SIZE)
+			QueCounter = 0;
+	}
 }
 
 void HAL_I2C_ListenCpltCallback(I2C_HandleTypeDef *hi2c)
 {
-//	uint8_t *pdata = spel_module_register_map;
-	count++;
 	HAL_I2C_EnableListen_IT(hi2c);
-
 }
 
 // Foutafhandeling voor busfouten

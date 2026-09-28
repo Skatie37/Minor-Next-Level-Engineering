@@ -70,8 +70,11 @@ extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
 extern uint8_t button_count;
 
 extern Data_Structure_TypeDef main_module_data;
-extern Header_Frame_TypeDef header_frame;
+extern uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE][HEADER_FRAME_SIZE];
 extern Game_Data_TypeDef game_data;
+
+extern uint8_t QueCounter;
+
 uint8_t *pGameData = (uint8_t *)&main_module_data;
 
 
@@ -126,7 +129,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 		}
 	}
 
-	uint8_t *pHframe = (uint8_t*)&header_frame;
+	uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[QueCounter];
 
 	/********************************************
 	* GAME MODULE 1 INTERRUPT CALLBACK
@@ -135,7 +138,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	{
 		//counter that counts howmany interrupts have been triggered
 		game_data.slave_int_counter++;
-		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_4_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_4_DEV_ADDR<<1), &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
 	}
 	/********************************************
 	* GAME MODULE 2 INTERRUPT CALLBACK
@@ -144,7 +147,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	{
 		//counter that counts howmany interrupts have been triggered
 		game_data.slave_int_counter++;
-		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_3_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_3_DEV_ADDR<<1), &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
 	}
 	/********************************************
 	* GAME MODULE 3 INTERRUPT CALLBACK
@@ -153,7 +156,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	{
 		//counter that counts howmany interrupts have been triggered
 		game_data.slave_int_counter++;
-		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_2_DEV_ADDR<<1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_2_DEV_ADDR<<1), &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
 	}
 
 }
@@ -203,6 +206,7 @@ HAL_Delay(1000);
   pwm_init(&htim1);
   timer_init();
   addr_led_init();
+  i2c_init();
   button_init(&hbtn1, BUTTON_GPIO_Port, BUTTON_Pin);
   led_rgb_init(&hrgb1, &htim1, TIM_CHANNEL_3, TIM_CHANNEL_1, TIM_CHANNEL_2);
 
@@ -235,6 +239,7 @@ HAL_Delay(1000);
 	  addr_led_do();
 	  led_rgb_do(&hrgb1);
 	  button_do();
+	  mm_process_comm_do();
 
 
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
@@ -259,6 +264,7 @@ HAL_Delay(1000);
 		  {
 			  gamestate = GAME_IDLE;
 		  }
+
 		  break;
 	/*******************************************************************
 	* 	GAME_IDLE
@@ -267,13 +273,16 @@ HAL_Delay(1000);
 		  //SHORT BUTTON PRESS
 		  if(btn1_state == BTN_SHORT_PRESS)
 		  {
-			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_3_REG, 1);
+			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_3_REG, DUMMY_ADDR_2_REG, 1);
+//			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_3_REG, 1);
 
 		  }
 		  //LONG BUTTON PRESS
 		  else if(btn1_state == BTN_LONG_PRESS)
 		  {
-			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_4_REG, 1);
+			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_4_REG, DUMMY_ADDR_2_REG, 1);
+//			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_4_REG, 1);
+
 		  }
 
 		  break;
@@ -292,6 +301,7 @@ HAL_Delay(1000);
 		  {
 
 		  }
+
 		  break;
 
 	/*******************************************************************
@@ -308,6 +318,7 @@ HAL_Delay(1000);
 		  {
 
 		  }
+
 		  break;
 
 	/*******************************************************************
@@ -324,6 +335,7 @@ HAL_Delay(1000);
 		  {
 
 		  }
+
 		  break;
 
 	  }

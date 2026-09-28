@@ -51,11 +51,14 @@ typedef struct
 /*****************************************
  * COMMUNICATION DEFINES
  ****************************************/
-#define NOT_READY										UINT8_C(0x00)
-#define READ_READY										UINT8_C(0x01)
-#define WRITE_READY										UINT8_C(0x02)
+#define NOT_READY											UINT8_C(0x00)
+#define READ_READY											UINT8_C(0x01)
+#define WRITE_READY											UINT8_C(0x02)
 
-
+/*****************************************
+ * MAIN MODULE DEFINES
+ ****************************************/
+#define MODULE_DEV_ADDR										MAIN_MODULE_DEV_ADDR
 
 /*****************************************
  * GAMESTATUS DEFINES
@@ -71,6 +74,7 @@ typedef struct
  * FUNCTION DEFINES
  ****************************************/
 void app_mm_init(void);
+void mm_process_comm_do(void);
 void app_mm_scan_modules(Game_Data_TypeDef *pgame_data);
 uint8_t mm_handle_int_data(Game_Data_TypeDef *pgame_data);
 uint16_t app_mm_get_mod_conn_mask(void);

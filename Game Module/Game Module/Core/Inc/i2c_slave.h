@@ -10,6 +10,10 @@
 
 
 #include "main.h"
+#include "stdbool.h"
+
+#define MAX_BUFFER_SIZE						64
+#define MAX_QUEUE_SIZE						10
 
 typedef enum
 {
