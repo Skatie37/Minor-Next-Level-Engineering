@@ -8412,13 +8412,13 @@
 			(uuid "0b14e560-bb16-4477-bf4d-9e1b73f24801")
 		)
 		(pin "3"
-			(uuid "dea5d113-5f23-4796-a05a-f364136d8c76")
+			(uuid "dea5d113-5f23-4796-a05a-f364136d8c77")
 		)
 		(pin "5"
-			(uuid "efae3b5c-93be-40e0-9899-749008674413")
+			(uuid "efae3b5c-93be-40e0-9899-749008674414")
 		)
 		(pin "4"
-			(uuid "2353a8da-aa3b-468e-ac32-dda975b0dbc8")
+			(uuid "2353a8da-aa3b-468e-ac32-dda975b0dbc9")
 		)
 		(instances
 			(project "Game Module 2 PCB"
@@ -8438,7 +8438,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "e0e262e9-85df-4151-a12f-83dd363af414")
+		(uuid "e0e262e9-85df-4151-a12f-83dd363af415")
 		(property "Reference" "Q3"
 			(at 77.47 69.8499 0)
 			(effects
@@ -8602,22 +8602,22 @@
 			)
 		)
 		(pin "6"
-			(uuid "ef88f2b5-2b36-4d91-9b81-0d68699ccb04")
+			(uuid "ef88f2b5-2b36-4d91-9b81-0d68699ccb06")
 		)
 		(pin "1"
-			(uuid "49c343cf-9afd-484e-98eb-c64be43240d1")
+			(uuid "49c343cf-9afd-484e-98eb-c64be43240d3")
 		)
 		(pin "2"
-			(uuid "0b14e560-bb16-4477-bf4d-9e1b73f24801")
+			(uuid "0b14e560-bb16-4477-bf4d-9e1b73f24803")
 		)
 		(pin "3"
-			(uuid "dea5d113-5f23-4796-a05a-f364136d8c76")
+			(uuid "dea5d113-5f23-4796-a05a-f364136d8c78")
 		)
 		(pin "5"
-			(uuid "efae3b5c-93be-40e0-9899-749008674413")
+			(uuid "efae3b5c-93be-40e0-9899-749008674415")
 		)
 		(pin "4"
-			(uuid "2353a8da-aa3b-468e-ac32-dda975b0dbc8")
+			(uuid "2353a8da-aa3b-468e-ac32-dda975b0dbca")
 		)
 		(instances
 			(project "Game Module 2 PCB"

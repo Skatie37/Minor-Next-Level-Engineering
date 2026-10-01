@@ -2616,10 +2616,10 @@
 		(uuid "5e1832a2-7cd7-424f-b1a8-1b6eef932814")
 	)
 	(junction
-		(at 41.91 31.75)
+		(at 57.15 31.75)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "60067a36-3afc-4169-b0bf-f4a554d8bff4")
+		(uuid "5e3316cf-b7d7-4b80-8196-12266fb5078f")
 	)
 	(junction
 		(at 101.6 31.75)
@@ -2814,12 +2814,6 @@
 		(uuid "decbaed3-8304-425e-99c1-3f7a94b898d2")
 	)
 	(junction
-		(at 50.8 31.75)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e142854b-c1be-49a2-ad1b-cf44ba5d4cda")
-	)
-	(junction
 		(at 119.38 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2993,6 +2987,16 @@
 	)
 	(wire
 		(pts
+			(xy 57.15 31.75) (xy 62.23 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15d5c509-eda8-4f30-8fc3-2c49c095e505")
+	)
+	(wire
+		(pts
 			(xy 31.75 33.02) (xy 31.75 31.75)
 		)
 		(stroke
@@ -3163,7 +3167,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 29.21) (xy 50.8 31.75)
+			(xy 57.15 29.21) (xy 57.15 31.75)
 		)
 		(stroke
 			(width 0)
@@ -4193,7 +4197,7 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 31.75) (xy 41.91 31.75)
+			(xy 31.75 31.75) (xy 57.15 31.75)
 		)
 		(stroke
 			(width 0)
@@ -4263,16 +4267,6 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 31.75) (xy 50.8 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d4d91f81-771c-4bb7-8883-87b3b8b760f7")
-	)
-	(wire
-		(pts
 			(xy 124.46 71.12) (xy 119.38 71.12)
 		)
 		(stroke
@@ -4333,16 +4327,6 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 29.21) (xy 41.91 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df262b91-96c5-4029-9d31-14c2b0dd5fd7")
-	)
-	(wire
-		(pts
 			(xy 93.98 121.92) (xy 88.9 121.92)
 		)
 		(stroke
@@ -4350,16 +4334,6 @@
 			(type default)
 		)
 		(uuid "e1b070cc-7577-48de-9b1a-589199dd08e1")
-	)
-	(wire
-		(pts
-			(xy 50.8 31.75) (xy 62.23 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e460041c-8c4d-427e-b463-486c834ac379")
 	)
 	(wire
 		(pts
@@ -7201,7 +7175,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 50.8 29.21 0)
+		(at 57.15 29.21 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7210,7 +7184,7 @@
 		(fields_autoplaced yes)
 		(uuid "37f9bd92-808f-42b5-9559-c2e928a1b524")
 		(property "Reference" "#PWR012"
-			(at 50.8 33.02 0)
+			(at 57.15 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7219,7 +7193,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 50.8 24.13 0)
+			(at 57.15 24.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7227,7 +7201,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 29.21 0)
+			(at 57.15 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7236,7 +7210,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 29.21 0)
+			(at 57.15 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7245,7 +7219,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 50.8 29.21 0)
+			(at 57.15 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10872,72 +10846,6 @@
 			(project "Game Module 1 PCB"
 				(path "/6e71e1f8-4fa2-4625-a9cf-aca949f0eac9/fc746d9a-8031-457f-8402-64b2a64ba413"
 					(reference "D3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 41.91 29.21 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "af63ef1e-f39d-463c-96bf-de1bf8d72265")
-		(property "Reference" "#FLG02"
-			(at 41.91 27.305 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 41.91 24.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 41.91 29.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 41.91 29.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 41.91 29.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "45adba20-79df-4876-8c0d-849a8ff361b0")
-		)
-		(instances
-			(project ""
-				(path "/6e71e1f8-4fa2-4625-a9cf-aca949f0eac9/fc746d9a-8031-457f-8402-64b2a64ba413"
-					(reference "#FLG02")
 					(unit 1)
 				)
 			)

@@ -5,6 +5,29 @@
 	(uuid "7e106200-054e-4246-9044-cba54a717077")
 	(paper "A4")
 	(lib_symbols)
+	(text_box "TODO:\n\n- Pull down resistor on the EXTI pins\n"
+		(exclude_from_sim no)
+		(at -80.01 82.55 0)
+		(size 67.31 81.28)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+				(color 255 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "b133268d-03ef-4687-a3c8-c39fb6e748c0")
+	)
 	(image
 		(at -40.64 33.02)
 		(scale 1.74214)
