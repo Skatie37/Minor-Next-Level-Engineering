@@ -56,6 +56,9 @@ dkms.conf
 
 
 # Standaard KiCad back-up en tijdelijke bestanden
+Game Module/Game Module 1 PCB/Game Module 1 PCB-backups/
+Game Module/Game Module 2 PCB/Game Module 2 PCB-backups/
+Game Module/Game Module TEMPLATE/Game Module TEMPLATE-backups
 *.bak
 *.kicad_pcb-bak
 *.kicad_sch-bak
