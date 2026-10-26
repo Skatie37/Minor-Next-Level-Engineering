@@ -35,18 +35,17 @@ extern I2C_HandleTypeDef hi2c1;
 
 void app_mm_init(void)
 {
-	Data_Structure_TypeDef *app_data 	= &main_module_data;
-	Game_Data_TypeDef *pgame_data = &game_data;
-
+	Data_Structure_TypeDef *pdata		= &main_module_data;
+	Game_Data_TypeDef *pgame_data		= &game_data;
 
 	//TODO temp dev addr
-	app_data->MODULE_ID 				= MODULE_DEV_ADDR;
+	pdata->DEV_ADDR 					= MODULE_DEV_ADDR;
 
-	app_data->DUMMY_ADDR_1 				= 0x11;
-	app_data->DUMMY_ADDR_2 				= 0x22;
-	app_data->DUMMY_ADDR_3 				= 0x33;
-	app_data->DUMMY_ADDR_4 				= 0x44;
-	app_data->DUMMY_ADDR_5 				= 0x55;
+	pdata->DUMMY_ADDR_1 				= 0x11;
+	//there is no dummy addr 2
+	pdata->DUMMY_ADDR_3 				= 0x33;
+	pdata->DUMMY_ADDR_4 				= 0x44;
+	pdata->DUMMY_ADDR_5 				= 0x55;
 
 	pgame_data->module_dev_address[1] = GAME_MODULE_1_DEV_ADDR;
 	pgame_data->module_dev_address[2] = GAME_MODULE_2_DEV_ADDR;
@@ -156,4 +155,3 @@ uint16_t app_mm_get_mod_conn_mask(void)
 {
 	return game_data.conn_modules_mask;
 }
-

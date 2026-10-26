@@ -97,7 +97,7 @@ void app_gm_init(void)
 	app_data->DEV_ADDR					= MODULE_DEV_ADDR;
 
 	app_data->DUMMY_ADDR_1 				= 0x11;	//17
-	app_data->DUMMY_ADDR_2 				= 0x22;	//34
+// dummy addr doesnt exist
 	app_data->DUMMY_ADDR_3 				= 0x33;	//51
 	app_data->DUMMY_ADDR_4 				= 0x44; //68
 	app_data->DUMMY_ADDR_5 				= 0x55;	//85

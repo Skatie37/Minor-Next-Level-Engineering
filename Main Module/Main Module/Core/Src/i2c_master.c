@@ -45,7 +45,7 @@ ErrorStatus i2c_read_IT(uint8_t DevAddress, uint8_t ReadAddr, uint8_t WriteToAdd
 
 	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[QueCounter];
 
-	pRxTxBuffer[DEV_ADDR_REG]						= DevAddress;
+	pRxTxBuffer[HF_DEV_ADDR_REG]					= DevAddress;
 
 	pRxTxBuffer[RW_INFO_REG] 						= RW_SET_READ | MSTR_DATA_MASK;										// set READ and data from master bit
 
@@ -74,7 +74,7 @@ ErrorStatus i2c_write_IT(uint8_t DevAddress, uint8_t WriteAddr, uint8_t ReadFrom
 
 	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[QueCounter];
 
-	pRxTxBuffer[DEV_ADDR_REG]						= DevAddress;
+	pRxTxBuffer[HF_DEV_ADDR_REG]					= DevAddress;
 
 	pRxTxBuffer[RW_INFO_REG] 						= RW_SET_WRITE | MSTR_DATA_MASK;									// set WRITE and data from master bit
 
@@ -103,7 +103,7 @@ ErrorStatus i2c_read(uint8_t DevAddress, uint8_t ReadAddr, uint8_t WriteToAddr, 
 	uint8_t *pHframe = (uint8_t*)&header_frame;
 	uint8_t *pGameData = (uint8_t*)&main_module_data;
 
-	pHframe[DEV_ADDR_REG]						= DevAddress;
+	pHframe[HF_DEV_ADDR_REG]					= DevAddress;
 
 	pHframe[RW_INFO_REG] 						= RW_SET_READ | MSTR_DATA_MASK;										// set READ and data from master bit
 
@@ -135,7 +135,7 @@ ErrorStatus i2c_write(uint8_t DevAddress, uint8_t WriteAddr, uint8_t ReadFromAdd
 	uint8_t *pHframe = (uint8_t*)&header_frame;
 	uint8_t *pGameData = (uint8_t*)&main_module_data;
 
-	pHframe[DEV_ADDR_REG]						= DevAddress;
+	pHframe[HF_DEV_ADDR_REG]					= DevAddress;
 
 	pHframe[RW_INFO_REG] 						= RW_SET_WRITE | MSTR_DATA_MASK;									// set WRITE and data from master bit
 
@@ -167,11 +167,11 @@ void HAL_I2C_MasterRxCpltCallback(I2C_HandleTypeDef *hi2c)
 	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[QueCounter];
 	uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[QueCounter];
 
-	uint8_t DevAddress = pBufferHeader[DEV_ADDR_REG];									//byte 1 contains the Device Address (game ID)
+	uint8_t DevAddress = pBufferHeader[HF_DEV_ADDR_REG];									//byte 1 contains the Device Address (game ID)
 
-	uint8_t rwDRdyBit = pBufferHeader[RW_INFO_REG];									//byte 2 contains the read/write bit
+	uint8_t rwDRdyBit = pBufferHeader[RW_INFO_REG];											//byte 2 contains the read/write bit
 
-	uint8_t ReadWriteAddr = pBufferHeader[RW_ADDR_REG];								//byte 3 contains the read/write reg address
+	uint8_t ReadWriteAddr = pBufferHeader[RW_ADDR_REG];										//byte 3 contains the read/write reg address
 
 	uint16_t size = ((uint16_t)pBufferHeader[DATA_SIZE_MSB_REG] << 8) | pBufferHeader[DATA_SIZE_LSB_REG];		//byte 5 and 6 contains the data size
 
@@ -184,6 +184,7 @@ void HAL_I2C_MasterRxCpltCallback(I2C_HandleTypeDef *hi2c)
 	{
 		HAL_I2C_Master_Transmit_IT(hi2c, (DevAddress << 1), &pData[ReadWriteAddr], size);
 
+		//TODO move this out of the callback function
 		memcpy(pBuffer, pData + ReadWriteAddr, size);
 
 		transmit_step++;
@@ -195,8 +196,6 @@ void HAL_I2C_MasterRxCpltCallback(I2C_HandleTypeDef *hi2c)
 	else if((rwDRdyBit & RW_MASK) == RW_SET_WRITE && transmit_step == 0)
 	{
 		HAL_I2C_Master_Receive_IT(hi2c, (DevAddress << 1), &pBuffer[0], size);
-
-
 
 		transmit_step++;
 	}
@@ -224,7 +223,7 @@ void HAL_I2C_MasterTxCpltCallback(I2C_HandleTypeDef *hi2c)
 	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[QueCounter];
 	uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[QueCounter];
 
-	uint8_t DevAddress = pBufferHeader[DEV_ADDR_REG];									//byte 1 contains the Device Address
+	uint8_t DevAddress = pBufferHeader[HF_DEV_ADDR_REG];							//byte 1 contains the Device Address
 
 	uint8_t rwDRdyBit = pBufferHeader[RW_INFO_REG];									//byte 2 contains the read/write bit
 

@@ -70,6 +70,7 @@ extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
 extern uint8_t button_count;
 
 extern Data_Structure_TypeDef main_module_data;
+extern uint8_t RxTxBuffer[MAX_QUEUE_SIZE][MAX_BUFFER_SIZE];
 extern uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE][HEADER_FRAME_SIZE];
 extern Game_Data_TypeDef game_data;
 
@@ -162,6 +163,133 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 }
 
 
+uint8_t counter = 0;
+bool err_code = false;
+
+bool test(void)
+{
+
+
+
+	switch(counter)
+	{
+	case 1:
+		i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_4_REG, DUMMY_ADDR_5_REG, 1);
+
+		break;
+	case 2:
+		//device address
+		if(RxTxBufferHeader[0][HF_DEV_ADDR_REG] != GAME_MODULE_3_DEV_ADDR)
+			err_code = true;
+		//RW BIT
+		if((RxTxBufferHeader[0][RW_INFO_REG] & MSTR_DATA_MASK) != MSTR_DATA)
+			err_code = true;
+
+		if((RxTxBufferHeader[0][RW_INFO_REG] & RW_MASK) != RW_SET_READ)
+			err_code = true;
+		//the address we are reading from
+		if(RxTxBufferHeader[0][RW_ADDR_REG] != DUMMY_ADDR_4_REG)
+			err_code = true;
+
+		if(RxTxBufferHeader[0][W_TO_R_FROM_ADDR_REG] != DUMMY_ADDR_5_REG)
+			err_code = true;
+
+		if(RxTxBufferHeader[0][DATA_SIZE_LSB_REG] != 0x01)
+			err_code = true;
+
+		if(RxTxBufferHeader[0][DATA_SIZE_MSB_REG] != 0x00)
+			err_code = true;
+
+		if(main_module_data.DUMMY_ADDR_5 != 0x44)
+			err_code = true;
+
+		if(RxTxBuffer[0][0] != 0x44)
+			err_code = true;
+
+		i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_3_REG, DUMMY_ADDR_1_REG, 1);
+
+		break;
+	case 3:
+		//device address
+		if(RxTxBufferHeader[1][HF_DEV_ADDR_REG] != GAME_MODULE_3_DEV_ADDR)
+			err_code = true;
+		//RW BIT
+		if((RxTxBufferHeader[1][RW_INFO_REG] & MSTR_DATA_MASK) != MSTR_DATA)
+			err_code = true;
+
+		if((RxTxBufferHeader[1][RW_INFO_REG] & RW_MASK) != RW_SET_WRITE)
+			err_code = true;
+		//the address we are reading from
+		if(RxTxBufferHeader[1][RW_ADDR_REG] != DUMMY_ADDR_3_REG)
+			err_code = true;
+
+		if(RxTxBufferHeader[1][W_TO_R_FROM_ADDR_REG] != DUMMY_ADDR_1_REG)
+			err_code = true;
+
+		if(RxTxBufferHeader[1][DATA_SIZE_LSB_REG] != 0x01)
+			err_code = true;
+
+		if(RxTxBufferHeader[1][DATA_SIZE_MSB_REG] != 0x00)
+			err_code = true;
+
+		if(RxTxBuffer[1][0] != 0x11)
+			err_code = true;
+
+		i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_3_REG, DUMMY_ADDR_5_REG, 1);
+
+		break;
+	case 4:
+		//device address
+		if(RxTxBufferHeader[2][HF_DEV_ADDR_REG] != GAME_MODULE_3_DEV_ADDR)
+			err_code = true;
+
+		if((RxTxBufferHeader[2][RW_INFO_REG] & RW_MASK) != RW_SET_READ)
+			err_code = true;
+		//RW BIT
+		if((RxTxBufferHeader[2][RW_INFO_REG] & MSTR_DATA_MASK) != MSTR_DATA)
+			err_code = true;
+		//the address we are reading from
+		if(RxTxBufferHeader[2][RW_ADDR_REG] != DUMMY_ADDR_3_REG)
+			err_code = true;
+
+		if(RxTxBufferHeader[2][W_TO_R_FROM_ADDR_REG] != DUMMY_ADDR_5_REG)
+			err_code = true;
+
+		if(RxTxBufferHeader[2][DATA_SIZE_LSB_REG] != 0x01)
+			err_code = true;
+
+		if(RxTxBufferHeader[2][DATA_SIZE_MSB_REG] != 0x00)
+			err_code = true;
+
+		if(main_module_data.DUMMY_ADDR_5 != 0x11)
+			err_code = true;
+
+		if(RxTxBuffer[2][0] != 0x11)
+			err_code = true;
+		break;
+	case 5:
+
+		break;
+	case 6:
+
+		break;
+	case 7:
+
+		break;
+	case 8:
+
+		break;
+	case 9:
+		if(err_code != true)
+			HAL_GPIO_WritePin(USER_LED_GPIO_Port, USER_LED_Pin, SET);
+		break;
+
+	default:
+	}
+
+	return SUCCESS;
+}
+
 /* USER CODE END 0 */
 
 /**
@@ -242,6 +370,24 @@ HAL_Delay(1000);
 	  mm_process_comm_do();
 
 
+	  if(timer_is_flag(T100MS))
+	  {
+		  counter++;
+		  test();
+	  }
+
+
+
+
+//	  if(main_module_data.DUMMY_ADDR_5 == 0x44)
+//	  {
+//		  HAL_GPIO_WritePin(USER_LED_GPIO_Port,USER_LED_Pin, SET);
+//		  HAL_Delay(1000);
+//		  HAL_GPIO_WritePin(USER_LED_GPIO_Port,USER_LED_Pin, RESET);
+//		  main_module_data.DUMMY_ADDR_5 = 0x55;
+//	  }
+
+
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 
 	/*******************************************************************
@@ -273,15 +419,15 @@ HAL_Delay(1000);
 		  //SHORT BUTTON PRESS
 		  if(btn1_state == BTN_SHORT_PRESS)
 		  {
-			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_3_REG, DUMMY_ADDR_2_REG, 1);
-//			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_3_REG, 1);
+			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_3_REG, DUMMY_ADDR_5_REG, 1);
+//			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_5_REG, DUMMY_ADDR_3_REG, 1);
 
 		  }
 		  //LONG BUTTON PRESS
 		  else if(btn1_state == BTN_LONG_PRESS)
 		  {
-			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_4_REG, DUMMY_ADDR_2_REG, 1);
-//			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_2_REG, DUMMY_ADDR_4_REG, 1);
+			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_4_REG, DUMMY_ADDR_5_REG, 1);
+//			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_5_REG, DUMMY_ADDR_4_REG, 1);
 
 		  }
 

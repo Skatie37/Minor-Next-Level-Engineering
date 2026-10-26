@@ -51,7 +51,7 @@ ErrorStatus i2c_read_IT(uint8_t ReadFromAddr, uint8_t WriteToAddr, uint16_t RxSi
 	step = SLAVE_FIRST_TRIG;
 
 	//target device address
-	pRxTxBuffer[DEV_ADDR_REG]							= MODULE_DEV_ADDR;
+	pRxTxBuffer[HF_DEV_ADDR_REG]						= MODULE_DEV_ADDR;
 
 	//set READ bit and DATA READY bit
 	pRxTxBuffer[RW_INFO_REG] 							= RW_SET_READ | DRDY_RDY;
@@ -91,7 +91,7 @@ ErrorStatus i2c_write_IT(uint8_t WriteToAddr, uint8_t ReadFromAddr, uint16_t TxS
 
 	step = SLAVE_FIRST_TRIG;
 
-	pRxTxBuffer[DEV_ADDR_REG]						= MODULE_DEV_ADDR;
+	pRxTxBuffer[HF_DEV_ADDR_REG]					= MODULE_DEV_ADDR;
 	//set WRITE bit and DATA READY bit
 	pRxTxBuffer[RW_INFO_REG] 						= RW_SET_WRITE | DRDY_RDY;
 
@@ -144,30 +144,40 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 		break;
 
 	case MASTER_SECOND_TRIG:
+		/********************************************
+		* WRITE MODE (MASTER WANTS TO WRITE)
+		********************************************/
 		if(TransferDirection == I2C_DIRECTION_TRANSMIT)
 		{
 			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pBuffer[0], size, I2C_FIRST_AND_LAST_FRAME);
 		}
+		/********************************************
+		* READ MODE (MASTER WANTS TO READ)
+		********************************************/
 		else if(TransferDirection == I2C_DIRECTION_RECEIVE)
 		{
 			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pData[ReadWriteAddr], size, I2C_FIRST_AND_LAST_FRAME);
 
+			//TODO move this out of the callback function
 			memcpy(pBuffer, pData + ReadWriteAddr, size);
 		}
 
 		break;
 
 	case SLAVE_SECOND_TRIG:
-
+		/********************************************
+		* READ MODE (SLAVE WANTS TO READ)
+		********************************************/
 		if(TransferDirection == I2C_DIRECTION_TRANSMIT)
 		{
 			HAL_I2C_Slave_Seq_Receive_IT(hi2c, &pBuffer[0], size, I2C_FIRST_AND_LAST_FRAME);
 		}
+		/********************************************
+		* WRITE MODE (SLAVE WANTS TO WRITE)
+		********************************************/
 		else if(TransferDirection == I2C_DIRECTION_RECEIVE)
 		{
 			HAL_I2C_Slave_Seq_Transmit_IT(hi2c, &pData[WriteToReadFromAddr], size, I2C_LAST_FRAME);
-
-			memcpy(pBuffer, pData + WriteToReadFromAddr, size);
 		}
 
 		break;

@@ -16,117 +16,117 @@ typedef struct __attribute__((packed))
 	/************************************************************
 	 * IF YOU MAKE CHANGES HERE, ADJUST THE MODULE DEFINES
 	 ***********************************************************/
-
-	//BYTE 80 (0x50)
-	uint8_t DUMMY_ADDR_5;
-
-	//BYTE 65 - 79 (0x41 - 0x4F)
-	uint8_t RESERVED_4[15];
-
-	//BYTE 64 (0x40)
-	uint8_t DUMMY_ADDR_4;
-
-	//BYTE 49 - 63 (0x31 - 0x3F)
-	uint8_t RESERVED_3[15];
-
-	//BYTE 48 (0x30)
-	uint8_t DUMMY_ADDR_3;
-
-	//BYTE 39 - 31 (0x27 - 0x2F)
-	uint8_t RESERVED_2[9];
-
-	//BYTE 38 (0x26)
-	uint8_t GAME_MOD_11_ID_MSB;
-
-	//BYTE 37 (0x25)
-	uint8_t GAME_MOD_11_ID_LSB;
-
-	//BYTE 36 (0x24)
-	uint8_t GAME_MOD_10_ID_MSB;
-
-	//BYTE 35 (0x23)
-	uint8_t GAME_MOD_10_ID_LSB;
-
-	//BYTE 34 (0x22)
-	uint8_t GAME_MOD_9_ID_MSB;
-
-	//BYTE 33 (0x21)
-	uint8_t GAME_MOD_9_ID_LSB;
-
-	//BYTE 32 (0x20)
-	uint8_t GAME_MOD_8_ID_MSB;
-
-	//BYTE 31 (0x1F)
-	uint8_t GAME_MOD_8_ID_LSB;
-
-	//BYTE 30 (0x1E)
-	uint8_t GAME_MOD_7_ID_MSB;
-
-	//BYTE 29 (0x1D)
-	uint8_t GAME_MOD_7_ID_LSB;
-
-	//BYTE 28 (0x1C)
-	uint8_t GAME_MOD_6_ID_MSB;
-
-	//BYTE 27 (0x1B)
-	uint8_t GAME_MOD_6_ID_LSB;
-
-	//BYTE 26 (0x1A)
-	uint8_t GAME_MOD_5_ID_MSB;
-
-	//BYTE 25 (0x19)
-	uint8_t GAME_MOD_5_ID_LSB;
-
-	//BYTE 24 (0x18)
-	uint8_t GAME_MOD_4_ID_MSB;
-
-	//BYTE 23 (0x17)
-	uint8_t GAME_MOD_4_ID_LSB;
-
-	//BYTE 22 (0x16)
-	uint8_t GAME_MOD_3_ID_MSB;
-
-	//BYTE 21 (0x15)
-	uint8_t GAME_MOD_3_ID_LSB;
-
-	//BYTE 20 (0x14)
-	uint8_t GAME_MOD_2_ID_MSB;
-
-	//BYTE 19 (0x13)
-	uint8_t GAME_MOD_2_ID_LSB;
-
-	//BYTE 18 (0x12)
-	uint8_t GAME_MOD_1_ID_MSB;
-
-	//BYTE 17 (0x11)
-	uint8_t GAME_MOD_1_ID_LSB;
-
-	//BYTE 16 (0x10)
-	uint8_t DUMMY_ADDR_1;
-
-	//BYTE 15 (0x0F)
-	uint8_t ACTV_MOD_MSB;
-
-	//BYTE 14 (0x0E)
-	uint8_t ACTV_MOD_LSB;
-
-	//BYTE 5-13 (0x04 - 0x0D)
-	uint8_t RESERVED_1[9];
-
-	//BYTE 4 (0x04)
-	uint8_t GAME_STATUS;
-
-	//BYTE 3 (0x03)
-	uint8_t ERR_CODE;
-
-	//BYTE 2 (0x01)
-	uint8_t GAME_ID_MSB;
+	//BYTE 0 (0x00)
+	uint8_t DEV_ADDR;
 
 	//BYTE 1 (0x01)
 	uint8_t GAME_ID_LSB;
 
-	//BYTE 0 (0x00)
-	uint8_t DEV_ADDR;
+	//BYTE 2 (0x01)
+	uint8_t GAME_ID_MSB;
+
+	//BYTE 3 (0x03)
+	uint8_t ERR_CODE;
+
+	//BYTE 4 (0x04)
+	uint8_t GAME_STATUS;
+
+	//BYTE 5-13 (0x04 - 0x0D)
+	uint8_t RESERVED_1[9];
+
+	//BYTE 14 (0x0E)
+	uint8_t ACTV_MOD_LSB;
+
+	//BYTE 15 (0x0F)
+	uint8_t ACTV_MOD_MSB;
+
+	//BYTE 16 (0x10)
+	uint8_t DUMMY_ADDR_1;
+
+	//BYTE 17 (0x11)
+	uint8_t GAME_MOD_1_ID_LSB;
+
+	//BYTE 18 (0x12)
+	uint8_t GAME_MOD_1_ID_MSB;
+
+	//BYTE 19 (0x13)
+	uint8_t GAME_MOD_2_ID_LSB;
+
+	//BYTE 20 (0x14)
+	uint8_t GAME_MOD_2_ID_MSB;
+
+	//BYTE 21 (0x15)
+	uint8_t GAME_MOD_3_ID_LSB;
+
+	//BYTE 22 (0x16)
+	uint8_t GAME_MOD_3_ID_MSB;
+
+	//BYTE 23 (0x17)
+	uint8_t GAME_MOD_4_ID_LSB;
+
+	//BYTE 24 (0x18)
+	uint8_t GAME_MOD_4_ID_MSB;
+
+	//BYTE 25 (0x19)
+	uint8_t GAME_MOD_5_ID_LSB;
+
+	//BYTE 26 (0x1A)
+	uint8_t GAME_MOD_5_ID_MSB;
+
+	//BYTE 27 (0x1B)
+	uint8_t GAME_MOD_6_ID_LSB;
+
+	//BYTE 28 (0x1C)
+	uint8_t GAME_MOD_6_ID_MSB;
+
+	//BYTE 29 (0x1D)
+	uint8_t GAME_MOD_7_ID_LSB;
+
+	//BYTE 30 (0x1E)
+	uint8_t GAME_MOD_7_ID_MSB;
+
+	//BYTE 31 (0x1F)
+	uint8_t GAME_MOD_8_ID_LSB;
+
+	//BYTE 32 (0x20)
+	uint8_t GAME_MOD_8_ID_MSB;
+
+	//BYTE 33 (0x21)
+	uint8_t GAME_MOD_9_ID_LSB;
+
+	//BYTE 34 (0x22)
+	uint8_t GAME_MOD_9_ID_MSB;
+
+	//BYTE 35 (0x23)
+	uint8_t GAME_MOD_10_ID_LSB;
+
+	//BYTE 36 (0x24)
+	uint8_t GAME_MOD_10_ID_MSB;
+
+	//BYTE 37 (0x25)
+	uint8_t GAME_MOD_11_ID_LSB;
+
+	//BYTE 38 (0x26)
+	uint8_t GAME_MOD_11_ID_MSB;
+
+	//BYTE 39 - 31 (0x27 - 0x2F)
+	uint8_t RESERVED_2[9];
+
+	//BYTE 48 (0x30)
+	uint8_t DUMMY_ADDR_3;
+
+	//BYTE 49 - 63 (0x31 - 0x3F)
+	uint8_t RESERVED_3[15];
+
+	//BYTE 64 (0x40)
+	uint8_t DUMMY_ADDR_4;
+
+	//BYTE 65 - 79 (0x41 - 0x4F)
+	uint8_t RESERVED_4[15];
+
+	//BYTE 80 (0x50)
+	uint8_t DUMMY_ADDR_5;
+
 
 }Data_Structure_TypeDef;
 
@@ -305,8 +305,8 @@ typedef struct
 #define HEADER_FRAME_SIZE									UINT8_C(0x08)
 
 
-#define DATA_SIZE_MSB_REG									UINT8_C(0x06)
-#define DATA_SIZE_LSB_REG									UINT8_C(0x04)
+#define DATA_SIZE_MSB_REG									UINT8_C(0x07)
+#define DATA_SIZE_LSB_REG									UINT8_C(0x06)
 #define DATA_SIZE_SIZE										UINT8_C(0x02)
 
 #define W_TO_R_FROM_ADDR_REG								UINT8_C(0x05)

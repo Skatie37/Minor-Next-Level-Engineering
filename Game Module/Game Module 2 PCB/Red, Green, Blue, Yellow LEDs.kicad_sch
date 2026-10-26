@@ -4,6 +4,9 @@
 	(generator_version "9.0")
 	(uuid "ae35936a-65bc-4776-85b2-0c3b2660415b")
 	(paper "A4")
+	(title_block
+		(title "Game Module Simon Says")
+	)
 	(lib_symbols
 		(symbol "Device:LED"
 			(pin_numbers
@@ -188,7 +191,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PCM_JLCPCB-Resistors:0805,10Ω"
+		(symbol "PCM_JLCPCB-Resistors:0805,100Ω"
 			(pin_numbers
 				(hide yes)
 			)
@@ -207,7 +210,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "10Ω"
+			(property "Value" "100Ω"
 				(at 0 0 90)
 				(do_not_autoplace)
 				(effects
@@ -225,7 +228,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -234,7 +237,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
 				(at 0 0 0)
 				(effects
 					(font
@@ -243,7 +246,7 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC" "C17415"
+			(property "LCSC" "C17408"
 				(at 0 0 0)
 				(effects
 					(font
@@ -252,7 +255,7 @@
 					(hide yes)
 				)
 			)
-			(property "Stock" "3283689"
+			(property "Stock" "3356429"
 				(at 0 0 0)
 				(effects
 					(font
@@ -288,7 +291,7 @@
 					(hide yes)
 				)
 			)
-			(property "Attrition Qty" "6"
+			(property "Attrition Qty" "10"
 				(at 0 0 0)
 				(effects
 					(font
@@ -324,7 +327,7 @@
 					(hide yes)
 				)
 			)
-			(property "Part" "0805W8F100JT5E"
+			(property "Part" "0805W8F1000T5E"
 				(at 0 0 0)
 				(effects
 					(font
@@ -333,7 +336,7 @@
 					(hide yes)
 				)
 			)
-			(property "Resistance" "10Ω"
+			(property "Resistance" "100Ω"
 				(at 0 0 0)
 				(effects
 					(font
@@ -387,7 +390,7 @@
 					(hide yes)
 				)
 			)
-			(property "Temperature Coefficient" "±200ppm/°C"
+			(property "Temperature Coefficient" "±100ppm/°C"
 				(at 0 0 0)
 				(effects
 					(font
@@ -405,7 +408,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "0805,10Ω_0_1"
+			(symbol "0805,100Ω_0_1"
 				(rectangle
 					(start -1.016 2.54)
 					(end 1.016 -2.54)
@@ -418,7 +421,277 @@
 					)
 				)
 			)
-			(symbol "0805,10Ω_1_1"
+			(symbol "0805,100Ω_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "PCM_JLCPCB-Resistors:0805,10kΩ"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 1.778 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "10kΩ"
+				(at 0 0 90)
+				(do_not_autoplace)
+				(effects
+					(font
+						(size 0.8 0.8)
+					)
+				)
+			)
+			(property "Footprint" "PCM_JLCPCB:R_0805"
+				(at -1.778 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1002T5E_C17414.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 10kΩ 0805 Chip Resistor - Surface Mount ROHS"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "LCSC" "C17414"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Stock" "12301172"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Price" "0.005USD"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Process" "SMT"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Minimum Qty" "20"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Attrition Qty" "10"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Class" "Basic Component"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Category" "Resistors,Chip Resistor - Surface Mount"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Part" "0805W8F1002T5E"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Resistance" "10kΩ"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Power(Watts)" "125mW"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Type" "Thick Film Resistors"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Overload Voltage (Max)" "150V"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Operating Temperature Range" "-55°C~+155°C"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Tolerance" "±1%"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Temperature Coefficient" "±100ppm/°C"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "0805,10kΩ_0_1"
+				(rectangle
+					(start -1.016 2.54)
+					(end 1.016 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "0805,10kΩ_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -1111,7 +1384,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+3V3"
+		(symbol "power:+5V"
 			(power)
 			(pin_numbers
 				(hide yes)
@@ -1132,7 +1405,7 @@
 					(hide yes)
 				)
 			)
-			(property "Value" "+3V3"
+			(property "Value" "+5V"
 				(at 0 3.556 0)
 				(effects
 					(font
@@ -1158,7 +1431,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
 				(at 0 0 0)
 				(effects
 					(font
@@ -1176,7 +1449,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "+3V3_0_1"
+			(symbol "+5V_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.27) (xy 0 2.54)
@@ -1214,7 +1487,7 @@
 					)
 				)
 			)
-			(symbol "+3V3_1_1"
+			(symbol "+5V_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -1393,6 +1666,24 @@
 		(uuid "401789c4-3034-4c07-a365-9f05fe8924ba")
 	)
 	(junction
+		(at 53.34 143.51)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "41b5c3dd-ba3a-4417-b64a-22be0026a7eb")
+	)
+	(junction
+		(at 73.66 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4720e4ba-5c2f-4d95-9653-1ce8a00cccb9")
+	)
+	(junction
+		(at 129.54 144.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "48905063-d19d-4411-a81f-32a0ad93b923")
+	)
+	(junction
 		(at 149.86 34.29)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1403,6 +1694,30 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8f1cca52-581a-45f4-8789-2e264489ab44")
+	)
+	(junction
+		(at 129.54 72.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8f5635af-d437-42b3-86ab-f63eafe1b3fa")
+	)
+	(junction
+		(at 149.86 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9741dc43-849a-47e3-a757-2c5ec2bc52e0")
+	)
+	(junction
+		(at 149.86 156.21)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a05c6710-6ee2-48f5-8540-1e5a0b4e0b34")
+	)
+	(junction
+		(at 53.34 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cc64abf7-f6cf-4fbb-8432-20a950332a4e")
 	)
 	(junction
 		(at 81.28 59.69)
@@ -1429,6 +1744,12 @@
 		(uuid "f6e2b4ff-b161-4ab6-a8ea-8edcc9d0c4c8")
 	)
 	(junction
+		(at 73.66 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f7b012a4-f56b-4dda-8b2d-caf9690ad015")
+	)
+	(junction
 		(at 157.48 59.69)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1443,6 +1764,16 @@
 			(type default)
 		)
 		(uuid "012ad8a4-3f05-40df-9039-b588b3f20eff")
+	)
+	(wire
+		(pts
+			(xy 53.34 153.67) (xy 53.34 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a358f01-c370-4ac7-961b-223e7d2fc4a9")
 	)
 	(wire
 		(pts
@@ -1466,7 +1797,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 76.2) (xy 73.66 80.01)
+			(xy 73.66 76.2) (xy 73.66 82.55)
 		)
 		(stroke
 			(width 0)
@@ -1483,6 +1814,16 @@
 			(type default)
 		)
 		(uuid "0ff3ccad-239e-4402-9f9c-674559c58fd9")
+	)
+	(wire
+		(pts
+			(xy 53.34 82.55) (xy 73.66 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "109bce28-6241-405e-8a00-ffc6c5306393")
 	)
 	(wire
 		(pts
@@ -1546,6 +1887,26 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 156.21) (xy 149.86 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a2f1c12-a1ed-44bc-bc2d-e251291112f7")
+	)
+	(wire
+		(pts
+			(xy 129.54 154.94) (xy 129.54 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1aac2c6f-52d6-4f8c-ba78-4c3aafd47987")
+	)
+	(wire
+		(pts
 			(xy 66.04 38.1) (xy 66.04 34.29)
 		)
 		(stroke
@@ -1556,7 +1917,27 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 71.12) (xy 57.15 71.12)
+			(xy 73.66 82.55) (xy 73.66 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ff57761-1d17-4c42-a9e4-338ac4bef8e0")
+	)
+	(wire
+		(pts
+			(xy 53.34 143.51) (xy 57.15 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2073d505-eb0c-4e2b-a5b9-05f6956ba4aa")
+	)
+	(wire
+		(pts
+			(xy 49.53 71.12) (xy 53.34 71.12)
 		)
 		(stroke
 			(width 0)
@@ -1576,6 +1957,16 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 81.28) (xy 53.34 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f7c6bba-9dd1-45c4-b1fb-441d95f9e589")
+	)
+	(wire
+		(pts
 			(xy 81.28 34.29) (xy 81.28 38.1)
 		)
 		(stroke
@@ -1583,6 +1974,16 @@
 			(type default)
 		)
 		(uuid "2fa4f963-ef12-4fdd-a600-1ccfa70f831f")
+	)
+	(wire
+		(pts
+			(xy 53.34 154.94) (xy 73.66 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "305f2bcc-50c3-4a29-9ef0-71d1dcf16cc9")
 	)
 	(wire
 		(pts
@@ -1603,6 +2004,16 @@
 			(type default)
 		)
 		(uuid "338b0cfa-38ac-4b86-ac53-3950a36fb86e")
+	)
+	(wire
+		(pts
+			(xy 149.86 85.09) (xy 149.86 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34984073-a995-4e33-baca-70b1d6cfa666")
 	)
 	(wire
 		(pts
@@ -1646,13 +2057,23 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 144.78) (xy 133.35 144.78)
+			(xy 121.92 144.78) (xy 129.54 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "43bc36ad-66f7-4b0c-8f88-6d7e1142fa7d")
+	)
+	(wire
+		(pts
+			(xy 53.34 71.12) (xy 57.15 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43cbfce8-a56d-49f6-9bfd-229069c23efb")
 	)
 	(wire
 		(pts
@@ -1666,7 +2087,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 143.51) (xy 57.15 143.51)
+			(xy 52.07 143.51) (xy 53.34 143.51)
 		)
 		(stroke
 			(width 0)
@@ -1733,6 +2154,16 @@
 			(type default)
 		)
 		(uuid "59ecd46d-acc3-48fa-ae71-e65f4953d3b8")
+	)
+	(wire
+		(pts
+			(xy 129.54 144.78) (xy 133.35 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61355ed8-c89d-4a4a-a501-64bb97193d3a")
 	)
 	(wire
 		(pts
@@ -1806,6 +2237,16 @@
 	)
 	(wire
 		(pts
+			(xy 73.66 154.94) (xy 73.66 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74852d43-1e86-4034-adaf-c06fc570f00a")
+	)
+	(wire
+		(pts
 			(xy 66.04 57.15) (xy 66.04 59.69)
 		)
 		(stroke
@@ -1876,7 +2317,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 148.59) (xy 73.66 152.4)
+			(xy 73.66 148.59) (xy 73.66 154.94)
 		)
 		(stroke
 			(width 0)
@@ -1966,7 +2407,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 72.39) (xy 133.35 72.39)
+			(xy 124.46 72.39) (xy 129.54 72.39)
 		)
 		(stroke
 			(width 0)
@@ -1983,6 +2424,16 @@
 			(type default)
 		)
 		(uuid "9321c02d-da2e-4d4a-aae5-f16f89899c29")
+	)
+	(wire
+		(pts
+			(xy 53.34 71.12) (xy 53.34 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "972d8e96-3fb8-4bb3-814e-dfbb5014eb42")
 	)
 	(wire
 		(pts
@@ -2006,7 +2457,17 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 149.86) (xy 149.86 152.4)
+			(xy 129.54 156.21) (xy 149.86 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a16e8d4b-7ce0-49bf-877e-752d2f173697")
+	)
+	(wire
+		(pts
+			(xy 149.86 149.86) (xy 149.86 156.21)
 		)
 		(stroke
 			(width 0)
@@ -2096,6 +2557,16 @@
 	)
 	(wire
 		(pts
+			(xy 129.54 72.39) (xy 129.54 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4d68393-d518-4325-a877-c8543a9df630")
+	)
+	(wire
+		(pts
 			(xy 66.04 59.69) (xy 73.66 59.69)
 		)
 		(stroke
@@ -2113,6 +2584,16 @@
 			(type default)
 		)
 		(uuid "c01f540e-91a9-4c7b-ab01-e50bf3c80403")
+	)
+	(wire
+		(pts
+			(xy 129.54 144.78) (xy 129.54 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1d93da9-94f8-4b0e-b5a4-6a8ee30ee83d")
 	)
 	(wire
 		(pts
@@ -2143,6 +2624,16 @@
 			(type default)
 		)
 		(uuid "c5e97e44-4df4-4308-b4db-3c401930b822")
+	)
+	(wire
+		(pts
+			(xy 129.54 83.82) (xy 149.86 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6ced5bb-0c3d-46da-bcd5-4f2c583ada0d")
 	)
 	(wire
 		(pts
@@ -2186,6 +2677,16 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 143.51) (xy 53.34 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d1f06a31-dfb0-4741-ad48-26faaf38b545")
+	)
+	(wire
+		(pts
 			(xy 73.66 59.69) (xy 73.66 66.04)
 		)
 		(stroke
@@ -2196,7 +2697,7 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 77.47) (xy 149.86 80.01)
+			(xy 149.86 77.47) (xy 149.86 83.82)
 		)
 		(stroke
 			(width 0)
@@ -2286,6 +2787,16 @@
 	)
 	(wire
 		(pts
+			(xy 129.54 82.55) (xy 129.54 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0b254f8-796f-42ff-abde-904aad35c479")
+	)
+	(wire
+		(pts
 			(xy 88.9 34.29) (xy 88.9 38.1)
 		)
 		(stroke
@@ -2293,6 +2804,16 @@
 			(type default)
 		)
 		(uuid "e3b50abf-8a66-4824-8185-d4f794d911cf")
+	)
+	(wire
+		(pts
+			(xy 129.54 72.39) (xy 133.35 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8be8bb8-9e8f-4e10-8131-037ec217fc03")
 	)
 	(wire
 		(pts
@@ -2356,7 +2877,7 @@
 	)
 	(global_label "Yellow_button_LED"
 		(shape input)
-		(at 55.88 143.51 180)
+		(at 52.07 143.51 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2366,7 +2887,7 @@
 		)
 		(uuid "79d443d7-0bd3-4574-b41b-0277770000d2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 35.478 143.51 0)
+			(at 31.668 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2378,7 +2899,7 @@
 	)
 	(global_label "Red_button_LED"
 		(shape input)
-		(at 55.88 71.12 180)
+		(at 49.53 71.12 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2388,7 +2909,7 @@
 		)
 		(uuid "a62df306-f67f-4806-92d1-2ba8b0fdcd64")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 37.9575 71.12 0)
+			(at 31.6075 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2400,7 +2921,7 @@
 	)
 	(global_label "Green_button_LED"
 		(shape input)
-		(at 132.08 72.39 180)
+		(at 124.46 72.39 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2410,7 +2931,7 @@
 		)
 		(uuid "b7ddec18-10dd-4d80-92fc-3f322c0b7a1d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 112.2827 72.39 0)
+			(at 104.6627 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2422,7 +2943,7 @@
 	)
 	(global_label "Blue_button_LED"
 		(shape input)
-		(at 132.08 144.78 180)
+		(at 121.92 144.78 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2432,7 +2953,7 @@
 		)
 		(uuid "c7f234e4-3d5f-4cbf-8a6a-5a7c36ab2853")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 113.4923 144.78 0)
+			(at 103.3323 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2451,7 +2972,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0340667d-bd3c-4b58-aeb1-c3569546b8bc")
-		(property "Reference" "D9"
+		(property "Reference" "D4"
 			(at 62.484 111.506 90)
 			(effects
 				(font
@@ -2514,23 +3035,468 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D9")
+					(reference "D4")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 149.86 102.87 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 157.48 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "1f1e6e85-5b3a-44f7-9596-4fff8a7f55a9")
-		(property "Reference" "#PWR015"
+		(uuid "09141e71-8cdf-4fb4-aa9c-167c474e1282")
+		(property "Reference" "R35"
+			(at 160.02 53.3399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
+			(at 157.48 53.34 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 155.702 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "3356429"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1000T5E"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "100Ω"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 157.48 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "a0840834-5322-4c89-be49-6e5919e2443e")
+		)
+		(pin "1"
+			(uuid "c7fc7694-c2fa-4f13-bce6-7077613a5768")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 88.9 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "103169fb-7e8d-4dea-a520-365abee4ceaa")
+		(property "Reference" "R26"
+			(at 91.44 125.7299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
+			(at 88.9 125.73 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 87.122 125.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "3356429"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1000T5E"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "100Ω"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 88.9 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "c42c56d1-d432-4019-be0b-5d0714d80dbc")
+		)
+		(pin "1"
+			(uuid "fb80fac2-7f80-48d4-bf8b-cd598ade10a6")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 149.86 102.87 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "132e0a5e-180b-4a4c-8259-d62bfd2d20d1")
+		(property "Reference" "#PWR027"
 			(at 149.86 106.68 0)
 			(effects
 				(font
@@ -2539,8 +3505,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 149.86 97.79 0)
+		(property "Value" "+5V"
+			(at 152.908 100.584 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2565,7 +3531,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
 			(at 149.86 102.87 0)
 			(effects
 				(font
@@ -2575,234 +3541,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9d391a66-877f-4c41-b109-e76f76e43afc")
+			(uuid "42c5bef5-230e-4261-a90e-a2f9e73b305d")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "#PWR015")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 149.86 53.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "1ff159e4-4bac-4c09-8c64-4af1b71cc52b")
-		(property "Reference" "R14"
-			(at 146.304 49.784 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10Ω"
-			(at 149.86 53.34 90)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 148.082 53.34 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17415"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "3283689"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Price" "0.005USD"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" "SMT"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" "6"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" "0805W8F100JT5E"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Resistance" "10Ω"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Power(Watts)" "125mW"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Overload Voltage (Max)" "150V"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 149.86 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "46650c54-b9aa-4e06-8666-6eb583143739")
-		)
-		(pin "1"
-			(uuid "1929b4de-da7b-4ae0-81c0-074e924c93a9")
-		)
-		(instances
-			(project "Game Module 2 PCB"
-				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R14")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -2817,7 +3561,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "20aec00f-4468-42d3-a228-f925ee79b49c")
-		(property "Reference" "D15"
+		(property "Reference" "D16"
 			(at 153.924 111.506 90)
 			(effects
 				(font
@@ -2880,229 +3624,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 66.04 53.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "210f0da9-a845-4717-bf86-bc71162473d7")
-		(property "Reference" "R4"
-			(at 62.484 49.784 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10Ω"
-			(at 66.04 53.34 90)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 64.262 53.34 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17415"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "3283689"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Price" "0.005USD"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" "SMT"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" "6"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" "0805W8F100JT5E"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Resistance" "10Ω"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Power(Watts)" "125mW"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Overload Voltage (Max)" "150V"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 66.04 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "4dc11ab9-f694-4d26-8509-d39d51500938")
-		)
-		(pin "1"
-			(uuid "bda48a68-7840-4723-8c70-b851e4ca7e9a")
-		)
-		(instances
-			(project ""
-				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R4")
+					(reference "D16")
 					(unit 1)
 				)
 			)
@@ -3110,7 +3632,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 149.86 80.01 0)
+		(at 149.86 85.09 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3118,8 +3640,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2d78cb84-bb5d-4ded-93e9-2a2b9ebbfccc")
-		(property "Reference" "#PWR012"
-			(at 149.86 86.36 0)
+		(property "Reference" "#PWR026"
+			(at 149.86 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3128,7 +3650,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 149.86 85.09 0)
+			(at 149.86 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3136,7 +3658,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 149.86 80.01 0)
+			(at 149.86 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3145,7 +3667,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 80.01 0)
+			(at 149.86 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3154,7 +3676,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 149.86 80.01 0)
+			(at 149.86 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3168,7 +3690,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "#PWR012")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -3183,7 +3705,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2e6d9346-e77e-4433-9a02-31fe54de9cfa")
-		(property "Reference" "R17"
+		(property "Reference" "R29"
 			(at 137.16 70.358 90)
 			(effects
 				(font
@@ -3389,7 +3911,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R17")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -3404,7 +3926,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2ffc5e20-fce5-4a76-843b-2c3d58745b02")
-		(property "Reference" "R26"
+		(property "Reference" "R30"
 			(at 137.16 142.748 90)
 			(effects
 				(font
@@ -3610,229 +4132,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 88.9 53.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "30362db3-66bb-445b-a8d8-f6e4260544bc")
-		(property "Reference" "R11"
-			(at 85.344 49.784 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10Ω"
-			(at 88.9 53.34 90)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 87.122 53.34 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17415"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "3283689"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Price" "0.005USD"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" "SMT"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" "6"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" "0805W8F100JT5E"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Resistance" "10Ω"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Power(Watts)" "125mW"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Overload Voltage (Max)" "150V"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 88.9 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "a37f54fd-9577-47d1-85a6-ea61b9308c8c")
-		)
-		(pin "1"
-			(uuid "d0642274-a31c-4d50-82bb-2dbfaadd8bf5")
-		)
-		(instances
-			(project "Game Module 2 PCB"
-				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R11")
+					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -4038,6 +4338,229 @@
 		)
 	)
 	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 88.9 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3c0ce4b9-4f9e-4988-a8d1-b3ab7e2f027d")
+		(property "Reference" "R25"
+			(at 91.44 53.3399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
+			(at 88.9 53.34 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 87.122 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "3356429"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1000T5E"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "100Ω"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 88.9 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "f993297a-b217-4989-a2af-44eda6b6143a")
+		)
+		(pin "1"
+			(uuid "a9c623d6-44d0-4eef-be0f-e23e84dcdf8a")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 165.1 114.3 90)
 		(unit 1)
@@ -4046,7 +4569,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3e052f0e-d28e-4ab1-84c4-b0e137ff7522")
-		(property "Reference" "D16"
+		(property "Reference" "D18"
 			(at 161.544 111.506 90)
 			(effects
 				(font
@@ -4109,7 +4632,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D16")
+					(reference "D18")
 					(unit 1)
 				)
 			)
@@ -4117,7 +4640,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 73.66 80.01 0)
+		(at 73.66 85.09 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4125,8 +4648,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "462fd24c-8d9a-45e6-ac3c-e8da00fbe38c")
-		(property "Reference" "#PWR010"
-			(at 73.66 86.36 0)
+		(property "Reference" "#PWR022"
+			(at 73.66 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4135,7 +4658,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 73.66 85.09 0)
+			(at 73.66 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4143,7 +4666,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 73.66 80.01 0)
+			(at 73.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4152,7 +4675,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 80.01 0)
+			(at 73.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4161,7 +4684,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 73.66 80.01 0)
+			(at 73.66 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4175,7 +4698,230 @@
 		(instances
 			(project ""
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "#PWR010")
+					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,10kΩ")
+		(at 129.54 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "46601e23-eec0-4820-9a88-82eb0fdae11a")
+		(property "Reference" "R27"
+			(at 132.08 78.7399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10kΩ"
+			(at 129.54 78.74 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 127.762 78.74 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1002T5E_C17414.pdf"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 10kΩ 0805 Chip Resistor - Surface Mount ROHS"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "12301172"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1002T5E"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "10kΩ"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 129.54 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "08fd34e3-adc4-47d8-aae3-1289dd81221e")
+		)
+		(pin "1"
+			(uuid "f6590520-66d5-42ce-96e5-c3d63e5c07a2")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -4183,7 +4929,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 149.86 152.4 0)
+		(at 149.86 161.29 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4191,8 +4937,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "49c62e6d-52ca-49af-bfae-f5f632df19be")
-		(property "Reference" "#PWR016"
-			(at 149.86 158.75 0)
+		(property "Reference" "#PWR028"
+			(at 149.86 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4201,7 +4947,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 149.86 157.48 0)
+			(at 149.86 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4209,7 +4955,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 149.86 152.4 0)
+			(at 149.86 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4218,7 +4964,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 152.4 0)
+			(at 149.86 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4227,7 +4973,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 149.86 152.4 0)
+			(at 149.86 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4241,24 +4987,42 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "#PWR016")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 73.66 30.48 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,10kΩ")
+		(at 53.34 149.86 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "5135a145-63ca-4f72-acfb-fefaa7135804")
-		(property "Reference" "#PWR09"
-			(at 73.66 34.29 0)
+		(uuid "4db8aab9-bb77-470f-beb6-08f35bf52b44")
+		(property "Reference" "R16"
+			(at 55.88 149.8599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10kΩ"
+			(at 53.34 149.86 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 51.562 149.86 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4266,8 +5030,435 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 73.66 25.4 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1002T5E_C17414.pdf"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 10kΩ 0805 Chip Resistor - Surface Mount ROHS"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "12301172"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1002T5E"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "10kΩ"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 53.34 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "9de9776c-3056-4af7-b985-e53dbcd91290")
+		)
+		(pin "1"
+			(uuid "2b78491e-0f38-40c0-8746-9bee6f230b63")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 81.28 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4f916e29-c6e4-49da-bfd4-fce403839fd4")
+		(property "Reference" "R23"
+			(at 83.82 53.3399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
+			(at 81.28 53.34 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 79.502 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "3356429"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1000T5E"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "100Ω"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 81.28 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "d560a3e0-a790-4b7c-9d05-af9681d6b6f5")
+		)
+		(pin "1"
+			(uuid "561efe4b-a9b7-491c-8439-d9c23059c3c9")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 149.86 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "529d2a7f-396d-4cce-9bf7-b43c742ece88")
+		(property "Reference" "#PWR025"
+			(at 149.86 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 152.908 28.194 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4275,7 +5466,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 73.66 30.48 0)
+			(at 149.86 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4284,7 +5475,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 30.48 0)
+			(at 149.86 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4292,8 +5483,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 73.66 30.48 0)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 149.86 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4302,12 +5493,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b3675a5-c668-4d45-a32e-4c1b9b1b849c")
+			(uuid "ba3e1a48-f0e3-4fa7-9a03-fb96c3f55720")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "#PWR09")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -4322,7 +5513,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "537ae37a-9b16-4161-9290-85393a4a7b60")
-		(property "Reference" "R12"
+		(property "Reference" "R17"
 			(at 60.96 69.088 90)
 			(effects
 				(font
@@ -4528,23 +5719,24 @@
 		(instances
 			(project ""
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R12")
+					(reference "R17")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 73.66 53.34 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 149.86 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "56239844-314e-48c6-8659-91eee8194f5b")
-		(property "Reference" "R5"
-			(at 70.104 49.784 0)
+		(fields_autoplaced yes)
+		(uuid "5961bc79-c361-4e74-8a05-2e18cd74ac3f")
+		(property "Reference" "R33"
+			(at 152.4 53.3399 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4552,8 +5744,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10Ω"
-			(at 73.66 53.34 90)
+		(property "Value" "100Ω"
+			(at 149.86 53.34 90)
 			(do_not_autoplace yes)
 			(effects
 				(font
@@ -4562,7 +5754,7 @@
 			)
 		)
 		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 71.882 53.34 90)
+			(at 148.082 53.34 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4570,8 +5762,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 73.66 53.34 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4579,8 +5771,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 73.66 53.34 0)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4588,8 +5780,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17415"
-			(at 73.66 53.34 0)
+		(property "LCSC" "C17408"
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4597,8 +5789,8 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "3283689"
-			(at 73.66 53.34 0)
+		(property "Stock" "3356429"
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4607,7 +5799,7 @@
 			)
 		)
 		(property "Price" "0.005USD"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4616,7 +5808,7 @@
 			)
 		)
 		(property "Process" "SMT"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4625,7 +5817,7 @@
 			)
 		)
 		(property "Minimum Qty" "20"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4633,8 +5825,8 @@
 				(hide yes)
 			)
 		)
-		(property "Attrition Qty" "6"
-			(at 73.66 53.34 0)
+		(property "Attrition Qty" "10"
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4643,7 +5835,7 @@
 			)
 		)
 		(property "Class" "Basic Component"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4652,7 +5844,7 @@
 			)
 		)
 		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4661,7 +5853,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4669,8 +5861,8 @@
 				(hide yes)
 			)
 		)
-		(property "Part" "0805W8F100JT5E"
-			(at 73.66 53.34 0)
+		(property "Part" "0805W8F1000T5E"
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4678,8 +5870,8 @@
 				(hide yes)
 			)
 		)
-		(property "Resistance" "10Ω"
-			(at 73.66 53.34 0)
+		(property "Resistance" "100Ω"
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4688,7 +5880,7 @@
 			)
 		)
 		(property "Power(Watts)" "125mW"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4697,7 +5889,7 @@
 			)
 		)
 		(property "Type" "Thick Film Resistors"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4706,7 +5898,7 @@
 			)
 		)
 		(property "Overload Voltage (Max)" "150V"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4715,7 +5907,7 @@
 			)
 		)
 		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4724,7 +5916,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 73.66 53.34 0)
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4732,8 +5924,8 @@
 				(hide yes)
 			)
 		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 73.66 53.34 0)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 149.86 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4742,15 +5934,238 @@
 			)
 		)
 		(pin "2"
-			(uuid "edff8a70-b96c-4ab0-9cc5-b6d46f871622")
+			(uuid "65255c08-0709-4fc0-8b37-7c58aad5d5a4")
 		)
 		(pin "1"
-			(uuid "06534d3a-8568-4fbc-b2da-2a402dce9343")
+			(uuid "362b13bc-f85f-45ea-89a4-8440faaf7eca")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R5")
+					(reference "R33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 142.24 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "59782f6b-2039-4be3-908d-123589d1c805")
+		(property "Reference" "R31"
+			(at 144.78 53.3399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
+			(at 142.24 53.34 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 140.462 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "3356429"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1000T5E"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "100Ω"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 142.24 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "2133b208-ba38-4a36-9cc8-5cc933c76c33")
+		)
+		(pin "1"
+			(uuid "eecaae9f-d471-4b93-aef9-89038f9509eb")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R31")
 					(unit 1)
 				)
 			)
@@ -4765,7 +6180,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "59e00461-8a09-458c-a0a1-fbda2efb8bc1")
-		(property "Reference" "D2"
+		(property "Reference" "D5"
 			(at 70.104 39.116 90)
 			(effects
 				(font
@@ -4828,7 +6243,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D2")
+					(reference "D5")
 					(unit 1)
 				)
 			)
@@ -4843,7 +6258,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5c276f7c-f4cf-4056-b191-4ec3beb1e4e6")
-		(property "Reference" "R21"
+		(property "Reference" "R18"
 			(at 60.96 141.478 90)
 			(effects
 				(font
@@ -5049,23 +6464,24 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R21")
+					(reference "R18")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 149.86 125.73 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 157.48 125.73 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6a5fe28a-9d3b-4523-8664-d7179205955e")
-		(property "Reference" "R28"
-			(at 146.304 122.174 0)
+		(fields_autoplaced yes)
+		(uuid "6191c643-4ba1-4f95-a6b3-97a205593e2d")
+		(property "Reference" "R36"
+			(at 160.02 125.7299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5073,8 +6489,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10Ω"
-			(at 149.86 125.73 90)
+		(property "Value" "100Ω"
+			(at 157.48 125.73 90)
 			(do_not_autoplace yes)
 			(effects
 				(font
@@ -5083,7 +6499,7 @@
 			)
 		)
 		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 148.082 125.73 90)
+			(at 155.702 125.73 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5091,8 +6507,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 149.86 125.73 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5100,8 +6516,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 149.86 125.73 0)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5109,8 +6525,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17415"
-			(at 149.86 125.73 0)
+		(property "LCSC" "C17408"
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5118,8 +6534,8 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "3283689"
-			(at 149.86 125.73 0)
+		(property "Stock" "3356429"
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5128,7 +6544,7 @@
 			)
 		)
 		(property "Price" "0.005USD"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5137,7 +6553,7 @@
 			)
 		)
 		(property "Process" "SMT"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5146,7 +6562,7 @@
 			)
 		)
 		(property "Minimum Qty" "20"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5154,8 +6570,8 @@
 				(hide yes)
 			)
 		)
-		(property "Attrition Qty" "6"
-			(at 149.86 125.73 0)
+		(property "Attrition Qty" "10"
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5164,7 +6580,7 @@
 			)
 		)
 		(property "Class" "Basic Component"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5173,7 +6589,7 @@
 			)
 		)
 		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5182,7 +6598,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5190,8 +6606,8 @@
 				(hide yes)
 			)
 		)
-		(property "Part" "0805W8F100JT5E"
-			(at 149.86 125.73 0)
+		(property "Part" "0805W8F1000T5E"
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5199,8 +6615,8 @@
 				(hide yes)
 			)
 		)
-		(property "Resistance" "10Ω"
-			(at 149.86 125.73 0)
+		(property "Resistance" "100Ω"
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5209,7 +6625,7 @@
 			)
 		)
 		(property "Power(Watts)" "125mW"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5218,7 +6634,7 @@
 			)
 		)
 		(property "Type" "Thick Film Resistors"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5227,7 +6643,7 @@
 			)
 		)
 		(property "Overload Voltage (Max)" "150V"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5236,7 +6652,7 @@
 			)
 		)
 		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5245,7 +6661,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 149.86 125.73 0)
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5253,8 +6669,8 @@
 				(hide yes)
 			)
 		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 149.86 125.73 0)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 157.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5263,15 +6679,684 @@
 			)
 		)
 		(pin "2"
-			(uuid "4491c491-3f3e-4334-8087-f0c6463e1997")
+			(uuid "18b2131d-9ec3-4485-ae6f-db3452e02d2f")
 		)
 		(pin "1"
-			(uuid "7f6c27d8-dbb6-402e-bd09-5a4ffb81115b")
+			(uuid "c051e899-a8d2-41a4-ab80-731be67e1c65")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R28")
+					(reference "R36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 165.1 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "624e1bd2-2f1b-418e-a5f1-0906523a3bcf")
+		(property "Reference" "R38"
+			(at 167.64 125.7299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
+			(at 165.1 125.73 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 163.322 125.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "3356429"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1000T5E"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "100Ω"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 165.1 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "bf341662-6fb3-4c1c-93a9-15014a39e8cb")
+		)
+		(pin "1"
+			(uuid "54ca6610-5949-4007-9d3a-ddcefafe7884")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 73.66 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6383a909-51ea-4a99-9f6d-89696ca7404b")
+		(property "Reference" "R21"
+			(at 76.2 53.3399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
+			(at 73.66 53.34 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 71.882 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "3356429"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1000T5E"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "100Ω"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 73.66 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "96964df7-371f-4095-b771-abda22688199")
+		)
+		(pin "1"
+			(uuid "c4076f7c-1336-4b38-9f31-ec606de685cd")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 81.28 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6c3fa62e-8740-4070-be56-1c50aa9bc2de")
+		(property "Reference" "R24"
+			(at 83.82 125.7299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
+			(at 81.28 125.73 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 79.502 125.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "3356429"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1000T5E"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "100Ω"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 81.28 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "f0c4fe40-3b4e-44c9-b512-5ff3aecb6a3c")
+		)
+		(pin "1"
+			(uuid "c46127a7-eff1-48d9-bbd4-c6a3b5f06a2e")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R24")
 					(unit 1)
 				)
 			)
@@ -5286,7 +7371,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "715e26ca-3586-42a1-aeb5-e13997245ad2")
-		(property "Reference" "D7"
+		(property "Reference" "D15"
 			(at 153.924 39.116 90)
 			(effects
 				(font
@@ -5349,7 +7434,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D7")
+					(reference "D15")
 					(unit 1)
 				)
 			)
@@ -5364,7 +7449,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "75e812d5-228a-48e5-a70d-989b78d1e778")
-		(property "Reference" "D6"
+		(property "Reference" "D13"
 			(at 146.304 39.116 90)
 			(effects
 				(font
@@ -5427,23 +7512,24 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D6")
+					(reference "D13")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 73.66 125.73 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 165.1 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "79db81a2-bf7e-47c8-a7d1-a170b9e67437")
-		(property "Reference" "R23"
-			(at 70.104 122.174 0)
+		(fields_autoplaced yes)
+		(uuid "866be3bc-c785-40b2-b731-0b7757f71fa0")
+		(property "Reference" "R37"
+			(at 167.64 53.3399 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5451,8 +7537,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10Ω"
-			(at 73.66 125.73 90)
+		(property "Value" "100Ω"
+			(at 165.1 53.34 90)
 			(do_not_autoplace yes)
 			(effects
 				(font
@@ -5461,7 +7547,7 @@
 			)
 		)
 		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 71.882 125.73 90)
+			(at 163.322 53.34 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5469,8 +7555,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 73.66 125.73 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5478,8 +7564,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 73.66 125.73 0)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5487,8 +7573,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17415"
-			(at 73.66 125.73 0)
+		(property "LCSC" "C17408"
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5496,8 +7582,8 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "3283689"
-			(at 73.66 125.73 0)
+		(property "Stock" "3356429"
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5506,7 +7592,7 @@
 			)
 		)
 		(property "Price" "0.005USD"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5515,7 +7601,7 @@
 			)
 		)
 		(property "Process" "SMT"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5524,7 +7610,7 @@
 			)
 		)
 		(property "Minimum Qty" "20"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5532,8 +7618,8 @@
 				(hide yes)
 			)
 		)
-		(property "Attrition Qty" "6"
-			(at 73.66 125.73 0)
+		(property "Attrition Qty" "10"
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5542,7 +7628,7 @@
 			)
 		)
 		(property "Class" "Basic Component"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5551,7 +7637,7 @@
 			)
 		)
 		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5560,7 +7646,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5568,8 +7654,8 @@
 				(hide yes)
 			)
 		)
-		(property "Part" "0805W8F100JT5E"
-			(at 73.66 125.73 0)
+		(property "Part" "0805W8F1000T5E"
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5577,8 +7663,8 @@
 				(hide yes)
 			)
 		)
-		(property "Resistance" "10Ω"
-			(at 73.66 125.73 0)
+		(property "Resistance" "100Ω"
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5587,7 +7673,7 @@
 			)
 		)
 		(property "Power(Watts)" "125mW"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5596,7 +7682,7 @@
 			)
 		)
 		(property "Type" "Thick Film Resistors"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5605,7 +7691,7 @@
 			)
 		)
 		(property "Overload Voltage (Max)" "150V"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5614,7 +7700,7 @@
 			)
 		)
 		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5623,7 +7709,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 73.66 125.73 0)
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5631,8 +7717,8 @@
 				(hide yes)
 			)
 		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 73.66 125.73 0)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 165.1 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5641,15 +7727,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "d6ecdbf8-62a8-4b74-8892-aa4f10a97e80")
+			(uuid "4a9ad741-d0ae-42d1-bc04-fbe92e2788d2")
 		)
 		(pin "1"
-			(uuid "d768c7d2-9f8e-44dd-8f9a-dfeb11abd942")
+			(uuid "60f377df-f3f2-4be2-8b2d-1a347ccd5989")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R23")
+					(reference "R37")
 					(unit 1)
 				)
 			)
@@ -5657,7 +7743,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 73.66 152.4 0)
+		(at 73.66 158.75 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5665,8 +7751,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "88bd44ad-64f9-4faa-9704-711edbbef057")
-		(property "Reference" "#PWR014"
-			(at 73.66 158.75 0)
+		(property "Reference" "#PWR024"
+			(at 73.66 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5675,7 +7761,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 73.66 157.48 0)
+			(at 73.66 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5683,7 +7769,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 73.66 152.4 0)
+			(at 73.66 158.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5692,7 +7778,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 152.4 0)
+			(at 73.66 158.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5701,7 +7787,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 73.66 152.4 0)
+			(at 73.66 158.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5715,23 +7801,24 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "#PWR014")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 88.9 125.73 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 149.86 125.73 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8b563f7c-6789-4bf2-9cdf-09f1904036f3")
-		(property "Reference" "R25"
-			(at 85.344 122.174 0)
+		(fields_autoplaced yes)
+		(uuid "92574c72-ff3d-40ed-bf06-d150b76d8f03")
+		(property "Reference" "R34"
+			(at 152.4 125.7299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5739,8 +7826,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10Ω"
-			(at 88.9 125.73 90)
+		(property "Value" "100Ω"
+			(at 149.86 125.73 90)
 			(do_not_autoplace yes)
 			(effects
 				(font
@@ -5749,7 +7836,7 @@
 			)
 		)
 		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 87.122 125.73 90)
+			(at 148.082 125.73 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5757,8 +7844,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 88.9 125.73 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5766,8 +7853,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 88.9 125.73 0)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5775,8 +7862,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17415"
-			(at 88.9 125.73 0)
+		(property "LCSC" "C17408"
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5784,230 +7871,8 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "3283689"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Price" "0.005USD"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" "SMT"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" "6"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" "0805W8F100JT5E"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Resistance" "10Ω"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Power(Watts)" "125mW"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Overload Voltage (Max)" "150V"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 88.9 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "f7400edd-6c62-46f3-a711-29e8e4a777fb")
-		)
-		(pin "1"
-			(uuid "1bad37b2-77e0-4719-a439-5726064dc0fe")
-		)
-		(instances
-			(project "Game Module 2 PCB"
-				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 66.04 125.73 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "98852b96-4ada-438b-ae60-281021cb95fd")
-		(property "Reference" "R22"
-			(at 62.484 122.174 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10Ω"
-			(at 66.04 125.73 90)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 64.262 125.73 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 66.04 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 66.04 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17415"
-			(at 66.04 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "3283689"
-			(at 66.04 125.73 0)
+		(property "Stock" "3356429"
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6016,7 +7881,7 @@
 			)
 		)
 		(property "Price" "0.005USD"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6025,7 +7890,7 @@
 			)
 		)
 		(property "Process" "SMT"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6034,7 +7899,7 @@
 			)
 		)
 		(property "Minimum Qty" "20"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6042,8 +7907,8 @@
 				(hide yes)
 			)
 		)
-		(property "Attrition Qty" "6"
-			(at 66.04 125.73 0)
+		(property "Attrition Qty" "10"
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6052,7 +7917,7 @@
 			)
 		)
 		(property "Class" "Basic Component"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6061,7 +7926,7 @@
 			)
 		)
 		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6070,7 +7935,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6078,8 +7943,8 @@
 				(hide yes)
 			)
 		)
-		(property "Part" "0805W8F100JT5E"
-			(at 66.04 125.73 0)
+		(property "Part" "0805W8F1000T5E"
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6087,8 +7952,8 @@
 				(hide yes)
 			)
 		)
-		(property "Resistance" "10Ω"
-			(at 66.04 125.73 0)
+		(property "Resistance" "100Ω"
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6097,7 +7962,7 @@
 			)
 		)
 		(property "Power(Watts)" "125mW"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6106,7 +7971,7 @@
 			)
 		)
 		(property "Type" "Thick Film Resistors"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6115,7 +7980,7 @@
 			)
 		)
 		(property "Overload Voltage (Max)" "150V"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6124,7 +7989,7 @@
 			)
 		)
 		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6133,7 +7998,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 66.04 125.73 0)
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6141,8 +8006,8 @@
 				(hide yes)
 			)
 		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 66.04 125.73 0)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 149.86 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6151,15 +8016,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "c85504fb-a2c8-45a2-90d3-1d2fa8d11a5d")
+			(uuid "50862a75-75a3-4812-b4e7-7d794eaf369e")
 		)
 		(pin "1"
-			(uuid "91f17174-f1fb-4d63-a12e-eb6f94f30575")
+			(uuid "c20ba7da-0499-4a7c-aac7-88db1b11fa13")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R22")
+					(reference "R34")
 					(unit 1)
 				)
 			)
@@ -6174,7 +8039,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9d475626-1827-4f41-87a2-e52f6a89c01a")
-		(property "Reference" "D3"
+		(property "Reference" "D7"
 			(at 77.724 39.116 90)
 			(effects
 				(font
@@ -6237,7 +8102,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D3")
+					(reference "D7")
 					(unit 1)
 				)
 			)
@@ -6252,7 +8117,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9f3e5066-2293-4dbf-9128-1f4c27bd3836")
-		(property "Reference" "D11"
+		(property "Reference" "D8"
 			(at 77.724 111.506 90)
 			(effects
 				(font
@@ -6315,23 +8180,24 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D11")
+					(reference "D8")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 157.48 53.34 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 66.04 125.73 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a576b959-8905-49e1-bbe1-a5bca871f5fd")
-		(property "Reference" "R15"
-			(at 153.924 49.784 0)
+		(fields_autoplaced yes)
+		(uuid "a3d64b42-3d72-480b-a195-a7c599f619a1")
+		(property "Reference" "R20"
+			(at 68.58 125.7299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6339,8 +8205,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10Ω"
-			(at 157.48 53.34 90)
+		(property "Value" "100Ω"
+			(at 66.04 125.73 90)
 			(do_not_autoplace yes)
 			(effects
 				(font
@@ -6349,7 +8215,7 @@
 			)
 		)
 		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 155.702 53.34 90)
+			(at 64.262 125.73 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6357,8 +8223,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 157.48 53.34 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6366,8 +8232,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 157.48 53.34 0)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6375,8 +8241,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17415"
-			(at 157.48 53.34 0)
+		(property "LCSC" "C17408"
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6384,8 +8250,8 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "3283689"
-			(at 157.48 53.34 0)
+		(property "Stock" "3356429"
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6394,7 +8260,7 @@
 			)
 		)
 		(property "Price" "0.005USD"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6403,7 +8269,7 @@
 			)
 		)
 		(property "Process" "SMT"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6412,7 +8278,7 @@
 			)
 		)
 		(property "Minimum Qty" "20"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6420,8 +8286,8 @@
 				(hide yes)
 			)
 		)
-		(property "Attrition Qty" "6"
-			(at 157.48 53.34 0)
+		(property "Attrition Qty" "10"
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6430,7 +8296,7 @@
 			)
 		)
 		(property "Class" "Basic Component"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6439,7 +8305,7 @@
 			)
 		)
 		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6448,7 +8314,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6456,8 +8322,8 @@
 				(hide yes)
 			)
 		)
-		(property "Part" "0805W8F100JT5E"
-			(at 157.48 53.34 0)
+		(property "Part" "0805W8F1000T5E"
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6465,8 +8331,8 @@
 				(hide yes)
 			)
 		)
-		(property "Resistance" "10Ω"
-			(at 157.48 53.34 0)
+		(property "Resistance" "100Ω"
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6475,7 +8341,7 @@
 			)
 		)
 		(property "Power(Watts)" "125mW"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6484,7 +8350,7 @@
 			)
 		)
 		(property "Type" "Thick Film Resistors"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6493,7 +8359,7 @@
 			)
 		)
 		(property "Overload Voltage (Max)" "150V"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6502,7 +8368,7 @@
 			)
 		)
 		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6511,7 +8377,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 157.48 53.34 0)
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6519,8 +8385,8 @@
 				(hide yes)
 			)
 		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 157.48 53.34 0)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 66.04 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6529,31 +8395,32 @@
 			)
 		)
 		(pin "2"
-			(uuid "88d2f652-2a27-4594-881e-16a7978c56ed")
+			(uuid "4dca0de0-1d68-4c2c-8612-196338015838")
 		)
 		(pin "1"
-			(uuid "98b03f89-c62f-4146-a3e8-b442b3f6aac0")
+			(uuid "1e41ed2a-62da-4493-9281-bd933d19da54")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R15")
+					(reference "R20")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 157.48 125.73 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,10kΩ")
+		(at 129.54 151.13 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a679c0f8-cbf7-4d06-8ea5-2064d635be95")
-		(property "Reference" "R29"
-			(at 153.924 122.174 0)
+		(fields_autoplaced yes)
+		(uuid "a3f9eb2a-bd9e-4469-a7bc-eba2df0114d3")
+		(property "Reference" "R28"
+			(at 132.08 151.1299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6561,8 +8428,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10Ω"
-			(at 157.48 125.73 90)
+		(property "Value" "10kΩ"
+			(at 129.54 151.13 90)
 			(do_not_autoplace yes)
 			(effects
 				(font
@@ -6571,7 +8438,7 @@
 			)
 		)
 		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 155.702 125.73 90)
+			(at 127.762 151.13 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6579,8 +8446,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 157.48 125.73 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1002T5E_C17414.pdf"
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6588,8 +8455,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 157.48 125.73 0)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 10kΩ 0805 Chip Resistor - Surface Mount ROHS"
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6597,8 +8464,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17415"
-			(at 157.48 125.73 0)
+		(property "LCSC" "C17414"
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6606,8 +8473,8 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "3283689"
-			(at 157.48 125.73 0)
+		(property "Stock" "12301172"
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6616,7 +8483,7 @@
 			)
 		)
 		(property "Price" "0.005USD"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6625,7 +8492,7 @@
 			)
 		)
 		(property "Process" "SMT"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6634,7 +8501,7 @@
 			)
 		)
 		(property "Minimum Qty" "20"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6642,8 +8509,8 @@
 				(hide yes)
 			)
 		)
-		(property "Attrition Qty" "6"
-			(at 157.48 125.73 0)
+		(property "Attrition Qty" "10"
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6652,7 +8519,7 @@
 			)
 		)
 		(property "Class" "Basic Component"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6661,7 +8528,7 @@
 			)
 		)
 		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6670,7 +8537,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6678,8 +8545,8 @@
 				(hide yes)
 			)
 		)
-		(property "Part" "0805W8F100JT5E"
-			(at 157.48 125.73 0)
+		(property "Part" "0805W8F1002T5E"
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6687,8 +8554,8 @@
 				(hide yes)
 			)
 		)
-		(property "Resistance" "10Ω"
-			(at 157.48 125.73 0)
+		(property "Resistance" "10kΩ"
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6697,7 +8564,7 @@
 			)
 		)
 		(property "Power(Watts)" "125mW"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6706,7 +8573,7 @@
 			)
 		)
 		(property "Type" "Thick Film Resistors"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6715,7 +8582,7 @@
 			)
 		)
 		(property "Overload Voltage (Max)" "150V"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6724,7 +8591,7 @@
 			)
 		)
 		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6733,7 +8600,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 157.48 125.73 0)
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6741,8 +8608,8 @@
 				(hide yes)
 			)
 		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 157.48 125.73 0)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 129.54 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6751,31 +8618,32 @@
 			)
 		)
 		(pin "2"
-			(uuid "30d9eb03-376a-43cb-8182-c003ff87e4ed")
+			(uuid "c12e92c6-6f5b-46ae-9d7b-0e2740888361")
 		)
 		(pin "1"
-			(uuid "a00a5cc0-d0de-4ff0-bac4-481df4017f15")
+			(uuid "a42eaab3-edde-4f45-8803-ce123ae539c2")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R29")
+					(reference "R28")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 81.28 53.34 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 73.66 125.73 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a8bf1209-6881-4a43-a31e-ec836a02a4a5")
-		(property "Reference" "R6"
-			(at 77.724 49.784 0)
+		(fields_autoplaced yes)
+		(uuid "a7714b73-6062-4c8a-b771-960813a72c99")
+		(property "Reference" "R22"
+			(at 76.2 125.7299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6783,8 +8651,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10Ω"
-			(at 81.28 53.34 90)
+		(property "Value" "100Ω"
+			(at 73.66 125.73 90)
 			(do_not_autoplace yes)
 			(effects
 				(font
@@ -6793,7 +8661,7 @@
 			)
 		)
 		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 79.502 53.34 90)
+			(at 71.882 125.73 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6801,8 +8669,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 81.28 53.34 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6810,8 +8678,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 81.28 53.34 0)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6819,8 +8687,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17415"
-			(at 81.28 53.34 0)
+		(property "LCSC" "C17408"
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6828,8 +8696,8 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "3283689"
-			(at 81.28 53.34 0)
+		(property "Stock" "3356429"
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6838,7 +8706,7 @@
 			)
 		)
 		(property "Price" "0.005USD"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6847,7 +8715,7 @@
 			)
 		)
 		(property "Process" "SMT"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6856,7 +8724,7 @@
 			)
 		)
 		(property "Minimum Qty" "20"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6864,8 +8732,8 @@
 				(hide yes)
 			)
 		)
-		(property "Attrition Qty" "6"
-			(at 81.28 53.34 0)
+		(property "Attrition Qty" "10"
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6874,7 +8742,7 @@
 			)
 		)
 		(property "Class" "Basic Component"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6883,7 +8751,7 @@
 			)
 		)
 		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6892,7 +8760,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6900,8 +8768,8 @@
 				(hide yes)
 			)
 		)
-		(property "Part" "0805W8F100JT5E"
-			(at 81.28 53.34 0)
+		(property "Part" "0805W8F1000T5E"
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6909,8 +8777,8 @@
 				(hide yes)
 			)
 		)
-		(property "Resistance" "10Ω"
-			(at 81.28 53.34 0)
+		(property "Resistance" "100Ω"
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6919,7 +8787,7 @@
 			)
 		)
 		(property "Power(Watts)" "125mW"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6928,7 +8796,7 @@
 			)
 		)
 		(property "Type" "Thick Film Resistors"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6937,7 +8805,7 @@
 			)
 		)
 		(property "Overload Voltage (Max)" "150V"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6946,7 +8814,7 @@
 			)
 		)
 		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6955,7 +8823,7 @@
 			)
 		)
 		(property "Tolerance" "±1%"
-			(at 81.28 53.34 0)
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6963,8 +8831,8 @@
 				(hide yes)
 			)
 		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 81.28 53.34 0)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 73.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6973,15 +8841,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "32688d8f-b228-45f2-988a-2be9f50b581e")
+			(uuid "5feadacc-ca38-44d8-acf8-88d2d093e4ac")
 		)
 		(pin "1"
-			(uuid "f123a345-e985-4d60-ade6-f49b051d623a")
+			(uuid "1e6b7ad1-2f01-4cdf-b881-9e0671936b02")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R6")
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -6996,7 +8864,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "aa32496a-ebf8-4d1b-bfb2-acdeea44d79d")
-		(property "Reference" "D4"
+		(property "Reference" "D9"
 			(at 85.344 39.116 90)
 			(effects
 				(font
@@ -7059,7 +8927,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D4")
+					(reference "D9")
 					(unit 1)
 				)
 			)
@@ -7273,7 +9141,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b18c4371-e743-4588-b0ed-d760df3a5833")
-		(property "Reference" "D10"
+		(property "Reference" "D6"
 			(at 70.104 111.506 90)
 			(effects
 				(font
@@ -7336,73 +9204,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 73.66 102.87 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b5fd2a55-b6a5-45ca-8207-e6bd62db8dff")
-		(property "Reference" "#PWR013"
-			(at 73.66 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 73.66 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 73.66 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 73.66 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 73.66 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "df894196-edf1-4a9e-b234-70db68f300b3")
-		)
-		(instances
-			(project "Game Module 2 PCB"
-				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "#PWR013")
+					(reference "D6")
 					(unit 1)
 				)
 			)
@@ -7417,7 +9219,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b731dcd9-74fa-4653-a374-d02fa1a1848c")
-		(property "Reference" "D5"
+		(property "Reference" "D11"
 			(at 138.684 39.116 90)
 			(effects
 				(font
@@ -7480,7 +9282,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D5")
+					(reference "D11")
 					(unit 1)
 				)
 			)
@@ -7495,7 +9297,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b8817acf-c8f8-428b-9a47-bccefe609e5d")
-		(property "Reference" "D8"
+		(property "Reference" "D17"
 			(at 161.544 39.116 90)
 			(effects
 				(font
@@ -7558,229 +9360,7 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 142.24 53.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "bc8d1724-2a05-432c-ac6f-35133348f6e8")
-		(property "Reference" "R13"
-			(at 138.684 49.784 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10Ω"
-			(at 142.24 53.34 90)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 140.462 53.34 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17415"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "3283689"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Price" "0.005USD"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" "SMT"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" "6"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" "0805W8F100JT5E"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Resistance" "10Ω"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Power(Watts)" "125mW"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Overload Voltage (Max)" "150V"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 142.24 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "bf4527ed-4106-4f46-974f-0890b0f5da02")
-		)
-		(pin "1"
-			(uuid "f6fb7ba3-0f9f-4360-9fa8-b0b221455988")
-		)
-		(instances
-			(project "Game Module 2 PCB"
-				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R13")
+					(reference "D17")
 					(unit 1)
 				)
 			)
@@ -7795,7 +9375,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "be332289-be29-422d-af34-480e872b1971")
-		(property "Reference" "D12"
+		(property "Reference" "D10"
 			(at 85.344 111.506 90)
 			(effects
 				(font
@@ -7858,23 +9438,24 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D12")
+					(reference "D10")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 142.24 125.73 0)
+		(lib_id "PCM_JLCPCB-Resistors:0805,10kΩ")
+		(at 53.34 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c541d30d-fd2a-4ace-b447-5356c594946f")
-		(property "Reference" "R27"
-			(at 138.684 122.174 0)
+		(fields_autoplaced yes)
+		(uuid "c82b6964-4d0f-40d7-8e83-e31ff3e453ee")
+		(property "Reference" "R15"
+			(at 55.88 77.4699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7882,7 +9463,230 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "10kΩ"
+			(at 53.34 77.47 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 51.562 77.47 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1002T5E_C17414.pdf"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 10kΩ 0805 Chip Resistor - Surface Mount ROHS"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "12301172"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1002T5E"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "10kΩ"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 53.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "e46305bd-f62a-48d1-8be2-9cd1447f8128")
+		)
+		(pin "1"
+			(uuid "9ff75b69-1394-4cea-906d-9e838983c7b8")
+		)
+		(instances
+			(project ""
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 142.24 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cb67902b-8672-406a-99dc-b7a160418646")
+		(property "Reference" "R32"
+			(at 144.78 125.7299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
 			(at 142.24 125.73 90)
 			(do_not_autoplace yes)
 			(effects
@@ -7900,7 +9704,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
 			(at 142.24 125.73 0)
 			(effects
 				(font
@@ -7909,7 +9713,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
 			(at 142.24 125.73 0)
 			(effects
 				(font
@@ -7918,7 +9722,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17415"
+		(property "LCSC" "C17408"
 			(at 142.24 125.73 0)
 			(effects
 				(font
@@ -7927,7 +9731,7 @@
 				(hide yes)
 			)
 		)
-		(property "Stock" "3283689"
+		(property "Stock" "3356429"
 			(at 142.24 125.73 0)
 			(effects
 				(font
@@ -7963,7 +9767,7 @@
 				(hide yes)
 			)
 		)
-		(property "Attrition Qty" "6"
+		(property "Attrition Qty" "10"
 			(at 142.24 125.73 0)
 			(effects
 				(font
@@ -7999,7 +9803,7 @@
 				(hide yes)
 			)
 		)
-		(property "Part" "0805W8F100JT5E"
+		(property "Part" "0805W8F1000T5E"
 			(at 142.24 125.73 0)
 			(effects
 				(font
@@ -8008,7 +9812,7 @@
 				(hide yes)
 			)
 		)
-		(property "Resistance" "10Ω"
+		(property "Resistance" "100Ω"
 			(at 142.24 125.73 0)
 			(effects
 				(font
@@ -8062,7 +9866,7 @@
 				(hide yes)
 			)
 		)
-		(property "Temperature Coefficient" "±200ppm/°C"
+		(property "Temperature Coefficient" "±100ppm/°C"
 			(at 142.24 125.73 0)
 			(effects
 				(font
@@ -8072,32 +9876,31 @@
 			)
 		)
 		(pin "2"
-			(uuid "722f0836-c64f-44c9-ba37-aa5e28ca263d")
+			(uuid "b6e1182e-b4f6-4a33-8ed7-1957cf5801e3")
 		)
 		(pin "1"
-			(uuid "826df4ac-3ccb-4456-a38a-18962767e3ed")
+			(uuid "fddfd19a-231c-4075-855f-f5f625b687ca")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R27")
+					(reference "R32")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 149.86 30.48 0)
+		(lib_id "power:+5V")
+		(at 73.66 30.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c6396d52-528b-40e2-afaf-fdc51bf11c1c")
-		(property "Reference" "#PWR011"
-			(at 149.86 34.29 0)
+		(uuid "cdc1e16d-4b56-4252-b1bd-deb7d120197e")
+		(property "Reference" "#PWR021"
+			(at 73.66 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8105,8 +9908,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 149.86 25.4 0)
+		(property "Value" "+5V"
+			(at 76.708 28.194 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8114,7 +9917,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 149.86 30.48 0)
+			(at 73.66 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8123,7 +9926,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 30.48 0)
+			(at 73.66 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8131,8 +9934,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 149.86 30.48 0)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 73.66 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8141,12 +9944,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "14b767fa-a93b-4f1e-b393-c0a02e9fae6e")
+			(uuid "d0b98a20-0304-4d0e-9899-9ffa790e079c")
 		)
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "#PWR011")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -8161,7 +9964,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d5234362-9bcd-4a24-9e9b-d1873ed0809e")
-		(property "Reference" "D13"
+		(property "Reference" "D12"
 			(at 138.684 111.506 90)
 			(effects
 				(font
@@ -8224,7 +10027,295 @@
 		(instances
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D13")
+					(reference "D12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 73.66 102.87 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "de6e77e3-d94b-4e46-ad5e-74ec90ee05a5")
+		(property "Reference" "#PWR023"
+			(at 73.66 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 76.708 100.584 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 73.66 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 73.66 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0977df5e-cbb6-41b0-acae-bd5cb1f09b40")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "#PWR023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_JLCPCB-Resistors:0805,100Ω")
+		(at 66.04 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dfb6fb39-b12b-4d7b-bcb6-8e633251cd63")
+		(property "Reference" "R19"
+			(at 68.58 53.3399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100Ω"
+			(at 66.04 53.34 90)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "PCM_JLCPCB:R_0805"
+			(at 64.262 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "125mW Thick Film Resistors 150V ±100ppm/°C ±1% 100Ω 0805 Chip Resistor - Surface Mount ROHS"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17408"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" "3356429"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Price" "0.005USD"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" "SMT"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" "20"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" "10"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" "Basic Component"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" "Resistors,Chip Resistor - Surface Mount"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" "0805W8F1000T5E"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Resistance" "100Ω"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Power(Watts)" "125mW"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Type" "Thick Film Resistors"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Overload Voltage (Max)" "150V"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Operating Temperature Range" "-55°C~+155°C"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "±1%"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" "±100ppm/°C"
+			(at 66.04 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "2eb30d5d-5098-473f-9a53-e0fcd07e53ce")
+		)
+		(pin "1"
+			(uuid "172a1748-8aee-482e-9b87-d01568009b50")
+		)
+		(instances
+			(project "Game Module 2 PCB"
+				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
+					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -8629,228 +10720,6 @@
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 165.1 125.73 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e44ef204-bde5-4767-b9c8-8e1a39a81541")
-		(property "Reference" "R30"
-			(at 161.544 122.174 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10Ω"
-			(at 165.1 125.73 90)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 163.322 125.73 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17415"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "3283689"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Price" "0.005USD"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" "SMT"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" "6"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" "0805W8F100JT5E"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Resistance" "10Ω"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Power(Watts)" "125mW"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Overload Voltage (Max)" "150V"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 165.1 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "2a069d3a-d1df-44a3-b2db-a6f15a9d771a")
-		)
-		(pin "1"
-			(uuid "93e309b6-534d-4364-9c14-e6e595a38652")
-		)
-		(instances
-			(project "Game Module 2 PCB"
-				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 66.04 41.91 90)
 		(unit 1)
@@ -8859,7 +10728,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ef0f73aa-c01e-4d23-8dd0-345115247262")
-		(property "Reference" "D1"
+		(property "Reference" "D3"
 			(at 62.484 39.116 90)
 			(effects
 				(font
@@ -8922,229 +10791,7 @@
 		(instances
 			(project ""
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 165.1 53.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f221a2d4-5f84-4e71-a060-566c46e079b6")
-		(property "Reference" "R16"
-			(at 161.544 49.784 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10Ω"
-			(at 165.1 53.34 90)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 163.322 53.34 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17415"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "3283689"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Price" "0.005USD"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" "SMT"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" "6"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" "0805W8F100JT5E"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Resistance" "10Ω"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Power(Watts)" "125mW"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Overload Voltage (Max)" "150V"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 165.1 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "cac9aab8-ca56-40ad-835d-faf8f491c5af")
-		)
-		(pin "1"
-			(uuid "13d1ac8c-6002-47e8-867f-5a33313e3846")
-		)
-		(instances
-			(project "Game Module 2 PCB"
-				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R16")
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -9223,228 +10870,6 @@
 			(project "Game Module 2 PCB"
 				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
 					(reference "D14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0805,10Ω")
-		(at 81.28 125.73 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "fd7d2594-513e-47de-8403-5341c96e54d0")
-		(property "Reference" "R24"
-			(at 77.724 122.174 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10Ω"
-			(at 81.28 125.73 90)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "PCM_JLCPCB:R_0805"
-			(at 79.502 125.73 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F100JT5E_C17415.pdf"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "125mW Thick Film Resistors 150V ±1% ±200ppm/°C 10Ω 0805 Chip Resistor - Surface Mount ROHS"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C17415"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Stock" "3283689"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Price" "0.005USD"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Process" "SMT"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Minimum Qty" "20"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Attrition Qty" "6"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Class" "Basic Component"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Category" "Resistors,Chip Resistor - Surface Mount"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Part" "0805W8F100JT5E"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Resistance" "10Ω"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Power(Watts)" "125mW"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Type" "Thick Film Resistors"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Overload Voltage (Max)" "150V"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Operating Temperature Range" "-55°C~+155°C"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "±1%"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Temperature Coefficient" "±200ppm/°C"
-			(at 81.28 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "a298d27d-3523-44d0-8c74-8e30273ba42c")
-		)
-		(pin "1"
-			(uuid "8892fab3-2fa2-40df-b2ff-726a0cccc60a")
-		)
-		(instances
-			(project "Game Module 2 PCB"
-				(path "/970a05d7-4b9b-40ce-89d5-fd1f5b74089b/b26b3c57-4eef-400e-afa4-f79a5bbad46e"
-					(reference "R24")
 					(unit 1)
 				)
 			)

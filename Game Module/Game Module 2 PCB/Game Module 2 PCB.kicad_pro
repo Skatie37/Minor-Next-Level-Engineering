@@ -133,7 +133,7 @@
         "min_track_width": 0.0,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
-        "solder_mask_to_copper_clearance": 0.0,
+        "solder_mask_to_copper_clearance": 0.005,
         "use_height_for_length_calcs": true
       },
       "teardrop_options": [
@@ -229,6 +229,10 @@
     "erc_exclusions": [
       [
         "lib_symbol_mismatch|2413000|469900|03111eb2-d295-400d-bf61-6072811effab|00000000-0000-0000-0000-000000000000|||",
+        ""
+      ],
+      [
+        "lib_symbol_mismatch|622300|1104900|f49e25af-098c-4371-ae18-3efe56a6060b|00000000-0000-0000-0000-000000000000|||",
         ""
       ],
       [
@@ -572,14 +576,254 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Attrition Qty",
+          "name": "Attrition Qty",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Capacitance",
+          "name": "Capacitance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Category",
+          "name": "Category",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Class",
+          "name": "Class",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Cpu Core",
+          "name": "Cpu Core",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Cpu Maximum Speed",
+          "name": "Cpu Maximum Speed",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Direct Memory Access",
+          "name": "Direct Memory Access",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Gpio Ports Number",
+          "name": "Gpio Ports Number",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Internal Oscillator",
+          "name": "Internal Oscillator",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "LCSC",
+          "name": "LCSC",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Low Voltage Detection Threshold",
+          "name": "Low Voltage Detection Threshold",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Low-Voltage Detect",
+          "name": "Low-Voltage Detect",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer",
+          "name": "Manufacturer",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer Part",
+          "name": "Manufacturer Part",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Minimum Qty",
+          "name": "Minimum Qty",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Operating Temperature",
+          "name": "Operating Temperature",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Operating Temperature Range",
+          "name": "Operating Temperature Range",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Operating Voltage Range",
+          "name": "Operating Voltage Range",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Overload Voltage (Max)",
+          "name": "Overload Voltage (Max)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Part",
+          "name": "Part",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Power(Watts)",
+          "name": "Power(Watts)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Price",
+          "name": "Price",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Process",
+          "name": "Process",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Program Memory Type",
+          "name": "Program Memory Type",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Program Storage Size",
+          "name": "Program Storage Size",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Ram Size",
+          "name": "Ram Size",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Resistance",
+          "name": "Resistance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Stock",
+          "name": "Stock",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Supplier",
+          "name": "Supplier",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Supplier Part",
+          "name": "Supplier Part",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Temperature Coefficient",
+          "name": "Temperature Coefficient",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Tolerance",
+          "name": "Tolerance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Transistor Type",
+          "name": "Transistor Type",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Transition Frequency (Ft)",
+          "name": "Transition Frequency (Ft)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Type",
+          "name": "Type",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Voltage Rated",
+          "name": "Voltage Rated",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Watchdog",
+          "name": "Watchdog",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Adc (Bit)",
+          "name": "Adc (Bit)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Beschrijving",
+          "name": "Description",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
-      "sort_field": "Referentie"
+      "sort_field": "Reference"
     },
     "connection_grid_size": 50.0,
     "drawing": {
