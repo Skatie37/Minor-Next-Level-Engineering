@@ -13,7 +13,7 @@
 
 
 extern I2C_HandleTypeDef hi2c1;
-extern Data_Structure_TypeDef main_module_data;
+extern Data_Structure_MainModule_TypeDef main_module_data;
 extern Header_Frame_TypeDef header_frame;
 extern Game_Data_TypeDef game_data;
 

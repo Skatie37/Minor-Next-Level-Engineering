@@ -69,7 +69,7 @@ BTN_HandleTypeDef hbtn1;
 extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
 extern uint8_t button_count;
 
-extern Data_Structure_TypeDef main_module_data;
+extern Data_Structure_MainModule_TypeDef main_module_data;
 extern uint8_t RxTxBuffer[MAX_QUEUE_SIZE][MAX_BUFFER_SIZE];
 extern uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE][HEADER_FRAME_SIZE];
 extern Game_Data_TypeDef game_data;

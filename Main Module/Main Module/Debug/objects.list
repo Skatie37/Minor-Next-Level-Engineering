@@ -1,5 +1,4 @@
 "./Core/Src/addr_led.o"
-"./Core/Src/app_button.o"
 "./Core/Src/button.o"
 "./Core/Src/i2c_master.o"
 "./Core/Src/led.o"

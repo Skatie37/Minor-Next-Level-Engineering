@@ -19,7 +19,7 @@ extern bool NewDataFlag;
 
 uint8_t comm_process_counter = 0;
 
-Data_Structure_TypeDef main_module_data = {0};
+Data_Structure_MainModule_TypeDef main_module_data = {0};
 Header_Frame_TypeDef header_frame = {0};
 Game_Data_TypeDef game_data = {0};
 
@@ -35,7 +35,7 @@ extern I2C_HandleTypeDef hi2c1;
 
 void app_mm_init(void)
 {
-	Data_Structure_TypeDef *pdata		= &main_module_data;
+	Data_Structure_MainModule_TypeDef *pdata		= &main_module_data;
 	Game_Data_TypeDef *pgame_data		= &game_data;
 
 	//TODO temp dev addr

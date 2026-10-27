@@ -27,25 +27,25 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
  11 .ARM.attributes 00000030  00000000  00000000  00007010  2**0
                   CONTENTS, READONLY
- 12 .debug_info   00010aba  00000000  00000000  00007040  2**0
+ 12 .debug_info   000107f3  00000000  00000000  00007040  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_abbrev 000027a2  00000000  00000000  00017afa  2**0
+ 13 .debug_abbrev 000027bb  00000000  00000000  00017833  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_aranges 00000ff8  00000000  00000000  0001a2a0  2**3
+ 14 .debug_aranges 00001000  00000000  00000000  00019ff0  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_rnglists 00000c93  00000000  00000000  0001b298  2**0
+ 15 .debug_rnglists 00000c99  00000000  00000000  0001aff0  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  00017a47  00000000  00000000  0001bf2b  2**0
+ 16 .debug_macro  00017aef  00000000  00000000  0001bc89  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   00013c2f  00000000  00000000  00033972  2**0
+ 17 .debug_line   00013c42  00000000  00000000  00033778  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    000905ec  00000000  00000000  000475a1  2**0
+ 18 .debug_str    000905ca  00000000  00000000  000473ba  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  000d7b8d  2**0
+ 19 .comment      00000043  00000000  00000000  000d7984  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00004010  00000000  00000000  000d7bd0  2**2
+ 20 .debug_frame  0000402c  00000000  00000000  000d79c8  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 00000083  00000000  00000000  000dbbe0  2**0
+ 21 .debug_line_str 00000083  00000000  00000000  000db9f4  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -658,7 +658,7 @@ void app_button_gameloop(void)
  80006c8:	701a      	strb	r2, [r3, #0]
 		break;
  80006ca:	e02e      	b.n	800072a <app_button_gameloop+0xf6>
-		if(btn1_state == BTN_SHORT_PRESS)
+		  if(btn1_state == BTN_SHORT_PRESS)
  80006cc:	79fb      	ldrb	r3, [r7, #7]
  80006ce:	2b01      	cmp	r3, #1
  80006d0:	d10a      	bne.n	80006e8 <app_button_gameloop+0xb4>
@@ -1265,7 +1265,7 @@ void app_gm_init(void)
 	Header_Frame_TypeDef *pHframe = &header_frame;
  80009fe:	4b0f      	ldr	r3, [pc, #60]	@ (8000a3c <app_gm_init+0x44>)
  8000a00:	607b      	str	r3, [r7, #4]
-	Data_Structure_TypeDef *app_data = &game_module_data;
+	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
  8000a02:	4b0f      	ldr	r3, [pc, #60]	@ (8000a40 <app_gm_init+0x48>)
  8000a04:	603b      	str	r3, [r7, #0]
 

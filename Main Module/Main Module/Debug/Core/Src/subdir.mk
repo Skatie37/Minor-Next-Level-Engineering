@@ -6,7 +6,6 @@
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
 ../Core/Src/addr_led.c \
-../Core/Src/app_button.c \
 ../Core/Src/button.c \
 ../Core/Src/i2c_master.c \
 ../Core/Src/led.c \
@@ -22,7 +21,6 @@ C_SRCS += \
 
 OBJS += \
 ./Core/Src/addr_led.o \
-./Core/Src/app_button.o \
 ./Core/Src/button.o \
 ./Core/Src/i2c_master.o \
 ./Core/Src/led.o \
@@ -38,7 +36,6 @@ OBJS += \
 
 C_DEPS += \
 ./Core/Src/addr_led.d \
-./Core/Src/app_button.d \
 ./Core/Src/button.d \
 ./Core/Src/i2c_master.d \
 ./Core/Src/led.d \
@@ -60,7 +57,7 @@ Core/Src/%.o Core/Src/%.su Core/Src/%.cyclo: ../Core/Src/%.c Core/Src/subdir.mk
 clean: clean-Core-2f-Src
 
 clean-Core-2f-Src:
-	-$(RM) ./Core/Src/addr_led.cyclo ./Core/Src/addr_led.d ./Core/Src/addr_led.o ./Core/Src/addr_led.su ./Core/Src/app_button.cyclo ./Core/Src/app_button.d ./Core/Src/app_button.o ./Core/Src/app_button.su ./Core/Src/button.cyclo ./Core/Src/button.d ./Core/Src/button.o ./Core/Src/button.su ./Core/Src/i2c_master.cyclo ./Core/Src/i2c_master.d ./Core/Src/i2c_master.o ./Core/Src/i2c_master.su ./Core/Src/led.cyclo ./Core/Src/led.d ./Core/Src/led.o ./Core/Src/led.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/main_module.cyclo ./Core/Src/main_module.d ./Core/Src/main_module.o ./Core/Src/main_module.su ./Core/Src/pwm.cyclo ./Core/Src/pwm.d ./Core/Src/pwm.o ./Core/Src/pwm.su ./Core/Src/stm32wbxx_hal_msp.cyclo ./Core/Src/stm32wbxx_hal_msp.d ./Core/Src/stm32wbxx_hal_msp.o ./Core/Src/stm32wbxx_hal_msp.su ./Core/Src/stm32wbxx_it.cyclo ./Core/Src/stm32wbxx_it.d ./Core/Src/stm32wbxx_it.o ./Core/Src/stm32wbxx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32wbxx.cyclo ./Core/Src/system_stm32wbxx.d ./Core/Src/system_stm32wbxx.o ./Core/Src/system_stm32wbxx.su ./Core/Src/timer.cyclo ./Core/Src/timer.d ./Core/Src/timer.o ./Core/Src/timer.su
+	-$(RM) ./Core/Src/addr_led.cyclo ./Core/Src/addr_led.d ./Core/Src/addr_led.o ./Core/Src/addr_led.su ./Core/Src/button.cyclo ./Core/Src/button.d ./Core/Src/button.o ./Core/Src/button.su ./Core/Src/i2c_master.cyclo ./Core/Src/i2c_master.d ./Core/Src/i2c_master.o ./Core/Src/i2c_master.su ./Core/Src/led.cyclo ./Core/Src/led.d ./Core/Src/led.o ./Core/Src/led.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/main_module.cyclo ./Core/Src/main_module.d ./Core/Src/main_module.o ./Core/Src/main_module.su ./Core/Src/pwm.cyclo ./Core/Src/pwm.d ./Core/Src/pwm.o ./Core/Src/pwm.su ./Core/Src/stm32wbxx_hal_msp.cyclo ./Core/Src/stm32wbxx_hal_msp.d ./Core/Src/stm32wbxx_hal_msp.o ./Core/Src/stm32wbxx_hal_msp.su ./Core/Src/stm32wbxx_it.cyclo ./Core/Src/stm32wbxx_it.d ./Core/Src/stm32wbxx_it.o ./Core/Src/stm32wbxx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32wbxx.cyclo ./Core/Src/system_stm32wbxx.d ./Core/Src/system_stm32wbxx.o ./Core/Src/system_stm32wbxx.su ./Core/Src/timer.cyclo ./Core/Src/timer.d ./Core/Src/timer.o ./Core/Src/timer.su
 
 .PHONY: clean-Core-2f-Src
 

@@ -10,7 +10,9 @@
 
 #include <main.h>
 
-
+/*********************************************
+ * MAIN MODULE DATA STRUCTURE
+ ********************************************/
 typedef struct __attribute__((packed))
 {
 	/************************************************************
@@ -22,7 +24,7 @@ typedef struct __attribute__((packed))
 	//BYTE 1 (0x01)
 	uint8_t GAME_ID_LSB;
 
-	//BYTE 2 (0x01)
+	//BYTE 2 (0x02)
 	uint8_t GAME_ID_MSB;
 
 	//BYTE 3 (0x03)
@@ -31,8 +33,8 @@ typedef struct __attribute__((packed))
 	//BYTE 4 (0x04)
 	uint8_t GAME_STATUS;
 
-	//BYTE 5-13 (0x04 - 0x0D)
-	uint8_t RESERVED_1[9];
+	//BYTE 5-13 (0x05 - 0x0D)
+	uint8_t RESERVED_1[8];
 
 	//BYTE 14 (0x0E)
 	uint8_t ACTV_MOD_LSB;
@@ -128,7 +130,68 @@ typedef struct __attribute__((packed))
 	uint8_t DUMMY_ADDR_5;
 
 
-}Data_Structure_TypeDef;
+}Data_Structure_MainModule_TypeDef;
+
+
+/*********************************************
+ * GAME MODULE DATA STRUCTURE
+ ********************************************/
+typedef struct __attribute__((packed))
+{
+	/************************************************************
+	 * IF YOU MAKE CHANGES HERE, ADJUST THE MODULE DEFINES
+	 ***********************************************************/
+	//BYTE 0 (0x00)
+	uint8_t DEV_ADDR;													// this is based on the game module position
+
+	//BYTE 1 (0x01)
+	uint8_t GAME_ID_LSB;
+
+	//BYTE 2 (0x02)
+	uint8_t GAME_ID_MSB;
+
+	//BYTE 3 (0x03)
+	uint8_t ERR_CODE;
+
+	//BYTE 4 (0x04)
+	uint8_t GAME_STATUS;
+
+	//BYTE 5-12 (0x05 - 0x0C)
+	uint8_t RESERVED_1[8];
+
+	//BYTE 13-15 (0x0D - 0x0F)
+	uint8_t SS_TIME[3];
+
+	//BYTE 16 (0x10)
+	uint8_t DUMMY_ADDR_1;
+
+	//BYTE 39 - 31 (0x27 - 0x2F)
+	uint8_t RESERVED_2[15];
+
+	//BYTE 48 (0x30)
+	uint8_t DUMMY_ADDR_2;
+
+	//BYTE 39 - 31 (0x27 - 0x2F)
+	uint8_t RESERVED_3[15];
+
+	//BYTE 48 (0x30)
+	uint8_t DUMMY_ADDR_3;
+
+	//BYTE 49 - 63 (0x31 - 0x3F)
+	uint8_t RESERVED_4[15];
+
+	//BYTE 64 (0x40)
+	uint8_t DUMMY_ADDR_4;
+
+	//BYTE 65 - 79 (0x41 - 0x4F)
+	uint8_t RESERVED_5[15];
+
+	//BYTE 80 (0x50)
+	uint8_t DUMMY_ADDR_5;
+
+
+}Data_Structure_GameModule_TypeDef;
+
 
 typedef struct
 {
@@ -165,7 +228,7 @@ typedef struct
 /*****************************************
  * GAME SETTINGS
  ****************************************/
-#define MAX_GAME_MODULES									UINT8_C(0x0B)
+#define MAX_GAME_MODULES									UINT8_C(0x0B)			//  11 modules
 
 /*****************************************
  * MODULE POSITIONS
@@ -196,8 +259,9 @@ typedef struct
 #define GAME_MODULE_11_DEV_ADDR								UINT8_C(0x1B)
 #define GAME_MODULE_11_DEV_ADDR_MASK						UINT16_C(0x0800)
 
+
 /*****************************************
- * MODULE DEFINES
+ * MAIN MODULE DEFINES
  ****************************************/
 #define MODULE_DATA_STRUCT_SIZE								0xFF
 
@@ -297,6 +361,65 @@ typedef struct
 
 #define DEV_ADDR_REG										UINT8_C(0x00)
 #define DEV_ADDR_SIZE										UINT8_C(0x01)
+
+
+/*****************************************
+ * GAME MODULE DEFINES
+ ****************************************/
+
+//// DUMMY_ADDR_5 default value (0x55)
+//#define DUMMY_ADDR_5_REG									UINT8_C(0x50)
+//#define DUMMY_ADDR_5_SIZE									UINT8_C(0x01)
+//
+//// DUMMY_ADDR_4 default value (0x44)
+//#define DUMMY_ADDR_4_REG									UINT8_C(0x40)
+//#define DUMMY_ADDR_4_SIZE									UINT8_C(0x01)
+//
+//// DUMMY_ADDR_3 default value (0x33)
+//#define DUMMY_ADDR_3_REG									UINT8_C(0x30)
+//#define DUMMY_ADDR_3_SIZE									UINT8_C(0x01)
+
+// DUMMY_ADDR_1 default value (0x11)
+#define DUMMY_ADDR_2_REG									UINT8_C(0x20)
+#define DUMMY_ADDR_3_SIZE									UINT8_C(0x01)
+
+//// DUMMY_ADDR_1 default value (0x11)
+//#define DUMMY_ADDR_1_REG									UINT8_C(0x10)
+//#define DUMMY_ADDR_1_SIZE									UINT8_C(0x01)
+
+#define SS_TIME_REG											UINT8_C(0x0D)
+#define SS_TIME_SIZE										UINT8_C(0x03)
+
+#define SS_TIME_M_REG										UINT8_C(0x0F)
+#define SS_TIME_M_SIZE										UINT8_C(0x01)
+
+#define SS_TIME_S_REG										UINT8_C(0x0E)
+#define SS_TIME_S_SIZE										UINT8_C(0x01)
+
+#define SS_TIME_MS_MSB_REG									UINT8_C(0x0E)
+#define SS_TIME_MS_MSB_SIZE									UINT8_C(0x01)
+
+#define SS_TIME_MS_LSB_REG									UINT8_C(0x0D)
+#define SS_TIME_MS_LSB_SIZE									UINT8_C(0x01)
+
+////GAME STATUS
+//#define GAME_STATUS_REG										UINT8_C(0x04)
+//#define GAME_STATUS_MASK									UINT8_C(0x07)
+//#define GAME_STATUS_SIZE									UINT8_C(0x01)
+//
+////ERROR CODES
+//#define ERR_CODE_REG										UINT8_C(0x03)
+//#define ERR_CODE_MASK										UINT8_C(0x38)	//TODO TEMP ERR CODE
+//#define ERR_CODE_SIZE										UINT8_C(0x01)
+//
+//#define GAME_ID_MSB											UINT8_C(0x02)
+//#define GAME_ID_LSB											UINT8_C(0x01)
+//#define GAME_ID_SIZE										UINT8_C(0x02)
+//
+//#define DEV_ADDR_REG										UINT8_C(0x00)
+//#define DEV_ADDR_SIZE										UINT8_C(0x01)
+
+
 
 /*****************************************
  * HEADER FRAME DEFINES

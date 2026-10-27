@@ -57,7 +57,7 @@ BTN_HandleTypeDef hbtn1;						//button handler
 
 
 extern I2C_MODE_TypeDef step;
-extern Data_Structure_TypeDef game_module_data;
+extern Data_Structure_GameModule_TypeDef game_module_data;
 extern Header_Frame_TypeDef header_frame;
 
 //temp

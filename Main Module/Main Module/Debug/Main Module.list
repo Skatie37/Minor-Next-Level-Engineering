@@ -15,33 +15,33 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
   5 .data         0000000c  20000008  08008508  0000a008  2**2
                   CONTENTS, ALLOC, LOAD, DATA
-  6 .bss          000006ac  20000014  08008514  0000a014  2**2
+  6 .bss          000006a8  20000014  08008514  0000a014  2**2
                   ALLOC
-  7 ._user_heap_stack 00000600  200006c0  08008514  0000a6c0  2**0
+  7 ._user_heap_stack 00000604  200006bc  08008514  0000a6bc  2**0
                   ALLOC
   8 .ARM.attributes 00000030  00000000  00000000  0000a014  2**0
                   CONTENTS, READONLY
-  9 .debug_info   0001a449  00000000  00000000  0000a044  2**0
+  9 .debug_info   0001a479  00000000  00000000  0000a044  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 10 .debug_abbrev 000035d1  00000000  00000000  0002448d  2**0
+ 10 .debug_abbrev 000035d1  00000000  00000000  000244bd  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 11 .debug_aranges 00001c20  00000000  00000000  00027a60  2**3
+ 11 .debug_aranges 00001c20  00000000  00000000  00027a90  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 12 .debug_ranges 00001aa0  00000000  00000000  00029680  2**0
+ 12 .debug_ranges 00001aa0  00000000  00000000  000296b0  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_macro  00024539  00000000  00000000  0002b120  2**0
+ 13 .debug_macro  000245e1  00000000  00000000  0002b150  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_line   0001c786  00000000  00000000  0004f659  2**0
+ 14 .debug_line   0001c786  00000000  00000000  0004f731  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_str    000e0f4d  00000000  00000000  0006bddf  2**0
+ 15 .debug_str    000e10a4  00000000  00000000  0006beb7  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .comment      00000043  00000000  00000000  0014cd2c  2**0
+ 16 .comment      00000043  00000000  00000000  0014cf5b  2**0
                   CONTENTS, READONLY
- 17 .debug_frame  00007080  00000000  00000000  0014cd70  2**2
+ 17 .debug_frame  00007080  00000000  00000000  0014cfa0  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_line_str 00000083  00000000  00000000  00153df0  2**0
+ 18 .debug_line_str 00000083  00000000  00000000  00154020  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .debug_rnglists 0000001f  00000000  00000000  00153e73  2**0
+ 19 .debug_rnglists 0000001f  00000000  00000000  001540a3  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -3637,7 +3637,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
  8001bf8:	200001dc 	.word	0x200001dc
  8001bfc:	200004b0 	.word	0x200004b0
  8001c00:	200001e0 	.word	0x200001e0
- 8001c04:	2000069c 	.word	0x2000069c
+ 8001c04:	20000698 	.word	0x20000698
  8001c08:	200004b4 	.word	0x200004b4
 
 08001c0c <main>:
@@ -4666,7 +4666,7 @@ void app_mm_init(void)
  8002184:	b480      	push	{r7}
  8002186:	b083      	sub	sp, #12
  8002188:	af00      	add	r7, sp, #0
-	Data_Structure_TypeDef *pdata		= &main_module_data;
+	Data_Structure_MainModule_TypeDef *pdata		= &main_module_data;
  800218a:	4b1d      	ldr	r3, [pc, #116]	@ (8002200 <app_mm_init+0x7c>)
  800218c:	607b      	str	r3, [r7, #4]
 	Game_Data_TypeDef *pgame_data		= &game_data;
@@ -4682,20 +4682,20 @@ void app_mm_init(void)
 	pdata->DUMMY_ADDR_1 				= 0x11;
  8002198:	687b      	ldr	r3, [r7, #4]
  800219a:	2211      	movs	r2, #17
- 800219c:	741a      	strb	r2, [r3, #16]
+ 800219c:	73da      	strb	r2, [r3, #15]
 	//there is no dummy addr 2
 	pdata->DUMMY_ADDR_3 				= 0x33;
  800219e:	687b      	ldr	r3, [r7, #4]
  80021a0:	2233      	movs	r2, #51	@ 0x33
- 80021a2:	f883 2030 	strb.w	r2, [r3, #48]	@ 0x30
+ 80021a2:	f883 202f 	strb.w	r2, [r3, #47]	@ 0x2f
 	pdata->DUMMY_ADDR_4 				= 0x44;
  80021a6:	687b      	ldr	r3, [r7, #4]
  80021a8:	2244      	movs	r2, #68	@ 0x44
- 80021aa:	f883 2040 	strb.w	r2, [r3, #64]	@ 0x40
+ 80021aa:	f883 203f 	strb.w	r2, [r3, #63]	@ 0x3f
 	pdata->DUMMY_ADDR_5 				= 0x55;
  80021ae:	687b      	ldr	r3, [r7, #4]
  80021b0:	2255      	movs	r2, #85	@ 0x55
- 80021b2:	f883 2050 	strb.w	r2, [r3, #80]	@ 0x50
+ 80021b2:	f883 204f 	strb.w	r2, [r3, #79]	@ 0x4f
 
 	pgame_data->module_dev_address[1] = GAME_MODULE_1_DEV_ADDR;
  80021b6:	683b      	ldr	r3, [r7, #0]
@@ -4746,7 +4746,7 @@ void app_mm_init(void)
  80021fc:	4770      	bx	lr
  80021fe:	bf00      	nop
  8002200:	20000648 	.word	0x20000648
- 8002204:	2000069c 	.word	0x2000069c
+ 8002204:	20000698 	.word	0x20000698
 
 08002208 <mm_process_comm_do>:
 
@@ -6111,13 +6111,13 @@ void timer_init (void)
  800293c:	46bd      	mov	sp, r7
  800293e:	f85d 7b04 	ldr.w	r7, [sp], #4
  8002942:	4770      	bx	lr
- 8002944:	200006ac 	.word	0x200006ac
- 8002948:	200006b0 	.word	0x200006b0
- 800294c:	200006b2 	.word	0x200006b2
- 8002950:	200006b3 	.word	0x200006b3
- 8002954:	200006b4 	.word	0x200006b4
- 8002958:	200006b5 	.word	0x200006b5
- 800295c:	200006b6 	.word	0x200006b6
+ 8002944:	200006a8 	.word	0x200006a8
+ 8002948:	200006ac 	.word	0x200006ac
+ 800294c:	200006ae 	.word	0x200006ae
+ 8002950:	200006af 	.word	0x200006af
+ 8002954:	200006b0 	.word	0x200006b0
+ 8002958:	200006b1 	.word	0x200006b1
+ 800295c:	200006b2 	.word	0x200006b2
 
 08002960 <timer_do>:
  *
@@ -6350,15 +6350,15 @@ void timer_do (void)
  8002ac6:	3708      	adds	r7, #8
  8002ac8:	46bd      	mov	sp, r7
  8002aca:	bd80      	pop	{r7, pc}
- 8002acc:	200006b8 	.word	0x200006b8
- 8002ad0:	200006ac 	.word	0x200006ac
- 8002ad4:	200006b1 	.word	0x200006b1
- 8002ad8:	200006b0 	.word	0x200006b0
- 8002adc:	200006b2 	.word	0x200006b2
- 8002ae0:	200006b3 	.word	0x200006b3
- 8002ae4:	200006b4 	.word	0x200006b4
- 8002ae8:	200006b5 	.word	0x200006b5
- 8002aec:	200006b6 	.word	0x200006b6
+ 8002acc:	200006b4 	.word	0x200006b4
+ 8002ad0:	200006a8 	.word	0x200006a8
+ 8002ad4:	200006ad 	.word	0x200006ad
+ 8002ad8:	200006ac 	.word	0x200006ac
+ 8002adc:	200006ae 	.word	0x200006ae
+ 8002ae0:	200006af 	.word	0x200006af
+ 8002ae4:	200006b0 	.word	0x200006b0
+ 8002ae8:	200006b1 	.word	0x200006b1
+ 8002aec:	200006b2 	.word	0x200006b2
 
 08002af0 <timer_is_flag>:
  *
@@ -6390,7 +6390,7 @@ bool timer_is_flag (uint8_t tflag)
  8002b14:	f85d 7b04 	ldr.w	r7, [sp], #4
  8002b18:	4770      	bx	lr
  8002b1a:	bf00      	nop
- 8002b1c:	200006b1 	.word	0x200006b1
+ 8002b1c:	200006ad 	.word	0x200006ad
 
 08002b20 <CopyDataInit>:
   bl LoopCopyDataInit
@@ -6494,7 +6494,7 @@ LoopForever:
  8002b84:	08008514 	.word	0x08008514
   INIT_BSS _sbss, _ebss
  8002b88:	20000014 	.word	0x20000014
- 8002b8c:	200006c0 	.word	0x200006c0
+ 8002b8c:	200006bc 	.word	0x200006bc
 
 08002b90 <ADC1_IRQHandler>:
  * @retval None
@@ -6680,7 +6680,7 @@ __weak void HAL_IncTick(void)
  8002c64:	4770      	bx	lr
  8002c66:	bf00      	nop
  8002c68:	20000010 	.word	0x20000010
- 8002c6c:	200006bc 	.word	0x200006bc
+ 8002c6c:	200006b8 	.word	0x200006b8
 
 08002c70 <HAL_GetTick>:
   * @note This function is declared as __weak to be overwritten in case of other
@@ -6700,7 +6700,7 @@ __weak uint32_t HAL_GetTick(void)
  8002c7c:	f85d 7b04 	ldr.w	r7, [sp], #4
  8002c80:	4770      	bx	lr
  8002c82:	bf00      	nop
- 8002c84:	200006bc 	.word	0x200006bc
+ 8002c84:	200006b8 	.word	0x200006b8
 
 08002c88 <HAL_GetTickPrio>:
 /**

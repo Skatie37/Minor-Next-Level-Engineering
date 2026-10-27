@@ -16,7 +16,7 @@ extern I2C_HandleTypeDef hi2c1;
 
 static I2C_MODE_TypeDef step = MASTER_FIRST_TRIG;
 
-extern Data_Structure_TypeDef game_module_data;
+extern Data_Structure_GameModule_TypeDef game_module_data;
 
 uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE][HEADER_FRAME_SIZE] = {0};
 uint8_t RxTxBuffer[MAX_QUEUE_SIZE][MAX_BUFFER_SIZE] = {0};

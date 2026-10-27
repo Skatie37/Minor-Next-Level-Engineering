@@ -20,7 +20,7 @@ extern bool NewDataFlag;
 
 uint8_t comm_process_counter = 0;
 
-Data_Structure_TypeDef game_module_data = {0};
+Data_Structure_GameModule_TypeDef game_module_data = {0};
 Header_Frame_TypeDef header_frame = {0};
 
 
@@ -90,7 +90,7 @@ void gm_process_comm_do(void)
 void app_gm_init(void)
 {
 	Header_Frame_TypeDef *pHframe = &header_frame;
-	Data_Structure_TypeDef *app_data = &game_module_data;
+	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
 
 	pHframe->Device_address 			= MODULE_DEV_ADDR;
 
@@ -101,4 +101,9 @@ void app_gm_init(void)
 	app_data->DUMMY_ADDR_3 				= 0x33;	//51
 	app_data->DUMMY_ADDR_4 				= 0x44; //68
 	app_data->DUMMY_ADDR_5 				= 0x55;	//85
+}
+
+void app_get_ss_timer(void)
+{
+
 }
