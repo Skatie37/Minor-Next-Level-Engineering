@@ -37,6 +37,7 @@ typedef enum
 	BTN_SHORT_PRESS,
 	BTN_LONG_PRESS,
 	BTN_PRESSED,
+	BTN_LONG_RELEASED,												//button is released after LONG_PRESS_MS
 }BTN_State_t;
 
 typedef struct

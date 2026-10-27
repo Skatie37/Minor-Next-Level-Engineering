@@ -46,6 +46,11 @@ void button_do(void)
 				//if the button is released after a long press
 				else if(btn->state == BTN_LONG_PRESS)
 				{
+					btn->state = BTN_LONG_RELEASED;
+				}
+				else if(btn->state == BTN_LONG_RELEASED &&
+						current_tick - btn->timeout_last_tick >= TIMEOUT_MS)
+				{
 					btn->state = BTN_IDLE_STATE;
 					btn->is_reading = false;
 				}

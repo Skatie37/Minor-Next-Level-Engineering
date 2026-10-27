@@ -26,6 +26,7 @@
 #include <game_module.h>
 #include <i2c_slave.h>
 #include <SS_display.h>
+#include <app_button_module.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -138,10 +139,9 @@ int main(void)
   /* USER CODE BEGIN 2 */
   button_init(&hbtn1, BUTTON_GPIO_Port, BUTTON_Pin);
 
-  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, SET);
+  HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, SET);
   HAL_Delay(100);
-  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, RESET);
-
+  HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, RESET);
 
   i2c_init();
   app_gm_init();
@@ -179,21 +179,12 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 	  button_do();
-	  gm_process_comm_do();
+//	  gm_process_comm_do();
+//	  SS_set_numbers(1234,3);
 
-	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 
-	  if(btn1_state == BTN_SHORT_PRESS)
-	  {
-		  i2c_write_IT(DUMMY_ADDR_3_REG, DUMMY_ADDR_5_REG, 1);
-//		  i2c_read_IT(DUMMY_ADDR_5_REG, DUMMY_ADDR_3_REG, 1);
+	  app_button_gameloop();
 
-	  }
-	  else if(btn1_state == BTN_LONG_PRESS)
-	  {
-		  i2c_write_IT(DUMMY_ADDR_3_REG, DUMMY_ADDR_4_REG, 1);
-//		  i2c_read_IT(DUMMY_ADDR_4_REG, DUMMY_ADDR_3_REG, 1);
-	  }
 
 //
 //		HAL_Delay(10);
@@ -400,7 +391,7 @@ static void MX_GPIO_Init(void)
                           |SR_LATCH_Pin|SLAVE_INT_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOB, LED1_Pin|LED2_Pin|LED3_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : BUTTON_Pin */
   GPIO_InitStruct.Pin = BUTTON_Pin;
@@ -417,12 +408,12 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : LED_Pin */
-  GPIO_InitStruct.Pin = LED_Pin;
+  /*Configure GPIO pins : LED1_Pin LED2_Pin LED3_Pin */
+  GPIO_InitStruct.Pin = LED1_Pin|LED2_Pin|LED3_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(LED_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
   HAL_NVIC_SetPriority(EXTI1_IRQn, 0, 0);

@@ -370,11 +370,11 @@ HAL_Delay(1000);
 	  mm_process_comm_do();
 
 
-	  if(timer_is_flag(T100MS))
-	  {
-		  counter++;
-		  test();
-	  }
+//	  if(timer_is_flag(T100MS))
+//	  {
+//		  counter++;
+//		  test();
+//	  }
 
 
 
