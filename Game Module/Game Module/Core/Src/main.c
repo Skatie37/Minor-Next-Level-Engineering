@@ -27,6 +27,7 @@
 #include <i2c_slave.h>
 #include <SS_display.h>
 #include <app_button_module.h>
+#include <timer.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -145,6 +146,7 @@ int main(void)
 
   i2c_init();
   app_gm_init();
+  timer_init();
 
 
 
@@ -160,6 +162,11 @@ int main(void)
   	  HAL_GPIO_WritePin(SR_CA3_GPIO_Port, SR_CA3_Pin, GPIO_PIN_SET);   // Cijfer 3 UIT
   	  HAL_GPIO_WritePin(SR_CA4_GPIO_Port, SR_CA4_Pin, GPIO_PIN_SET);   // Cijfer 4 UIT
   HAL_Delay(1000);
+
+//  game_module_data.SS_TIME[0] = 0xff;
+//  game_module_data.SS_TIME[1] = 0xff;
+    game_module_data.SS_TIME[2] = 0x01;
+
 
 
   // Buffer met data die de slave wil versturen naar de master
@@ -179,7 +186,9 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 	  button_do();
-//	  gm_process_comm_do();
+	  timer_do();
+	  app_ss_timer_do();
+	  gm_process_comm_do();
 //	  SS_set_numbers(1234,3);
 
 

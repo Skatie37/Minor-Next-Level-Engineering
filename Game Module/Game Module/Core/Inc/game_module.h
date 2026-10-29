@@ -9,6 +9,8 @@
 #define INC_SPEL_MODULE_H_
 
 
+#include "stdint.h"
+
 
 typedef enum
 {
@@ -23,7 +25,13 @@ typedef enum
 /*****************************************
  * GAME MODULE DEFINES
  ****************************************/
-#define MODULE_DEV_ADDR						GAME_MODULE_3_DEV_ADDR
+#define MODULE_DEV_ADDR						GAME_MODULE_3_DEV_ADDR	//TODO temp dev addr,this should be read from the resistor on the connector plate
+
+#define SS_TIME_UNSUBSCIBED					0x00
+#define SS_TIME_SUBSCIBED					0x01
+
+#define GAME_INACTIVE						0
+#define GAME_ACTIVE							1
 
 
 /*****************************************
@@ -40,5 +48,7 @@ typedef enum
  ****************************************/
 void app_gm_init(void);
 void gm_process_comm_do(void);
+void app_ss_timer_sub(uint8_t sub);
+void app_ss_timer_do(void);
 
 #endif /* INC_SPEL_MODULE_H_ */

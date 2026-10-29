@@ -29,6 +29,7 @@ extern I2C_HandleTypeDef hi2c1;
 /*****************************************
  * LOCAL FUNCTION DEFINES
  ****************************************/
+uint8_t get_dev_addr_from_pos(uint8_t position);
 //bool mm_get_drdy(uint8_t DevAddress);
 
 
@@ -45,7 +46,7 @@ void app_mm_init(void)
 	//there is no dummy addr 2
 	pdata->DUMMY_ADDR_3 				= 0x33;
 	pdata->DUMMY_ADDR_4 				= 0x44;
-	pdata->DUMMY_ADDR_5 				= 0x55;
+	pdata->DUMMY_ADDR_6 				= 0x66;
 
 	pgame_data->module_dev_address[1] = GAME_MODULE_1_DEV_ADDR;
 	pgame_data->module_dev_address[2] = GAME_MODULE_2_DEV_ADDR;
@@ -154,4 +155,86 @@ void app_mm_scan_modules(Game_Data_TypeDef *pgame_data)
 uint16_t app_mm_get_mod_conn_mask(void)
 {
 	return game_data.conn_modules_mask;
+}
+
+
+//function that sets start/end game bit to all connected modules
+// 0 = inactive (end game)
+// 1 = active (start game)
+void app_set_game_status(GAME_STATUS_t status)
+{
+	Data_Structure_MainModule_TypeDef *app_data	= &main_module_data;
+
+	//stitch together connected modules data
+	uint16_t connected_modules = (uint16_t)app_data->CONN_MOD_LSB | ((uint16_t)app_data->CONN_MOD_MSB << 8);
+	uint8_t dev_addr;
+	uint8_t status_reg;
+
+	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if((connected_modules >> i) & 0x01)
+		{
+			dev_addr = get_dev_addr_from_pos(i+1);
+
+			//update status byte with start/end bit
+			((uint8_t *)app_data)[MM_GAME_MOD_1_STATUS_REG + i] |= status;
+
+			//get status register of the module to update
+			status_reg = MM_GAME_MOD_1_STATUS_REG + i;
+
+			//TODO MAKE A QUEUE so that all messages will be send (cannot chain i2c_write_IT together)
+			//transmit updated status byte
+			i2c_write_IT(dev_addr, GM_GAME_STATUS_REG, status_reg, GM_GAME_STATUS_SIZE);
+		}
+	}
+}
+
+//function that returns the device address of a module based on its position (1-11)
+uint8_t get_dev_addr_from_pos(uint8_t position)
+{
+	//TODO return error out of range
+	if(position > MAX_GAME_MODULES)
+		return 0;
+
+	uint8_t dev_addr;
+
+	switch(position)
+	{
+	case 1:
+		dev_addr = GAME_MODULE_1_DEV_ADDR;
+		break;
+	case 2:
+		dev_addr = GAME_MODULE_2_DEV_ADDR;
+		break;
+	case 3:
+		dev_addr = GAME_MODULE_3_DEV_ADDR;
+		break;
+	case 4:
+		dev_addr = GAME_MODULE_4_DEV_ADDR;
+		break;
+	case 5:
+		dev_addr = GAME_MODULE_5_DEV_ADDR;
+		break;
+	case 6:
+		dev_addr = GAME_MODULE_6_DEV_ADDR;
+		break;
+	case 7:
+		dev_addr = GAME_MODULE_7_DEV_ADDR;
+		break;
+	case 8:
+		dev_addr = GAME_MODULE_8_DEV_ADDR;
+		break;
+	case 9:
+		dev_addr = GAME_MODULE_9_DEV_ADDR;
+		break;
+	case 10:
+		dev_addr = GAME_MODULE_10_DEV_ADDR;
+		break;
+	case 11:
+		dev_addr = GAME_MODULE_11_DEV_ADDR;
+		break;
+
+	}
+
+	return dev_addr;
 }

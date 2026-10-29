@@ -18,9 +18,15 @@ static I2C_MODE_TypeDef step = MASTER_FIRST_TRIG;
 
 extern Data_Structure_GameModule_TypeDef game_module_data;
 
-uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE][HEADER_FRAME_SIZE] = {0};
-uint8_t RxTxBuffer[MAX_QUEUE_SIZE][MAX_BUFFER_SIZE] = {0};
-uint8_t QueCounter = 0;
+//buffers for the outgoing messages from the slave to the maste (both read and write initiated by the slave)
+uint8_t OutgoingHeaderQueue[MAX_QUEUE_SIZE_2][HEADER_FRAME_SIZE];
+uint8_t OutgoingBufferQueue[MAX_QUEUE_SIZE_2][MAX_BUFFER_SIZE];
+
+//buffer for the incoming messages from the master to the slave (both read and write initiated by the master)
+uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE_1][HEADER_FRAME_SIZE] = {0};
+uint8_t RxTxBuffer[MAX_QUEUE_SIZE_1][MAX_BUFFER_SIZE] = {0};
+
+uint8_t RxTxQueCounter = 0;
 
 bool NewDataFlag = false;
 bool RxTxBusyFlag = false;
@@ -46,7 +52,7 @@ ErrorStatus i2c_read_IT(uint8_t ReadFromAddr, uint8_t WriteToAddr, uint16_t RxSi
 
 	RxTxBusyFlag = true;
 
-	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[QueCounter];
+	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[RxTxQueCounter];
 
 	step = SLAVE_FIRST_TRIG;
 
@@ -83,8 +89,8 @@ ErrorStatus i2c_write_IT(uint8_t WriteToAddr, uint8_t ReadFromAddr, uint16_t TxS
 
 	RxTxBusyFlag = true;
 
-	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[QueCounter];
-	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[QueCounter];
+	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[RxTxQueCounter];
+	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[RxTxQueCounter];
 
 	uint8_t* pData = (uint8_t*)&game_module_data + ReadFromAddr;
 
@@ -115,8 +121,8 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *hi2c, uint8_t TransferDirection, ui
 {
 	uint8_t *pData = (uint8_t*)&game_module_data;
 
-	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[QueCounter];
-	uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[QueCounter];
+	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[RxTxQueCounter];
+	uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[RxTxQueCounter];
 
 	uint8_t ReadWriteAddr = pBufferHeader[RW_ADDR_REG];
 
@@ -191,7 +197,7 @@ void HAL_I2C_SlaveTxCpltCallback(I2C_HandleTypeDef *hi2c)
 {
 	if(step == SLAVE_FIRST_TRIG)
 	{
-		uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[QueCounter];
+		uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[RxTxQueCounter];
 
 		step = SLAVE_SECOND_TRIG;
 
@@ -203,13 +209,13 @@ void HAL_I2C_SlaveTxCpltCallback(I2C_HandleTypeDef *hi2c)
 		step = MASTER_FIRST_TRIG;
 
 		//increment RxTxBuffer(Header) counter
-		QueCounter++;
+		RxTxQueCounter++;
 		RxTxBusyFlag = false;
 		NewDataFlag = true;
 
 		//wrap around if the que hit the last segment
-		if(QueCounter >= MAX_QUEUE_SIZE)
-			QueCounter = 0;
+		if(RxTxQueCounter >= MAX_QUEUE_SIZE_1)
+			RxTxQueCounter = 0;
 	}
 
 }
@@ -225,13 +231,13 @@ void HAL_I2C_SlaveRxCpltCallback(I2C_HandleTypeDef *hi2c)
 		step = MASTER_FIRST_TRIG;
 
 		//increment RxTxBuffer(Header) counter
-		QueCounter++;
+		RxTxQueCounter++;
 		RxTxBusyFlag = false;
 		NewDataFlag = true;
 
 		//wrap around if the que hit the last segment
-		if(QueCounter >= MAX_QUEUE_SIZE)
-			QueCounter = 0;
+		if(RxTxQueCounter >= MAX_QUEUE_SIZE_1)
+			RxTxQueCounter = 0;
 	}
 }
 

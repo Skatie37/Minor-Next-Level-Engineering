@@ -174,7 +174,7 @@ bool test(void)
 	switch(counter)
 	{
 	case 1:
-		i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_4_REG, DUMMY_ADDR_5_REG, 1);
+		i2c_read_IT(GAME_MODULE_3_DEV_ADDR, MM_DUMMY_ADDR_4_REG, MM_DUMMY_ADDR_6_REG, 1);
 
 		break;
 	case 2:
@@ -188,10 +188,10 @@ bool test(void)
 		if((RxTxBufferHeader[0][RW_INFO_REG] & RW_MASK) != RW_SET_READ)
 			err_code = true;
 		//the address we are reading from
-		if(RxTxBufferHeader[0][RW_ADDR_REG] != DUMMY_ADDR_4_REG)
+		if(RxTxBufferHeader[0][RW_ADDR_REG] != MM_DUMMY_ADDR_4_REG)
 			err_code = true;
 
-		if(RxTxBufferHeader[0][W_TO_R_FROM_ADDR_REG] != DUMMY_ADDR_5_REG)
+		if(RxTxBufferHeader[0][W_TO_R_FROM_ADDR_REG] != MM_DUMMY_ADDR_6_REG)
 			err_code = true;
 
 		if(RxTxBufferHeader[0][DATA_SIZE_LSB_REG] != 0x01)
@@ -200,13 +200,13 @@ bool test(void)
 		if(RxTxBufferHeader[0][DATA_SIZE_MSB_REG] != 0x00)
 			err_code = true;
 
-		if(main_module_data.DUMMY_ADDR_5 != 0x44)
+		if(main_module_data.DUMMY_ADDR_6 != 0x44)
 			err_code = true;
 
 		if(RxTxBuffer[0][0] != 0x44)
 			err_code = true;
 
-		i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_3_REG, DUMMY_ADDR_1_REG, 1);
+		i2c_write_IT(GAME_MODULE_3_DEV_ADDR, MM_DUMMY_ADDR_3_REG, MM_DUMMY_ADDR_1_REG, 1);
 
 		break;
 	case 3:
@@ -220,10 +220,10 @@ bool test(void)
 		if((RxTxBufferHeader[1][RW_INFO_REG] & RW_MASK) != RW_SET_WRITE)
 			err_code = true;
 		//the address we are reading from
-		if(RxTxBufferHeader[1][RW_ADDR_REG] != DUMMY_ADDR_3_REG)
+		if(RxTxBufferHeader[1][RW_ADDR_REG] != MM_DUMMY_ADDR_3_REG)
 			err_code = true;
 
-		if(RxTxBufferHeader[1][W_TO_R_FROM_ADDR_REG] != DUMMY_ADDR_1_REG)
+		if(RxTxBufferHeader[1][W_TO_R_FROM_ADDR_REG] != MM_DUMMY_ADDR_1_REG)
 			err_code = true;
 
 		if(RxTxBufferHeader[1][DATA_SIZE_LSB_REG] != 0x01)
@@ -235,7 +235,7 @@ bool test(void)
 		if(RxTxBuffer[1][0] != 0x11)
 			err_code = true;
 
-		i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_3_REG, DUMMY_ADDR_5_REG, 1);
+		i2c_read_IT(GAME_MODULE_3_DEV_ADDR, MM_DUMMY_ADDR_3_REG, MM_DUMMY_ADDR_6_REG, 1);
 
 		break;
 	case 4:
@@ -249,10 +249,10 @@ bool test(void)
 		if((RxTxBufferHeader[2][RW_INFO_REG] & MSTR_DATA_MASK) != MSTR_DATA)
 			err_code = true;
 		//the address we are reading from
-		if(RxTxBufferHeader[2][RW_ADDR_REG] != DUMMY_ADDR_3_REG)
+		if(RxTxBufferHeader[2][RW_ADDR_REG] != MM_DUMMY_ADDR_3_REG)
 			err_code = true;
 
-		if(RxTxBufferHeader[2][W_TO_R_FROM_ADDR_REG] != DUMMY_ADDR_5_REG)
+		if(RxTxBufferHeader[2][W_TO_R_FROM_ADDR_REG] != MM_DUMMY_ADDR_6_REG)
 			err_code = true;
 
 		if(RxTxBufferHeader[2][DATA_SIZE_LSB_REG] != 0x01)
@@ -261,7 +261,7 @@ bool test(void)
 		if(RxTxBufferHeader[2][DATA_SIZE_MSB_REG] != 0x00)
 			err_code = true;
 
-		if(main_module_data.DUMMY_ADDR_5 != 0x11)
+		if(main_module_data.DUMMY_ADDR_6 != 0x11)
 			err_code = true;
 
 		if(RxTxBuffer[2][0] != 0x11)
@@ -356,6 +356,10 @@ HAL_Delay(1000);
 
   GAME_State_t gamestate = GAME_START_UP;
 
+  //test
+  main_module_data.CONN_MOD_LSB = 0b00000100;
+
+
 
   /* USER CODE END 2 */
 
@@ -404,6 +408,7 @@ HAL_Delay(1000);
 		  if(btn1_state == BTN_SHORT_PRESS)
 		  {
 			  gamestate = GAME_IDLE;
+			  app_set_game_status(GAME_START);
 		  }
 		  //LONG BUTTON PRESS
 		  else if(btn1_state == BTN_LONG_PRESS)
@@ -419,14 +424,14 @@ HAL_Delay(1000);
 		  //SHORT BUTTON PRESS
 		  if(btn1_state == BTN_SHORT_PRESS)
 		  {
-			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_3_REG, DUMMY_ADDR_5_REG, 1);
+			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, MM_DUMMY_ADDR_3_REG, MM_DUMMY_ADDR_6_REG, 1);
 //			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_5_REG, DUMMY_ADDR_3_REG, 1);
 
 		  }
 		  //LONG BUTTON PRESS
 		  else if(btn1_state == BTN_LONG_PRESS)
 		  {
-			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_4_REG, DUMMY_ADDR_5_REG, 1);
+			  i2c_read_IT(GAME_MODULE_3_DEV_ADDR, MM_DUMMY_ADDR_4_REG, MM_DUMMY_ADDR_6_REG, 1);
 //			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, DUMMY_ADDR_5_REG, DUMMY_ADDR_4_REG, 1);
 
 		  }

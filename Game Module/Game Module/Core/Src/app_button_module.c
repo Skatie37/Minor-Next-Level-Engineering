@@ -5,6 +5,7 @@
  *      Author: A_Wil
  */
 
+#include "game_module.h"
 #include "app_button_module.h"
 #include "button.h"
 
@@ -78,11 +79,15 @@ void app_button_gameloop(void)
 			  HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
 			  gamestate = APP_BUTTON_GAMESTATE_INIT;
 
+			  app_ss_timer_sub(1);
+
 		  }
 		  else if(btn1_state == BTN_LONG_PRESS)
 		  {
 			  HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
 			  HAL_GPIO_TogglePin(LED3_GPIO_Port, LED3_Pin);
+
+			  app_ss_timer_sub(0);
 		  }
 
 		break;

@@ -25,6 +25,12 @@ typedef struct
 
 typedef enum
 {
+	GAME_END			= 0,
+	GAME_START,
+}GAME_STATUS_t;
+
+typedef enum
+{
 	GAME_START_UP		= 0,
 	GAME_IDLE,
 	GAME_INIT,
@@ -71,12 +77,13 @@ typedef struct
 
 
 /*****************************************
- * FUNCTION DEFINES
+ * GLOBAL FUNCTION DEFINES
  ****************************************/
 void app_mm_init(void);
 void mm_process_comm_do(void);
 void app_mm_scan_modules(Game_Data_TypeDef *pgame_data);
 uint8_t mm_handle_int_data(Game_Data_TypeDef *pgame_data);
 uint16_t app_mm_get_mod_conn_mask(void);
+void app_set_game_status(GAME_STATUS_t status);
 
 #endif /* INC_MAIN_MODULE_H_ */
