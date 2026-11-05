@@ -177,9 +177,7 @@ int main(void)
 		  else if(test == 2)
 		  {
 			  test = 0;
-			  addr_led_set_color(0, BLUE, 10);
-			  addr_led_set_color(1, RED, 10);
-			  addr_led_set_color(2, GREEN, 10);
+			  addr_led_set_color_all(PURPLE, 50);
 
 
 			  led_rgb_set_color(&hrgb1, LED_BLACK, 0);

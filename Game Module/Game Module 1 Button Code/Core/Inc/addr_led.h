@@ -39,7 +39,7 @@ typedef enum
  Options
  *****************************************************************************/
 #define USE_RGB_VALUE
-#define TOTAL_LEDS				3
+#define TOTAL_LEDS				16
 #define HSPI					hspi1																//!< set spi handle
 
 /******************************************************************************
