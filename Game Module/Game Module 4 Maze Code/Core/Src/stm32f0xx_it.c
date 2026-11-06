@@ -148,9 +148,10 @@ void EXTI4_15_IRQHandler(void)
   /* USER CODE BEGIN EXTI4_15_IRQn 0 */
 
   /* USER CODE END EXTI4_15_IRQn 0 */
-  HAL_GPIO_EXTI_IRQHandler(Button_3_Pin);
-  HAL_GPIO_EXTI_IRQHandler(Button_2_Pin);
-  HAL_GPIO_EXTI_IRQHandler(Button_4_Pin);
+  HAL_GPIO_EXTI_IRQHandler(EXTI_Button_3_Pin);
+  HAL_GPIO_EXTI_IRQHandler(EXTI_Button_2_Pin);
+  HAL_GPIO_EXTI_IRQHandler(EXTI_Button_1_Pin);
+  HAL_GPIO_EXTI_IRQHandler(EXTI_Button_4_Pin);
   /* USER CODE BEGIN EXTI4_15_IRQn 1 */
 
   /* USER CODE END EXTI4_15_IRQn 1 */

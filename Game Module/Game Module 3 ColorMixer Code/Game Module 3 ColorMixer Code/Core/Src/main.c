@@ -26,6 +26,7 @@
 #include <addr_led.h>
 #include <led.h>
 #include <pwm.h>
+#include <button.h>
 
 /* USER CODE END Includes */
 
@@ -60,6 +61,13 @@ RGB_HandleTypeDef hrgb1;
 LED_HandleTypeDef hled1;
 LED_HandleTypeDef hled2;
 LED_HandleTypeDef hled3;
+
+/**********************************************
+ * BUTTON HANDLER AND EXTERNAL VARIABLES
+ *********************************************/
+BTN_HandleTypeDef hbtn1;										//button 1 handler
+extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
+extern uint8_t button_count;
 
 /* USER CODE END PV */
 
@@ -129,14 +137,18 @@ int main(void)
   timer_init();
   addr_led_init();
   led_rgb_init(&hrgb1, &htim1, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
+  button_init(&hbtn1, EXTI_Button_GPIO_Port, EXTI_Button_Pin);
 
 
-	HAL_Delay(2000);
-	HAL_GPIO_TogglePin(ADDR_LED_LS_GPIO_Port, ADDR_LED_LS_Pin);
-	HAL_Delay(100);
-	HAL_GPIO_TogglePin(LLS__OE_GPIO_Port, LLS__OE_Pin);
+  HAL_GPIO_TogglePin(ADDR_LED_LS_GPIO_Port, ADDR_LED_LS_Pin);
+  HAL_Delay(50);
+  HAL_GPIO_TogglePin(LLS__OE_GPIO_Port, LLS__OE_Pin);
 
-	uint8_t test = 0;
+  led_rgb_set_color(&hrgb1, LED_GREEN, 25);
+
+  //test variables
+//  uint8_t test = 0;
+  uint8_t btn_test = 0;
 
   /* USER CODE END 2 */
 
@@ -146,44 +158,103 @@ int main(void)
   {
 	  timer_do();
 	  addr_led_do();
+	  button_do();
 
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  if(timer_is_flag(T1S))
+
+	  BTN_State_t btn1_state = button_get_state(&hbtn1);
+
+	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
-			  HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
-			  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
 
-		  if (test == 0)
+		  switch(btn_test)
 		  {
-			  test = 1;
-			  addr_led_set_color(0, RED, 10);
-			  addr_led_set_color(1, GREEN, 10);
-			  addr_led_set_color(2, BLUE, 10);
+		  case 0:
 
-			  led_rgb_set_color(&hrgb1, LED_YELLOW, 50);
+			  addr_led_set_color_all(RED, 50);
 
-		  }
-		  else if(test == 1)
-		  {
-			  test = 2;
-			  addr_led_set_color(0, GREEN, 10);
-			  addr_led_set_color(1, BLUE, 10);
-			  addr_led_set_color(2, RED, 10);
+			  btn_test = 1;
+			  break;
 
+		  case 1:
 
-			  led_rgb_set_color(&hrgb1, WHITE, 50);
-		  }
-		  else if(test == 2)
-		  {
-			  test = 0;
-			  addr_led_set_color_all(PURPLE, 50);
+			  addr_led_set_color_all(GREEN, 50);
 
+			  btn_test = 2;
+			  break;
 
-			  led_rgb_set_color(&hrgb1, LED_BLACK, 0);
+		  case 2:
+
+			  addr_led_set_color_all(BLUE, 50);
+
+			  btn_test = 3;
+			  break;
+
+		  case 3:
+
+			  addr_led_set_color_all(YELLOW, 50);
+
+			  btn_test = 4;
+			  break;
+
+		  case 4:
+
+			  addr_led_set_color_all(VIOLET, 50);
+
+			  btn_test = 5;
+			  break;
+
+		  case 5:
+
+			  addr_led_set_color_all(CYAN, 50);
+
+			  btn_test = 0;
+			  break;
+
 		  }
 	  }
+
+	  if(btn1_state == BTN_LONG_PRESS)
+	  {
+		  addr_led_set_color_all(BLACK, 100);
+	  }
+
+//	  if(timer_is_flag(T1S))
+//	  {
+//			  HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
+//			  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
+//
+//		  if (test == 0)
+//		  {
+//			  test = 1;
+//			  addr_led_set_color(0, RED, 10);
+//			  addr_led_set_color(1, GREEN, 10);
+//			  addr_led_set_color(2, BLUE, 10);
+//
+//			  led_rgb_set_color(&hrgb1, LED_YELLOW, 50);
+//
+//		  }
+//		  else if(test == 1)
+//		  {
+//			  test = 2;
+//			  addr_led_set_color(0, GREEN, 10);
+//			  addr_led_set_color(1, BLUE, 10);
+//			  addr_led_set_color(2, RED, 10);
+//
+//
+//			  led_rgb_set_color(&hrgb1, WHITE, 50);
+//		  }
+//		  else if(test == 2)
+//		  {
+//			  test = 0;
+//			  addr_led_set_color_all(PURPLE, 50);
+//
+//
+//			  led_rgb_set_color(&hrgb1, LED_BLACK, 0);
+//		  }
+//	  }
 
   }
   /* USER CODE END 3 */
@@ -519,9 +590,13 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin : EXTI_Button_Pin */
   GPIO_InitStruct.Pin = EXTI_Button_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(EXTI_Button_GPIO_Port, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI4_15_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI4_15_IRQn);
 
 /* USER CODE BEGIN MX_GPIO_Init_2 */
 /* USER CODE END MX_GPIO_Init_2 */

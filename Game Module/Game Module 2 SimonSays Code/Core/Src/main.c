@@ -25,6 +25,7 @@
 #include <timer.h>
 #include <led.h>
 #include <pwm.h>
+#include <button.h>
 
 /* USER CODE END Includes */
 
@@ -63,6 +64,16 @@ LED_HandleTypeDef hled4;
 LED_HandleTypeDef hled5;
 LED_HandleTypeDef hled6;
 LED_HandleTypeDef hled7;
+
+/**********************************************
+ * BUTTON HANDLER AND EXTERNAL VARIABLES
+ *********************************************/
+BTN_HandleTypeDef hbtn1;												//button handler 1
+BTN_HandleTypeDef hbtn2;												//button handler 2
+BTN_HandleTypeDef hbtn3;												//button handler 3
+BTN_HandleTypeDef hbtn4;												//button handler 4
+extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
+extern uint8_t button_count;
 
 /* USER CODE END PV */
 
@@ -128,9 +139,24 @@ int main(void)
   led_init(&hled6, &htim1, TIM_CHANNEL_3);
   led_init(&hled7, &htim1, TIM_CHANNEL_4);
 
-  uint8_t test = 0;
+  led_rgb_set_color(&hrgb1, LED_GREEN, 25);
 
-  HAL_Delay(1000);
+
+  //init buttons 1-4
+  button_init(&hbtn1, EXTI_Button_1_GPIO_Port, EXTI_Button_1_Pin);
+  button_init(&hbtn2, EXTI_Button_2_GPIO_Port, EXTI_Button_2_Pin);
+  button_init(&hbtn3, EXTI_Button_3_GPIO_Port, EXTI_Button_3_Pin);
+  button_init(&hbtn4, EXTI_Button_4_GPIO_Port, EXTI_Button_4_Pin);
+
+  //test variables
+
+//  uint8_t test = 0;
+  uint8_t btn1_test = 0;
+  uint8_t btn2_test = 0;
+  uint8_t btn3_test = 0;
+  uint8_t btn4_test = 0;
+
+//  HAL_Delay(1000);
 
   /* USER CODE END 2 */
 
@@ -139,48 +165,196 @@ int main(void)
   while (1)
   {
 	  timer_do();
+	  button_do();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
 
-	  if(timer_is_flag(T1S))
+	  //button 1 (top) tied to hled6
+	  BTN_State_t btn1_state = button_get_state(&hbtn1);
+	  //button 2 (right) tied to hled7
+	  BTN_State_t btn2_state = button_get_state(&hbtn2);
+	  //button 3 (bottom) tied to hled4
+	  BTN_State_t btn3_state = button_get_state(&hbtn3);
+	  //button 4 (left) tied to hled5
+	  BTN_State_t btn4_state = button_get_state(&hbtn4);
+
+
+
+
+	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
-			  HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
-			  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
-
-		  if (test == 0)
+		  switch(btn1_test)
 		  {
-			  test = 1;
-			  led_rgb_set_color(&hrgb1, LED_YELLOW, 50);
+		  case 0:
 
-			  led_set_brightness(&hled4, 10);
-			  led_set_brightness(&hled5, 10);
 			  led_set_brightness(&hled6, 10);
-			  led_set_brightness(&hled7, 10);
 
+			  btn1_test = 1;
+			  break;
 
-		  }
-		  else if(test == 1)
-		  {
-			  test = 2;
-			  led_rgb_set_color(&hrgb1, LED_WHITE, 50);
+		  case 1:
 
-			  led_set_brightness(&hled4, 25);
-			  led_set_brightness(&hled5, 25);
 			  led_set_brightness(&hled6, 25);
-			  led_set_brightness(&hled7, 25);
-		  }
-		  else if(test == 2)
-		  {
-			  test = 0;
-			  led_rgb_set_color(&hrgb1, LED_BLACK, 0);
 
-			  led_set_brightness(&hled4, 100);
-			  led_set_brightness(&hled5, 100);
+			  btn1_test = 2;
+			  break;
+
+		  case 2:
+
 			  led_set_brightness(&hled6, 100);
-			  led_set_brightness(&hled7, 100);
+
+			  btn1_test = 0;
+			  break;
+
 		  }
 	  }
+
+	  if(btn2_state == BTN_SHORT_PRESS)
+	  {
+		  switch(btn2_test)
+		  {
+		  case 0:
+
+			  led_set_brightness(&hled7, 10);
+
+			  btn2_test = 1;
+			  break;
+
+		  case 1:
+
+			  led_set_brightness(&hled7, 25);
+
+			  btn2_test = 2;
+			  break;
+
+		  case 2:
+
+			  led_set_brightness(&hled7, 100);
+
+			  btn2_test = 0;
+			  break;
+
+		  }
+	  }
+
+	  if(btn3_state == BTN_SHORT_PRESS)
+	  {
+		  switch(btn3_test)
+		  {
+		  case 0:
+
+			  led_set_brightness(&hled4, 10);
+
+			  btn3_test = 1;
+			  break;
+
+		  case 1:
+
+			  led_set_brightness(&hled4, 25);
+
+			  btn3_test = 2;
+			  break;
+
+		  case 2:
+
+			  led_set_brightness(&hled4, 100);
+
+			  btn3_test = 0;
+			  break;
+
+		  }
+	  }
+
+	  if(btn4_state == BTN_SHORT_PRESS)
+	  {
+		  switch(btn4_test)
+		  {
+		  case 0:
+
+			  led_set_brightness(&hled5, 10);
+
+			btn4_test = 1;
+			  break;
+
+		  case 1:
+
+			  led_set_brightness(&hled5, 25);
+
+			btn4_test = 2;
+			  break;
+
+		  case 2:
+
+			  led_set_brightness(&hled5, 100);
+
+			btn4_test = 0;
+			  break;
+
+		  }
+	  }
+
+	  if(btn1_state == BTN_LONG_PRESS)
+	  {
+		  led_set_brightness(&hled6, 0);
+		  btn1_test = 0;
+	  }
+	  if(btn2_state == BTN_LONG_PRESS)
+	  {
+		  led_set_brightness(&hled7, 0);
+		  btn2_test = 0;
+	  }
+	  if(btn3_state == BTN_LONG_PRESS)
+	  {
+		  led_set_brightness(&hled4, 0);
+		  btn3_test = 0;
+	  }
+	  if(btn4_state == BTN_LONG_PRESS)
+	  {
+		  led_set_brightness(&hled5, 0);
+		  btn4_test = 0;
+	  }
+
+
+
+//	  if(timer_is_flag(T1S))
+//	  {
+//			  HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
+//			  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
+//
+//		  if (test == 0)
+//		  {
+//			  test = 1;
+//			  led_rgb_set_color(&hrgb1, LED_YELLOW, 50);
+//
+//			  led_set_brightness(&hled4, 10);
+//			  led_set_brightness(&hled5, 10);
+//			  led_set_brightness(&hled6, 10);
+//			  led_set_brightness(&hled7, 10);
+//
+//
+//		  }
+//		  else if(test == 1)
+//		  {
+//			  test = 2;
+//			  led_rgb_set_color(&hrgb1, LED_WHITE, 50);
+//
+//			  led_set_brightness(&hled4, 25);
+//			  led_set_brightness(&hled5, 25);
+//			  led_set_brightness(&hled6, 25);
+//			  led_set_brightness(&hled7, 25);
+//		  }
+//		  else if(test == 2)
+//		  {
+//			  test = 0;
+//			  led_rgb_set_color(&hrgb1, LED_BLACK, 0);
+//
+//			  led_set_brightness(&hled4, 100);
+//			  led_set_brightness(&hled5, 100);
+//			  led_set_brightness(&hled6, 100);
+//			  led_set_brightness(&hled7, 100);
+//		  }
+//	  }
   }
   /* USER CODE END 3 */
 }
@@ -512,7 +686,7 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pins : EXTI_Button_3_Pin EXTI_Button_4_Pin EXTI_Button_2_Pin EXTI_Button_1_Pin */
   GPIO_InitStruct.Pin = EXTI_Button_3_Pin|EXTI_Button_4_Pin|EXTI_Button_2_Pin|EXTI_Button_1_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 

@@ -87,6 +87,7 @@ void Error_Handler(void);
 #define User_LED_1_GPIO_Port GPIOF
 #define EXTI_Button_Pin GPIO_PIN_9
 #define EXTI_Button_GPIO_Port GPIOB
+#define EXTI_Button_EXTI_IRQn EXTI4_15_IRQn
 
 /* USER CODE BEGIN Private defines */
 

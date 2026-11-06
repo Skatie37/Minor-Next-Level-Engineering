@@ -79,15 +79,18 @@ void Error_Handler(void);
 #define User_LED_2_GPIO_Port GPIOF
 #define User_LED_1_Pin GPIO_PIN_7
 #define User_LED_1_GPIO_Port GPIOF
-#define Button_3_Pin GPIO_PIN_5
-#define Button_3_GPIO_Port GPIOB
-#define Button_3_EXTI_IRQn EXTI4_15_IRQn
-#define Button_2_Pin GPIO_PIN_6
-#define Button_2_GPIO_Port GPIOB
-#define Button_2_EXTI_IRQn EXTI4_15_IRQn
-#define Button_4_Pin GPIO_PIN_8
-#define Button_4_GPIO_Port GPIOB
-#define Button_4_EXTI_IRQn EXTI4_15_IRQn
+#define EXTI_Button_3_Pin GPIO_PIN_5
+#define EXTI_Button_3_GPIO_Port GPIOB
+#define EXTI_Button_3_EXTI_IRQn EXTI4_15_IRQn
+#define EXTI_Button_2_Pin GPIO_PIN_6
+#define EXTI_Button_2_GPIO_Port GPIOB
+#define EXTI_Button_2_EXTI_IRQn EXTI4_15_IRQn
+#define EXTI_Button_1_Pin GPIO_PIN_7
+#define EXTI_Button_1_GPIO_Port GPIOB
+#define EXTI_Button_1_EXTI_IRQn EXTI4_15_IRQn
+#define EXTI_Button_4_Pin GPIO_PIN_8
+#define EXTI_Button_4_GPIO_Port GPIOB
+#define EXTI_Button_4_EXTI_IRQn EXTI4_15_IRQn
 
 /* USER CODE BEGIN Private defines */
 

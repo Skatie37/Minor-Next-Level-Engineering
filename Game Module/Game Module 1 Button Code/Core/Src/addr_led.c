@@ -73,7 +73,7 @@ void addr_led_init(void)
 
 	HAL_SPI_Transmit(&HSPI, 0b00000000, 1, 1);														//set SPI data line low
 
-	addr_led_set_color_all(BLACK, 100);																// Initialize all leds off (BLACK)
+//	addr_led_set_color_all(BLACK, 100);																// Initialize all leds off (BLACK)
 }
 
 /*!**********************************************************************************

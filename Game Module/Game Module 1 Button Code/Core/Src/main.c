@@ -26,6 +26,7 @@
 #include <addr_led.h>
 #include <led.h>
 #include <pwm.h>
+#include <button.h>
 
 /* USER CODE END Includes */
 
@@ -55,11 +56,25 @@ TIM_HandleTypeDef htim1;
 
 /* USER CODE BEGIN PV */
 
+/**********************************************
+ * RGB LED HANDLER
+ *********************************************/
+
 RGB_HandleTypeDef hrgb1;
 
+//todo remove?
 LED_HandleTypeDef hled1;
 LED_HandleTypeDef hled2;
 LED_HandleTypeDef hled3;
+
+
+/**********************************************
+ * BUTTON HANDLER AND EXTERNAL VARIABLES
+ *********************************************/
+BTN_HandleTypeDef hbtn1;										//button 1 handler
+extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
+extern uint8_t button_count;
+
 
 /* USER CODE END PV */
 
@@ -114,29 +129,32 @@ int main(void)
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
 
-  // After MX_GPIO_Init() and MX_SPI1_Init()
 
   GPIO_InitTypeDef GPIO_InitStruct = {0};
-
   GPIO_InitStruct.Pin = GPIO_PIN_5;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
 
   pwm_init(&htim1);
   timer_init();
   addr_led_init();
+  button_init(&hbtn1, EXTI_Button_GPIO_Port, EXTI_Button_Pin);
   led_rgb_init(&hrgb1, &htim1, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
 
+  led_rgb_set_color(&hrgb1, LED_GREEN, 25);
 
-	HAL_Delay(2000);
+
+	HAL_Delay(1000);
 	HAL_GPIO_TogglePin(ADDR_LED_LS_GPIO_Port, ADDR_LED_LS_Pin);
 	HAL_Delay(100);
 	HAL_GPIO_TogglePin(LLS__OE_GPIO_Port, LLS__OE_Pin);
 
-	uint8_t test = 0;
+
+//	uint8_t test = 0;
+	uint8_t btn_test = 0;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -144,45 +162,106 @@ int main(void)
   while (1)
   {
 	  timer_do();
+	  button_do();
 	  addr_led_do();
 
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  if(timer_is_flag(T1S))
+
+	BTN_State_t btn1_state = button_get_state(&hbtn1);
+
+	if(btn1_state == BTN_SHORT_PRESS)
+	{
+
+	  switch(btn_test)
 	  {
-  		  HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
-  		  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
+	  case 0:
 
-		  if (test == 0)
-		  {
-			  test = 1;
-			  addr_led_set_color(0, RED, 10);
-			  addr_led_set_color(1, GREEN, 10);
-			  addr_led_set_color(2, BLUE, 10);
+		  addr_led_set_color_all(RED, 50);
 
-			  led_rgb_set_color(&hrgb1, LED_YELLOW, 50);
+		  btn_test = 1;
+		  break;
 
-		  }
-		  else if(test == 1)
-		  {
-			  test = 2;
-			  addr_led_set_color(0, GREEN, 25);
-			  addr_led_set_color(1, BLUE, 25);
-			  addr_led_set_color(2, RED, 25);
+	  case 1:
 
+		  addr_led_set_color_all(GREEN, 50);
 
-			  led_rgb_set_color(&hrgb1, LED_WHITE, 50);
-		  }
-		  else if(test == 2)
-		  {
-			  test = 0;
-			  addr_led_set_color_all(PURPLE, 100);
+		  btn_test = 2;
+		  break;
 
+	  case 2:
 
-			  led_rgb_set_color(&hrgb1, LED_BLACK, 0);
-		  }
+		  addr_led_set_color_all(BLUE, 50);
+
+		  btn_test = 3;
+		  break;
+
+	  case 3:
+
+		  addr_led_set_color_all(YELLOW, 50);
+
+		  btn_test = 4;
+		  break;
+
+	  case 4:
+
+		  addr_led_set_color_all(VIOLET, 50);
+
+		  btn_test = 5;
+		  break;
+
+	  case 5:
+
+		  addr_led_set_color_all(CYAN, 50);
+
+		  btn_test = 0;
+		  break;
+
 	  }
+	}
+
+	if(btn1_state == BTN_LONG_PRESS)
+	{
+	  addr_led_set_color_all(BLACK, 100);
+	}
+
+
+
+//	  if(timer_is_flag(T1S))
+//	  {
+//  		  HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
+//  		  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
+//
+//		  if (test == 0)
+//		  {
+//			  test = 1;
+//			  addr_led_set_color(0, RED, 10);
+//			  addr_led_set_color(1, GREEN, 10);
+//			  addr_led_set_color(2, BLUE, 10);
+//
+//			  led_rgb_set_color(&hrgb1, LED_YELLOW, 50);
+//
+//		  }
+//		  else if(test == 1)
+//		  {
+//			  test = 2;
+//			  addr_led_set_color(0, GREEN, 25);
+//			  addr_led_set_color(1, BLUE, 25);
+//			  addr_led_set_color(2, RED, 25);
+//
+//
+//			  led_rgb_set_color(&hrgb1, LED_WHITE, 50);
+//		  }
+//		  else if(test == 2)
+//		  {
+//			  test = 0;
+//			  addr_led_set_color_all(PURPLE, 100);
+//
+//
+//			  led_rgb_set_color(&hrgb1, LED_BLACK, 0);
+//		  }
+//	  }
 
   }
   /* USER CODE END 3 */
@@ -493,7 +572,7 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin : EXTI_Button_Pin */
   GPIO_InitStruct.Pin = EXTI_Button_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(EXTI_Button_GPIO_Port, &GPIO_InitStruct);
 
