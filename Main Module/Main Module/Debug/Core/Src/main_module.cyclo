@@ -3,4 +3,4 @@
 ../Core/Src/main_module.c:128:6:app_mm_scan_modules	3
 ../Core/Src/main_module.c:155:10:app_mm_get_mod_conn_mask	1
 ../Core/Src/main_module.c:164:6:app_set_game_status	3
-../Core/Src/main_module.c:192:9:get_dev_addr_from_pos	13
+../Core/Src/main_module.c:193:9:get_dev_addr_from_pos	13

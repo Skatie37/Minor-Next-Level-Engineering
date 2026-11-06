@@ -167,17 +167,17 @@ int main(void)
 		  else if(test == 1)
 		  {
 			  test = 2;
-			  addr_led_set_color(0, GREEN, 10);
-			  addr_led_set_color(1, BLUE, 10);
-			  addr_led_set_color(2, RED, 10);
+			  addr_led_set_color(0, GREEN, 25);
+			  addr_led_set_color(1, BLUE, 25);
+			  addr_led_set_color(2, RED, 25);
 
 
-			  led_rgb_set_color(&hrgb1, WHITE, 50);
+			  led_rgb_set_color(&hrgb1, LED_WHITE, 50);
 		  }
 		  else if(test == 2)
 		  {
 			  test = 0;
-			  addr_led_set_color_all(PURPLE, 50);
+			  addr_led_set_color_all(PURPLE, 100);
 
 
 			  led_rgb_set_color(&hrgb1, LED_BLACK, 0);

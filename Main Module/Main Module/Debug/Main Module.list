@@ -5176,12 +5176,13 @@ void app_set_game_status(GAME_STATUS_t status)
  800249c:	b2d2      	uxtb	r2, r2
  800249e:	701a      	strb	r2, [r3, #0]
 
-			//extract status byte
+			//get status register of the module to update
 			status_reg = MM_GAME_MOD_1_STATUS_REG + i;
  80024a0:	7dfb      	ldrb	r3, [r7, #23]
  80024a2:	3361      	adds	r3, #97	@ 0x61
  80024a4:	733b      	strb	r3, [r7, #12]
 
+			//TODO MAKE A QUEUE so that all messages will be send (cannot chain i2c_write_IT together)
 			//transmit updated status byte
 			i2c_write_IT(dev_addr, GM_GAME_STATUS_REG, status_reg, GM_GAME_STATUS_SIZE);
  80024a6:	7b3a      	ldrb	r2, [r7, #12]
