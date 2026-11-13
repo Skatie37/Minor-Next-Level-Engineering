@@ -220,11 +220,7 @@ int main(void)
   button_init(&hbtn1, EXTI_Button_GPIO_Port, EXTI_Button_Pin);
   app_gm_init();
 
-  HAL_GPIO_TogglePin(ADDR_LED_LS_GPIO_Port, ADDR_LED_LS_Pin);
-  HAL_Delay(50);
-  HAL_GPIO_TogglePin(LLS__OE_GPIO_Port, LLS__OE_Pin);
-
-  led_rgb_set_color(&hrgb1, LED_GREEN, 25);
+  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
 
   //test variables
 //  uint8_t test = 0;

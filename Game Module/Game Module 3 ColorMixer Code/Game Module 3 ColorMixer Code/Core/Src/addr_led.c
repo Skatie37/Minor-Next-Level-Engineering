@@ -10,6 +10,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "main.h"
 #include "addr_led.h"
 #include "timer.h"
 
@@ -68,6 +70,11 @@ void addr_led_init(void)
 		memset(&leds[i], 0, sizeof(leds[i]));
 
 //	spi_init (MOSI, SPI_PIN_NOT_USED, SCK, SPI_PIN_NOT_USED);										// Initialize SPI
+
+	//enable addressable led loadshift, and after a short relay the logic level shifter
+	HAL_GPIO_TogglePin(ADDR_LED_LS_GPIO_Port, ADDR_LED_LS_Pin);
+	HAL_Delay(50);
+	HAL_GPIO_TogglePin(LLS__OE_GPIO_Port, LLS__OE_Pin);
 
 	transctrl.new_rx_val = false;																	// new transmit value present (all leds to BLACK)
 

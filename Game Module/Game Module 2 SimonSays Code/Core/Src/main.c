@@ -142,8 +142,7 @@ int main(void)
   led_init(&hled3, &htim1, TIM_CHANNEL_3);
   led_init(&hled4, &htim1, TIM_CHANNEL_4);
 
-  led_rgb_set_color(&hrgb1, LED_GREEN, 25);
-
+  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
 
   //init buttons 1-4
   button_init(&hbtn1, EXTI_Button_1_GPIO_Port, EXTI_Button_1_Pin);

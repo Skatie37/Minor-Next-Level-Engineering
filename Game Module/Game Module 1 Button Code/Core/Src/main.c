@@ -62,7 +62,6 @@ TIM_HandleTypeDef htim1;
 /**********************************************
  * RGB LED HANDLER
  *********************************************/
-
 RGB_HandleTypeDef hrgb1;
 
 //todo remove?
@@ -72,11 +71,9 @@ LED_HandleTypeDef hled3;
 
 
 /**********************************************
- * BUTTON HANDLER AND EXTERNAL VARIABLES
+ * BUTTON HANDLER
  *********************************************/
 BTN_HandleTypeDef hbtn1;										//button 1 handler
-extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
-extern uint8_t button_count;
 
 
 /* USER CODE END PV */
@@ -148,14 +145,7 @@ int main(void)
   led_rgb_init(&hrgb1, &htim1, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
   app_gm_init();
 
-  led_rgb_set_color(&hrgb1, LED_GREEN, 25);
-
-
-	HAL_Delay(1000);
-	HAL_GPIO_TogglePin(ADDR_LED_LS_GPIO_Port, ADDR_LED_LS_Pin);
-	HAL_Delay(100);
-	HAL_GPIO_TogglePin(LLS__OE_GPIO_Port, LLS__OE_Pin);
-
+  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
 
 //	uint8_t test = 0;
 	uint8_t btn_test = 0;
