@@ -24,6 +24,11 @@
 
 #include <SS_display.h>
 #include <button.h>
+#include <pwm.h>
+#include <led.h>
+#include <timer.h>
+#include <main_module.h>
+#include <i2c_master.h>
 
 /* USER CODE END Includes */
 
@@ -57,6 +62,8 @@ TIM_HandleTypeDef htim15;
 
 /* USER CODE BEGIN PV */
 
+RGB_HandleTypeDef hrgb1;
+
 BTN_HandleTypeDef hbtn1;
 BTN_HandleTypeDef hbtn2;
 BTN_HandleTypeDef hbtn3;
@@ -64,6 +71,16 @@ BTN_HandleTypeDef hbtn4;
 
 extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
 extern uint8_t button_count;
+
+extern Data_Structure_MainModule_TypeDef main_module_data;
+extern uint8_t RxTxBuffer[MAX_QUEUE_SIZE][MAX_BUFFER_SIZE];
+extern uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE][HEADER_FRAME_SIZE];
+extern Game_Data_TypeDef game_data;
+
+extern uint8_t QueCounter;
+
+uint8_t *pGameData = (uint8_t *)&main_module_data;
+
 
 /* USER CODE END PV */
 
@@ -127,6 +144,39 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 		}
 	}
 
+	uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[QueCounter];
+
+	/********************************************
+	* GAME MODULE 1 INTERRUPT CALLBACK
+	********************************************/
+	if(EXTI_INT5_Pin ==  GPIO_Pin)
+	{
+		game_data.slave_int_counter++;
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_5_DEV_ADDR<<1), &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
+	}
+	if(EXTI_INT4_Pin ==  GPIO_Pin)
+	{
+		game_data.slave_int_counter++;
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_4_DEV_ADDR<<1), &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
+	}
+	if(EXTI_INT3_Pin ==  GPIO_Pin)
+	{
+		game_data.slave_int_counter++;
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_3_DEV_ADDR<<1), &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
+	}
+	if(EXTI_INT2_Pin ==  GPIO_Pin)
+	{
+		game_data.slave_int_counter++;
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_2_DEV_ADDR<<1), &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
+	}
+	if(EXTI_INT1_Pin ==  GPIO_Pin)
+	{
+		game_data.slave_int_counter++;
+		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_1_DEV_ADDR<<1), &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
+	}
+
+
+
 }
 
 /* USER CODE END 0 */
@@ -174,16 +224,27 @@ int main(void)
   button_init(&hbtn3, Button_3_GPIO_Port, Button_3_Pin);
   button_init(&hbtn4, Button_4_GPIO_Port, Button_4_Pin);
 
+  pwm_init(&htim1);
+  timer_init();
+  i2c_init();
+  app_mm_init();
+
+
+  led_rgb_init(&hrgb1, &htim1, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
+
+  led_rgb_set_color(&hrgb1, LED_GREEN, 25);
+
   HAL_Delay(500);
-//  HAL_GPIO_WritePin(EN_5V_2_GPIO_Port, EN_5V_2_Pin, SET);
+
   HAL_GPIO_WritePin(Device_Power_EN_GPIO_Port, Device_Power_EN_Pin, SET);
+
+  HAL_GPIO_WritePin(EN_3V3_2_GPIO_Port, EN_3V3_2_Pin, SET);
+
   HAL_GPIO_WritePin(EN_5V_1_GPIO_Port, EN_5V_1_Pin, SET);
   HAL_GPIO_WritePin(EN_5V_2_GPIO_Port, EN_5V_2_Pin, SET);
 
 
   HAL_TIM_Base_Start_IT(&htim3);
-//  HAL_GPIO_WritePin(EN_3V3_2_GPIO_Port, EN_3V3_2_Pin, SET);
-//  HAL_GPIO_WritePin(EN_3V3_2_GPIO_Port, EN_3V3_2_Pin, SET);
 
   SS_set_numbers(0,0);
 
@@ -193,7 +254,9 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  timer_do();
 	  button_do();
+	  mm_process_comm_do();
 
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 	  BTN_State_t btn2_state = button_get_state(&hbtn2);
@@ -203,6 +266,29 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+
+
+	  if(main_module_data.DUMMY_ADDR_1 != 0x11)
+	  {
+		  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
+		  main_module_data.DUMMY_ADDR_1 = 0x11;
+	  }
+	  if(main_module_data.DUMMY_ADDR_3 != 0x33)
+	  {
+		  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
+		  main_module_data.DUMMY_ADDR_3 = 0x33;
+	  }
+	  if(main_module_data.DUMMY_ADDR_4 != 0x44)
+	  {
+		  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
+		  main_module_data.DUMMY_ADDR_4 = 0x44;
+	  }
+	  if(main_module_data.DUMMY_ADDR_6 != 0x66)
+	  {
+		  HAL_GPIO_TogglePin(User_LED_2_GPIO_Port, User_LED_2_Pin);
+		  main_module_data.DUMMY_ADDR_6 = 0x66;
+	  }
+
 
 	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
@@ -494,9 +580,9 @@ static void MX_TIM1_Init(void)
 
   /* USER CODE END TIM1_Init 1 */
   htim1.Instance = TIM1;
-  htim1.Init.Prescaler = 0;
+  htim1.Init.Prescaler = 1600-1;
   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim1.Init.Period = 65535;
+  htim1.Init.Period = 1000-1;
   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim1.Init.RepetitionCounter = 0;
   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;

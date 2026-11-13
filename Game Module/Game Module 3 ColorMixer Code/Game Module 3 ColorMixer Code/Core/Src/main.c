@@ -27,6 +27,11 @@
 #include <led.h>
 #include <pwm.h>
 #include <button.h>
+#include <game_module.h>
+#include <general_settings.h>
+
+//for testing purposes
+#include <i2c_slave.h>
 
 /* USER CODE END Includes */
 
@@ -63,11 +68,16 @@ LED_HandleTypeDef hled2;
 LED_HandleTypeDef hled3;
 
 /**********************************************
- * BUTTON HANDLER AND EXTERNAL VARIABLES
+ * BUTTON HANDLER
  *********************************************/
 BTN_HandleTypeDef hbtn1;										//button 1 handler
-extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
-extern uint8_t button_count;
+
+
+uint16_t ADC_IN3_Value = 0;
+uint16_t ADC_IN4_Value = 0;
+uint16_t ADC_IN5_Value = 0;
+uint16_t ADC_IN7_Value = 0;
+
 
 /* USER CODE END PV */
 
@@ -85,6 +95,73 @@ static void MX_TIM1_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
+void ADC_Configure_Channels(void)
+{
+    ADC_ChannelConfTypeDef sConfig = {0};
+
+    sConfig.Rank = ADC_RANK_CHANNEL_NUMBER;
+    sConfig.SamplingTime = ADC_SAMPLETIME_239CYCLES_5;
+
+    // Channel IN3
+    sConfig.Channel = ADC_CHANNEL_3;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // Channel IN4
+    sConfig.Channel = ADC_CHANNEL_4;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // Channel IN5
+    sConfig.Channel = ADC_CHANNEL_5;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // Channel IN7
+    sConfig.Channel = ADC_CHANNEL_7;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+}
+
+uint16_t ADC_IN3_Value;
+uint16_t ADC_IN4_Value;
+uint16_t ADC_IN5_Value;
+uint16_t ADC_IN7_Value;
+
+HAL_StatusTypeDef ADC_Read_All(void)
+{
+    if (HAL_ADC_Start(&hadc) != HAL_OK)
+        return HAL_ERROR;
+
+    // IN3
+    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
+        goto error;
+
+    ADC_IN3_Value = HAL_ADC_GetValue(&hadc);
+
+    // IN4
+    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
+        goto error;
+
+    ADC_IN4_Value = HAL_ADC_GetValue(&hadc);
+
+    // IN5
+    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
+        goto error;
+
+    ADC_IN5_Value = HAL_ADC_GetValue(&hadc);
+
+    // IN7
+    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
+        goto error;
+
+    ADC_IN7_Value = HAL_ADC_GetValue(&hadc);
+
+    HAL_ADC_Stop(&hadc);
+
+    return HAL_OK;
+
+error:
+    HAL_ADC_Stop(&hadc);
+    return HAL_TIMEOUT;
+}
+
 /* USER CODE END 0 */
 
 /**
@@ -95,7 +172,6 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -122,6 +198,10 @@ int main(void)
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
 
+	HAL_ADCEx_Calibration_Start(&hadc);
+
+	ADC_Configure_Channels();
+
   // After MX_GPIO_Init() and MX_SPI1_Init()
 
   GPIO_InitTypeDef GPIO_InitStruct = {0};
@@ -138,7 +218,7 @@ int main(void)
   addr_led_init();
   led_rgb_init(&hrgb1, &htim1, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
   button_init(&hbtn1, EXTI_Button_GPIO_Port, EXTI_Button_Pin);
-
+  app_gm_init();
 
   HAL_GPIO_TogglePin(ADDR_LED_LS_GPIO_Port, ADDR_LED_LS_Pin);
   HAL_Delay(50);
@@ -149,7 +229,6 @@ int main(void)
   //test variables
 //  uint8_t test = 0;
   uint8_t btn_test = 0;
-
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -159,6 +238,7 @@ int main(void)
 	  timer_do();
 	  addr_led_do();
 	  button_do();
+	  gm_process_comm_do();
 
     /* USER CODE END WHILE */
 
@@ -166,8 +246,42 @@ int main(void)
 
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 
+	  if(timer_is_flag(T10MS))
+	  {
+
+		  ADC_Read_All();
+
+		  uint32_t val1 = (uint8_t)(ADC_IN3_Value / 64);
+
+		  val1 = val1 << 16;
+
+		  uint32_t val2 = (uint8_t)(ADC_IN4_Value / 64);
+
+		  val2 = val2 << 8;
+
+		  uint32_t val3 = (uint8_t)(ADC_IN5_Value / 64);
+
+
+		  uint32_t val4 = val1 + val2 + val3;
+
+		  addr_led_set_color(0, val1, 100);
+		  addr_led_set_color(1, val2, 100);
+		  addr_led_set_color(2, val3, 100);
+
+		  addr_led_set_color(3, val4, 100);
+
+
+
+	  }
+
+
+
 	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
+
+		  i2c_write_IT(MM_DUMMY_ADDR_4_REG, GM_DUMMY_ADDR_3_REG, 1);
+
+		  HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
 
 		  switch(btn_test)
 		  {
@@ -343,7 +457,7 @@ static void MX_ADC_Init(void)
   */
   sConfig.Channel = ADC_CHANNEL_3;
   sConfig.Rank = ADC_RANK_CHANNEL_NUMBER;
-  sConfig.SamplingTime = ADC_SAMPLETIME_1CYCLE_5;
+  sConfig.SamplingTime = ADC_SAMPLETIME_239CYCLES_5;
   if (HAL_ADC_ConfigChannel(&hadc, &sConfig) != HAL_OK)
   {
     Error_Handler();

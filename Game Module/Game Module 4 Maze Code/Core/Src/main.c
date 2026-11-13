@@ -27,6 +27,11 @@
 #include <led.h>
 #include <pwm.h>
 #include <button.h>
+#include <general_settings.h>
+#include <game_module.h>
+
+//for testing purposes
+#include <i2c_slave.h>
 
 /* USER CODE END Includes */
 
@@ -63,14 +68,13 @@ LED_HandleTypeDef hled2;
 LED_HandleTypeDef hled3;
 
 /**********************************************
- * BUTTON HANDLER AND EXTERNAL VARIABLES
+ * BUTTON HANDLER
  *********************************************/
 BTN_HandleTypeDef hbtn1;										//button 1 handler
 BTN_HandleTypeDef hbtn2;										//button 2 handler
 BTN_HandleTypeDef hbtn3;										//button 3 handler
 BTN_HandleTypeDef hbtn4;										//button 4 handler
-extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
-extern uint8_t button_count;
+
 
 /* USER CODE END PV */
 
@@ -144,6 +148,7 @@ int main(void)
   button_init(&hbtn2, EXTI_Button_2_GPIO_Port, EXTI_Button_2_Pin);
   button_init(&hbtn3, EXTI_Button_3_GPIO_Port, EXTI_Button_3_Pin);
   button_init(&hbtn4, EXTI_Button_4_GPIO_Port, EXTI_Button_4_Pin);
+  app_gm_init();
 
   HAL_GPIO_TogglePin(ADDR_LED_LS_GPIO_Port, ADDR_LED_LS_Pin);
   HAL_Delay(50);
@@ -151,7 +156,11 @@ int main(void)
 
   led_rgb_set_color(&hrgb1, LED_GREEN, 25);
 
-  uint8_t test = 0;
+//  uint8_t test = 0;
+  uint8_t red = 0;
+  	  uint8_t green = 0;
+  	  uint8_t blue = 0;
+  	  uint8_t yellow = 0;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -161,6 +170,7 @@ int main(void)
 	  timer_do();
 	  addr_led_do();
 	  button_do();
+	  gm_process_comm_do();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -170,25 +180,36 @@ int main(void)
 	  BTN_State_t btn3_state = button_get_state(&hbtn3);
 	  BTN_State_t btn4_state = button_get_state(&hbtn4);
 
+
 		if(btn1_state == BTN_SHORT_PRESS)
 		{
-			addr_led_set_color_all(RED, 20);
+			i2c_write_IT(MM_DUMMY_ADDR_4_REG, GM_DUMMY_ADDR_3_REG, 1);
+
+			red += 10;
+			addr_led_set_color_all(RED, red);
 		}
 		if(btn2_state == BTN_SHORT_PRESS)
 		{
-			addr_led_set_color_all(GREEN, 20);
+			green += 10;
+			addr_led_set_color_all(GREEN, green);
 		}
 		if(btn3_state == BTN_SHORT_PRESS)
 		{
-			addr_led_set_color_all(BLUE, 20);
+			blue += 10;
+			addr_led_set_color_all(BLUE, blue);
 		}
 		if(btn4_state == BTN_SHORT_PRESS)
 		{
-			addr_led_set_color_all(YELLOW, 20);
+			yellow += 10;
+			addr_led_set_color_all(YELLOW, yellow);
 		}
 
 		if((btn1_state == BTN_LONG_PRESS) || (btn2_state == BTN_LONG_PRESS) || (btn3_state == BTN_LONG_PRESS) || (btn4_state == BTN_LONG_PRESS))
 		{
+			red = 0;
+			blue = 0;
+			green = 0;
+			yellow = 0;
 		  addr_led_set_color_all(BLACK, 100);
 		}
 
@@ -503,23 +524,20 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOF_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(I2C_SLAVE_INT_GPIO_Port, I2C_SLAVE_INT_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(LLS__OE_GPIO_Port, LLS__OE_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOF, User_LED_2_Pin|User_LED_1_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : EXTI_I2C_Pin */
-  GPIO_InitStruct.Pin = EXTI_I2C_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(EXTI_I2C_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : LLS__OE_Pin */
-  GPIO_InitStruct.Pin = LLS__OE_Pin;
+  /*Configure GPIO pins : I2C_SLAVE_INT_Pin LLS__OE_Pin */
+  GPIO_InitStruct.Pin = I2C_SLAVE_INT_Pin|LLS__OE_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(LLS__OE_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /*Configure GPIO pins : User_LED_2_Pin User_LED_1_Pin */
   GPIO_InitStruct.Pin = User_LED_2_Pin|User_LED_1_Pin;

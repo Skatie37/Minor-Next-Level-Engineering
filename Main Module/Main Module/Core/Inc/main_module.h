@@ -11,6 +11,7 @@
 
 #include "main.h"
 #include "stdbool.h"
+#include <general_settings.h>
 
 
 typedef struct

@@ -61,8 +61,8 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define ADC_MOD_ID_Pin GPIO_PIN_7
 #define ADC_MOD_ID_GPIO_Port GPIOA
-#define EXTI_I2C_Pin GPIO_PIN_2
-#define EXTI_I2C_GPIO_Port GPIOB
+#define I2C_SLAVE_INT_Pin GPIO_PIN_2
+#define I2C_SLAVE_INT_GPIO_Port GPIOB
 #define ADDR_LED_LS_Pin GPIO_PIN_13
 #define ADDR_LED_LS_GPIO_Port GPIOB
 #define LLS__OE_Pin GPIO_PIN_14

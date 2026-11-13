@@ -27,6 +27,9 @@
 #include <led.h>
 #include <pwm.h>
 #include <button.h>
+#include <game_module.h>
+#include <app_addr_led.h>
+#include <app_button_module.h>
 
 /* USER CODE END Includes */
 
@@ -143,6 +146,7 @@ int main(void)
   addr_led_init();
   button_init(&hbtn1, EXTI_Button_GPIO_Port, EXTI_Button_Pin);
   led_rgb_init(&hrgb1, &htim1, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
+  app_gm_init();
 
   led_rgb_set_color(&hrgb1, LED_GREEN, 25);
 
@@ -164,67 +168,74 @@ int main(void)
 	  timer_do();
 	  button_do();
 	  addr_led_do();
+	  gm_process_comm_do();
+
 
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
 
-	BTN_State_t btn1_state = button_get_state(&hbtn1);
+//	BTN_State_t btn1_state = button_get_state(&hbtn1);
 
-	if(btn1_state == BTN_SHORT_PRESS)
-	{
+	app_button_gameloop();
 
-	  switch(btn_test)
-	  {
-	  case 0:
-
-		  addr_led_set_color_all(RED, 50);
-
-		  btn_test = 1;
-		  break;
-
-	  case 1:
-
-		  addr_led_set_color_all(GREEN, 50);
-
-		  btn_test = 2;
-		  break;
-
-	  case 2:
-
-		  addr_led_set_color_all(BLUE, 50);
-
-		  btn_test = 3;
-		  break;
-
-	  case 3:
-
-		  addr_led_set_color_all(YELLOW, 50);
-
-		  btn_test = 4;
-		  break;
-
-	  case 4:
-
-		  addr_led_set_color_all(VIOLET, 50);
-
-		  btn_test = 5;
-		  break;
-
-	  case 5:
-
-		  addr_led_set_color_all(CYAN, 50);
-
-		  btn_test = 0;
-		  break;
-
-	  }
-	}
-
-	if(btn1_state == BTN_LONG_PRESS)
-	{
-	  addr_led_set_color_all(BLACK, 100);
-	}
+//	if(btn1_state == BTN_SHORT_PRESS)
+//	{
+//
+//	  switch(btn_test)
+//	  {
+//	  case 0:
+//
+////		  addr_led_set_color_all(RED, 50);
+//		  app_addr_led_set_button_color_yellow();
+//		  app_addr_led_set_strip_color_red();
+////		  addr_led_pulse_all(RED, 50, 500);
+//
+//		  btn_test = 1;
+//		  break;
+//
+//	  case 1:
+//
+//		  addr_led_set_color_all(GREEN, 50);
+//
+//		  btn_test = 2;
+//		  break;
+//
+//	  case 2:
+//
+//		  addr_led_set_color_all(BLUE, 50);
+//
+//		  btn_test = 3;
+//		  break;
+//
+//	  case 3:
+//
+//		  addr_led_set_color_all(YELLOW, 50);
+//
+//		  btn_test = 4;
+//		  break;
+//
+//	  case 4:
+//
+//		  addr_led_set_color_all(VIOLET, 50);
+//
+//		  btn_test = 5;
+//		  break;
+//
+//	  case 5:
+//
+//		  addr_led_set_color_all(CYAN, 50);
+//
+//		  btn_test = 0;
+//		  break;
+//
+//	  }
+//	}
+//
+//	if(btn1_state == BTN_LONG_PRESS)
+//	{
+//	  addr_led_set_color_all(BLACK, 100);
+//	}
 
 
 

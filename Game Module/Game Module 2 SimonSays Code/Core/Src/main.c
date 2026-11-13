@@ -26,6 +26,12 @@
 #include <led.h>
 #include <pwm.h>
 #include <button.h>
+#include <general_settings.h>
+#include <game_module.h>
+
+//for testing purposes
+#include <i2c_slave.h>
+
 
 /* USER CODE END Includes */
 
@@ -59,21 +65,16 @@ RGB_HandleTypeDef hrgb1;
 LED_HandleTypeDef hled1;
 LED_HandleTypeDef hled2;
 LED_HandleTypeDef hled3;
-
 LED_HandleTypeDef hled4;
-LED_HandleTypeDef hled5;
-LED_HandleTypeDef hled6;
-LED_HandleTypeDef hled7;
 
 /**********************************************
- * BUTTON HANDLER AND EXTERNAL VARIABLES
+ * BUTTON HANDLER
  *********************************************/
 BTN_HandleTypeDef hbtn1;												//button handler 1
 BTN_HandleTypeDef hbtn2;												//button handler 2
 BTN_HandleTypeDef hbtn3;												//button handler 3
 BTN_HandleTypeDef hbtn4;												//button handler 4
-extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
-extern uint8_t button_count;
+
 
 /* USER CODE END PV */
 
@@ -132,12 +133,14 @@ int main(void)
   pwm_init(&htim3);
   timer_init();
 
+  app_gm_init();
+
   led_rgb_init(&hrgb1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
 
-  led_init(&hled4, &htim1, TIM_CHANNEL_1);
-  led_init(&hled5, &htim1, TIM_CHANNEL_2);
-  led_init(&hled6, &htim1, TIM_CHANNEL_3);
-  led_init(&hled7, &htim1, TIM_CHANNEL_4);
+  led_init(&hled1, &htim1, TIM_CHANNEL_1);
+  led_init(&hled2, &htim1, TIM_CHANNEL_2);
+  led_init(&hled3, &htim1, TIM_CHANNEL_3);
+  led_init(&hled4, &htim1, TIM_CHANNEL_4);
 
   led_rgb_set_color(&hrgb1, LED_GREEN, 25);
 
@@ -148,7 +151,6 @@ int main(void)
   button_init(&hbtn3, EXTI_Button_3_GPIO_Port, EXTI_Button_3_Pin);
   button_init(&hbtn4, EXTI_Button_4_GPIO_Port, EXTI_Button_4_Pin);
 
-  //test variables
 
 //  uint8_t test = 0;
   uint8_t btn1_test = 0;
@@ -166,43 +168,48 @@ int main(void)
   {
 	  timer_do();
 	  button_do();
+	  gm_process_comm_do();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
 
-	  //button 1 (top) tied to hled6
+	  //button 1 (top) tied to hled3
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
-	  //button 2 (right) tied to hled7
+	  //button 2 (right) tied to hled4
 	  BTN_State_t btn2_state = button_get_state(&hbtn2);
-	  //button 3 (bottom) tied to hled4
+	  //button 3 (bottom) tied to hled1
 	  BTN_State_t btn3_state = button_get_state(&hbtn3);
-	  //button 4 (left) tied to hled5
+	  //button 4 (left) tied to hled2
 	  BTN_State_t btn4_state = button_get_state(&hbtn4);
-
 
 
 
 	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
+
+		  i2c_write_IT(MM_DUMMY_ADDR_4_REG, GM_DUMMY_ADDR_3_REG, 1);
+
+		  HAL_GPIO_WritePin(User_LED_1_GPIO_Port, User_LED_1_Pin, SET);
+
 		  switch(btn1_test)
 		  {
 		  case 0:
 
-			  led_set_brightness(&hled6, 10);
+			  led_set_brightness(&hled3, 10);
 
 			  btn1_test = 1;
 			  break;
 
 		  case 1:
 
-			  led_set_brightness(&hled6, 25);
+			  led_set_brightness(&hled3, 25);
 
 			  btn1_test = 2;
 			  break;
 
 		  case 2:
 
-			  led_set_brightness(&hled6, 100);
+			  led_set_brightness(&hled3, 100);
 
 			  btn1_test = 0;
 			  break;
@@ -216,21 +223,21 @@ int main(void)
 		  {
 		  case 0:
 
-			  led_set_brightness(&hled7, 10);
+			  led_set_brightness(&hled4, 10);
 
 			  btn2_test = 1;
 			  break;
 
 		  case 1:
 
-			  led_set_brightness(&hled7, 25);
+			  led_set_brightness(&hled4, 25);
 
 			  btn2_test = 2;
 			  break;
 
 		  case 2:
 
-			  led_set_brightness(&hled7, 100);
+			  led_set_brightness(&hled4, 100);
 
 			  btn2_test = 0;
 			  break;
@@ -244,21 +251,21 @@ int main(void)
 		  {
 		  case 0:
 
-			  led_set_brightness(&hled4, 10);
+			  led_set_brightness(&hled1, 10);
 
 			  btn3_test = 1;
 			  break;
 
 		  case 1:
 
-			  led_set_brightness(&hled4, 25);
+			  led_set_brightness(&hled1, 25);
 
 			  btn3_test = 2;
 			  break;
 
 		  case 2:
 
-			  led_set_brightness(&hled4, 100);
+			  led_set_brightness(&hled1, 100);
 
 			  btn3_test = 0;
 			  break;
@@ -272,21 +279,21 @@ int main(void)
 		  {
 		  case 0:
 
-			  led_set_brightness(&hled5, 10);
+			  led_set_brightness(&hled2, 10);
 
 			btn4_test = 1;
 			  break;
 
 		  case 1:
 
-			  led_set_brightness(&hled5, 25);
+			  led_set_brightness(&hled2, 25);
 
 			btn4_test = 2;
 			  break;
 
 		  case 2:
 
-			  led_set_brightness(&hled5, 100);
+			  led_set_brightness(&hled2, 100);
 
 			btn4_test = 0;
 			  break;
@@ -296,22 +303,22 @@ int main(void)
 
 	  if(btn1_state == BTN_LONG_PRESS)
 	  {
-		  led_set_brightness(&hled6, 0);
+		  led_set_brightness(&hled3, 0);
 		  btn1_test = 0;
 	  }
 	  if(btn2_state == BTN_LONG_PRESS)
 	  {
-		  led_set_brightness(&hled7, 0);
+		  led_set_brightness(&hled4, 0);
 		  btn2_test = 0;
 	  }
 	  if(btn3_state == BTN_LONG_PRESS)
 	  {
-		  led_set_brightness(&hled4, 0);
+		  led_set_brightness(&hled1, 0);
 		  btn3_test = 0;
 	  }
 	  if(btn4_state == BTN_LONG_PRESS)
 	  {
-		  led_set_brightness(&hled5, 0);
+		  led_set_brightness(&hled2, 0);
 		  btn4_test = 0;
 	  }
 
@@ -327,10 +334,10 @@ int main(void)
 //			  test = 1;
 //			  led_rgb_set_color(&hrgb1, LED_YELLOW, 50);
 //
+//			  led_set_brightness(&hled1, 10);
+//			  led_set_brightness(&hled2, 10);
+//			  led_set_brightness(&hled3, 10);
 //			  led_set_brightness(&hled4, 10);
-//			  led_set_brightness(&hled5, 10);
-//			  led_set_brightness(&hled6, 10);
-//			  led_set_brightness(&hled7, 10);
 //
 //
 //		  }
@@ -339,20 +346,20 @@ int main(void)
 //			  test = 2;
 //			  led_rgb_set_color(&hrgb1, LED_WHITE, 50);
 //
+//			  led_set_brightness(&hled1, 25);
+//			  led_set_brightness(&hled2, 25);
+//			  led_set_brightness(&hled3, 25);
 //			  led_set_brightness(&hled4, 25);
-//			  led_set_brightness(&hled5, 25);
-//			  led_set_brightness(&hled6, 25);
-//			  led_set_brightness(&hled7, 25);
 //		  }
 //		  else if(test == 2)
 //		  {
 //			  test = 0;
 //			  led_rgb_set_color(&hrgb1, LED_BLACK, 0);
 //
+//			  led_set_brightness(&hled1, 100);
+//			  led_set_brightness(&hled2, 100);
+//			  led_set_brightness(&hled3, 100);
 //			  led_set_brightness(&hled4, 100);
-//			  led_set_brightness(&hled5, 100);
-//			  led_set_brightness(&hled6, 100);
-//			  led_set_brightness(&hled7, 100);
 //		  }
 //	  }
   }

@@ -1,0 +1,240 @@
+/*
+ * main_module.c
+ *
+ *  Created on: 19 sep 2026
+ *      Author: A_Wil
+ */
+
+
+
+#include "string.h"
+#include <general_settings.h>
+#include <main_module.h>
+#include <i2c_master.h>
+
+extern uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE][HEADER_FRAME_SIZE];
+extern uint8_t RxTxBuffer[MAX_QUEUE_SIZE][MAX_BUFFER_SIZE];
+extern uint8_t QueCounter;
+extern bool NewDataFlag;
+
+uint8_t comm_process_counter = 0;
+
+Data_Structure_MainModule_TypeDef main_module_data = {0};
+Header_Frame_TypeDef header_frame = {0};
+Game_Data_TypeDef game_data = {0};
+
+extern I2C_HandleTypeDef hi2c1;
+
+
+/*****************************************
+ * LOCAL FUNCTION DEFINES
+ ****************************************/
+uint8_t get_dev_addr_from_pos(uint8_t position);
+//bool mm_get_drdy(uint8_t DevAddress);
+
+
+
+void app_mm_init(void)
+{
+	Data_Structure_MainModule_TypeDef *pdata		= &main_module_data;
+	Game_Data_TypeDef *pgame_data		= &game_data;
+
+	//TODO temp dev addr
+	pdata->DEV_ADDR 					= MODULE_DEV_ADDR;
+
+	pdata->DUMMY_ADDR_1 				= 0x11;
+	//there is no dummy addr 2
+	pdata->DUMMY_ADDR_3 				= 0x33;
+	pdata->DUMMY_ADDR_4 				= 0x44;
+	pdata->DUMMY_ADDR_6 				= 0x66;
+
+	pgame_data->module_dev_address[1] = GAME_MODULE_1_DEV_ADDR;
+	pgame_data->module_dev_address[2] = GAME_MODULE_2_DEV_ADDR;
+	pgame_data->module_dev_address[3] = GAME_MODULE_3_DEV_ADDR;
+	pgame_data->module_dev_address[4] = GAME_MODULE_4_DEV_ADDR;
+	pgame_data->module_dev_address[5] = GAME_MODULE_5_DEV_ADDR;
+	pgame_data->module_dev_address[6] = GAME_MODULE_6_DEV_ADDR;
+	pgame_data->module_dev_address[7] = GAME_MODULE_7_DEV_ADDR;
+	pgame_data->module_dev_address[8] = GAME_MODULE_8_DEV_ADDR;
+	pgame_data->module_dev_address[9] = GAME_MODULE_9_DEV_ADDR;
+	pgame_data->module_dev_address[10] = GAME_MODULE_10_DEV_ADDR;
+
+}
+
+void mm_process_comm_do(void)
+{
+	if(NewDataFlag == false)
+	{
+		return;
+	}
+
+	uint8_t *pBufferHeader = (uint8_t*)&RxTxBufferHeader[comm_process_counter];
+	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[comm_process_counter];
+
+	bool is_slave_write =  (((pBufferHeader[RW_INFO_REG] & RW_MASK) == RW_SET_WRITE) &&
+			 ((pBufferHeader[RW_INFO_REG] & MSTR_DATA_MASK) != MSTR_DATA));
+	bool is_master_read = 	(((pBufferHeader[RW_INFO_REG] & RW_MASK) == RW_SET_READ) &&
+			 ((pBufferHeader[RW_INFO_REG] & MSTR_DATA_MASK) == MSTR_DATA));
+
+	//is the data in the buffer an i2c write from the master, process the data.
+	if(is_slave_write)
+	{
+		//select address to store data in
+		uint8_t target_addr = pBufferHeader[RW_ADDR_REG];
+
+		uint8_t* pDestination = (uint8_t*)&main_module_data + target_addr;
+		uint16_t size = ((uint16_t)pBufferHeader[DATA_SIZE_MSB_REG] << 8) | pBufferHeader[DATA_SIZE_LSB_REG];
+
+		//check if the size is
+		if(size <= MAX_BUFFER_SIZE)
+		{
+			memcpy(pDestination, pBuffer, size);
+		}
+		else
+		{
+			return;//return error
+		}
+	}
+	//is the data in the buffer an i2c read from the slave, process the data.
+	else if(is_master_read)
+	{
+		//select address to store data in
+		uint8_t target_addr = pBufferHeader[W_TO_R_FROM_ADDR_REG];
+
+		uint8_t* pDestination = (uint8_t*)&main_module_data + target_addr;
+		uint16_t size = ((uint16_t)pBufferHeader[DATA_SIZE_MSB_REG] << 8) | pBufferHeader[DATA_SIZE_LSB_REG];
+
+		if(size <= MAX_BUFFER_SIZE)
+		{
+			memcpy(pDestination, pBuffer, size);
+		}
+		else
+		{
+			return;//return error
+		}
+	}
+
+	comm_process_counter++;
+	if (comm_process_counter >= MAX_QUEUE_SIZE)
+	{
+		comm_process_counter = 0;
+	}
+
+	if(comm_process_counter == QueCounter)
+		NewDataFlag = false;
+}
+
+//Blocking function
+void app_mm_scan_modules(Game_Data_TypeDef *pgame_data)
+{
+	HAL_StatusTypeDef status;
+	//reset the connected module mask
+	pgame_data->conn_modules_mask = 0;
+
+	//scan all the game modules for their position
+	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		uint8_t device_address = GAME_MODULE_1_DEV_ADDR + i;
+
+		status = HAL_I2C_IsDeviceReady(&hi2c1, (device_address << 1), 5, 10);
+
+		if(status == HAL_OK)
+		{
+			//store connected modules as a bitmask
+			// +1 because the game module is on the first mask position
+			pgame_data->conn_modules_mask |= ((uint16_t)0x01 << (i + 1));
+		}
+	}
+
+
+	//TODO ADD CHECK FOR IF NO MODULE IS READY
+}
+
+
+
+uint16_t app_mm_get_mod_conn_mask(void)
+{
+	return game_data.conn_modules_mask;
+}
+
+
+//function that sets start/end game bit to all connected modules
+// 0 = inactive (end game)
+// 1 = active (start game)
+void app_set_game_status(GAME_STATUS_t status)
+{
+	Data_Structure_MainModule_TypeDef *app_data	= &main_module_data;
+
+	//stitch together connected modules data
+	uint16_t connected_modules = (uint16_t)app_data->CONN_MOD_LSB | ((uint16_t)app_data->CONN_MOD_MSB << 8);
+	uint8_t dev_addr;
+	uint8_t status_reg;
+
+	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if((connected_modules >> i) & 0x01)
+		{
+			dev_addr = get_dev_addr_from_pos(i+1);
+
+			//update status byte with start/end bit
+			((uint8_t *)app_data)[MM_GAME_MOD_1_STATUS_REG + i] |= status;
+
+			//get status register of the module to update
+			status_reg = MM_GAME_MOD_1_STATUS_REG + i;
+
+			//TODO MAKE A QUEUE so that all messages will be send (cannot chain i2c_write_IT together)
+			//transmit updated status byte
+			i2c_write_IT(dev_addr, GM_GAME_STATUS_REG, status_reg, GM_GAME_STATUS_SIZE);
+		}
+	}
+}
+
+//function that returns the device address of a module based on its position (1-11)
+uint8_t get_dev_addr_from_pos(uint8_t position)
+{
+	//TODO return error out of range
+	if(position > MAX_GAME_MODULES)
+		return 0;
+
+	uint8_t dev_addr;
+
+	switch(position)
+	{
+	case 1:
+		dev_addr = GAME_MODULE_1_DEV_ADDR;
+		break;
+	case 2:
+		dev_addr = GAME_MODULE_2_DEV_ADDR;
+		break;
+	case 3:
+		dev_addr = GAME_MODULE_3_DEV_ADDR;
+		break;
+	case 4:
+		dev_addr = GAME_MODULE_4_DEV_ADDR;
+		break;
+	case 5:
+		dev_addr = GAME_MODULE_5_DEV_ADDR;
+		break;
+	case 6:
+		dev_addr = GAME_MODULE_6_DEV_ADDR;
+		break;
+	case 7:
+		dev_addr = GAME_MODULE_7_DEV_ADDR;
+		break;
+	case 8:
+		dev_addr = GAME_MODULE_8_DEV_ADDR;
+		break;
+	case 9:
+		dev_addr = GAME_MODULE_9_DEV_ADDR;
+		break;
+	case 10:
+		dev_addr = GAME_MODULE_10_DEV_ADDR;
+		break;
+	case 11:
+		dev_addr = GAME_MODULE_11_DEV_ADDR;
+		break;
+
+	}
+
+	return dev_addr;
+}
