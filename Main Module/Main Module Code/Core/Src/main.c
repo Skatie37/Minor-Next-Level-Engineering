@@ -359,13 +359,16 @@ int main(void)
 			  i2c_write_IT(GAME_MODULE_1_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
 			  break;
 		  case 2:
-			  i2c_write_IT(GAME_MODULE_2_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+//			  i2c_write_IT(GAME_MODULE_2_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+			  app_set_game_status(GAME_END, 3);
 			  break;
 		  case 3:
-			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+			  app_set_game_status(GAME_START, 3);
+//			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
 			  break;
 		  case 4:
-			  i2c_write_IT(GAME_MODULE_4_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+//			  i2c_write_IT(GAME_MODULE_4_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+			  app_set_gm_difficulty(1000, 3);
 			  break;
 		  case 5:
 			  i2c_write_IT(GAME_MODULE_5_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);

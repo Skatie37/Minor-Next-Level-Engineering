@@ -85,6 +85,8 @@ void mm_process_comm_do(void);
 void app_mm_scan_modules(Game_Data_TypeDef *pgame_data);
 uint8_t mm_handle_int_data(Game_Data_TypeDef *pgame_data);
 uint16_t app_mm_get_mod_conn_mask(void);
-void app_set_game_status(GAME_STATUS_t status);
+void app_set_game_status(GAME_STATUS_t status, uint8_t module_pos);
+void app_set_game_status_all(GAME_STATUS_t status);
+void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos);
 
 #endif /* INC_MAIN_MODULE_H_ */

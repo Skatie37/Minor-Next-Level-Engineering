@@ -14,6 +14,10 @@
 #include <i2c_slave.h>
 #include <timer.h>
 
+//for testing
+#include <led.h>
+extern RGB_HandleTypeDef hrgb1;
+
 
 extern uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE_1][HEADER_FRAME_SIZE];
 extern uint8_t RxTxBuffer[MAX_QUEUE_SIZE_1][MAX_BUFFER_SIZE];
@@ -271,4 +275,17 @@ void app_communication_test2(void)
 {
 	if(game_module_data.DUMMY_ADDR_5 != 0x55)
 		HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
+
+	uint8_t game_status = game_module_data.GAME_STATUS & GM_GAME_STATUS_ACTIVE_MASK;
+	uint16_t difficulty = game_module_data.GAME_MOD_DIFF_LSB + (game_module_data.GAME_MOD_DIFF_MSB << 8);
+
+
+	if(game_status == 1 || difficulty != 0)
+	{
+		led_rgb_set_color(&hrgb1, LED_GREEN, 20);
+	}
+	else
+	{
+		led_rgb_set_color(&hrgb1, LED_RED, 20);
+	}
 }

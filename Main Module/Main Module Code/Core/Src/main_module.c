@@ -158,10 +158,67 @@ uint16_t app_mm_get_mod_conn_mask(void)
 }
 
 
-//function that sets start/end game bit to all connected modules
-// 0 = inactive (end game)
-// 1 = active (start game)
-void app_set_game_status(GAME_STATUS_t status)
+/*!**********************************************************************************
+ * @fn		void app_set_game_status(GAME_STATUS_t status, uint8_t module_pos)
+ *
+ * @brief	application function that sets the game status (active, not active)
+ * 			for a specific module position (1-11)
+ *
+ * @note
+ *
+ * @param	status		: GAME_END = inactive (end game)
+ * 					  	  GAME_START = active (start game)
+ * @param	module_pos	: the physical position of the game module (1-11)
+ *
+ * @return 	NULL
+ *
+ ************************************************************************************/
+void app_set_game_status(GAME_STATUS_t status, uint8_t module_pos)
+{
+	Data_Structure_MainModule_TypeDef *app_data	= &main_module_data;
+
+	uint8_t dev_addr;
+	uint8_t status_reg;
+
+	//get device address, tied to its physical position.
+	dev_addr = get_dev_addr_from_pos(module_pos);
+
+	//update status byte with start/end bit
+	uint8_t *p_app_data = &((uint8_t *)app_data)[MM_GAME_MOD_1_STATUS_REG + (module_pos - 1)];
+
+	if (status == GAME_START)
+	{
+	    *p_app_data |= MM_GAME_MOD_STATUS_ACTIVE_MASK;
+	}
+	else
+	{
+	    *p_app_data &= ~MM_GAME_MOD_STATUS_ACTIVE_MASK;
+	}
+
+	//get status register of the module to update
+	status_reg = MM_GAME_MOD_1_STATUS_REG + (module_pos - MM_GAME_MOD_1_STATUS_SIZE);
+
+	//transmit updated status byte
+	i2c_write_IT(dev_addr, GM_GAME_STATUS_REG, status_reg, GM_GAME_STATUS_SIZE);
+
+}
+
+
+/*!**********************************************************************************
+ * @fn		void app_set_game_status_all(GAME_STATUS_t status)
+ *
+ * @brief	application function that sets the game status (active, not active)
+ * 			for all connected game modules.
+ *
+ * @note
+ *
+ * @param	status		: GAME_END = inactive (end game)
+ * 					  	  GAME_START = active (start game)
+ *
+ * @return 	NULL
+ *
+ ************************************************************************************/
+void app_set_game_status_all(GAME_STATUS_t status)
 {
 	Data_Structure_MainModule_TypeDef *app_data	= &main_module_data;
 
@@ -188,6 +245,50 @@ void app_set_game_status(GAME_STATUS_t status)
 		}
 	}
 }
+
+/*!**********************************************************************************
+ * @fn		void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos)
+ *
+ * @brief	application function that sets the game module difficulty
+ *
+ * @note
+ *
+ * @param	difficulty	: difficulty of the game module as a 16bit value 0-65535
+ *
+ * @param	module_pos	: the physical position of the game module (1-11)
+ *
+ * @return 	NULL
+ *
+ ************************************************************************************/
+void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos)
+{
+	Data_Structure_MainModule_TypeDef *app_data	= &main_module_data;
+
+	uint8_t dev_addr;
+	uint8_t status_reg;
+	uint8_t difficulty_lsb;
+	uint8_t difficulty_msb;
+
+	//TODO add difficulty and module position guard with error handling
+
+	//split the difficulty into lsb and msb.
+	difficulty_lsb = (uint8_t)difficulty & 0xFF;
+	difficulty_msb = (uint8_t)(difficulty >> 8);
+
+	//get device address, tied to its physical position.
+	dev_addr = get_dev_addr_from_pos(module_pos);
+
+	//store new difficulty into the registers
+	((uint8_t *)app_data)[MM_GAME_MOD_1_DIFF_LSB_REG + ((module_pos - 1)* MM_GAME_MOD_1_DIFF_SIZE)] = difficulty_lsb;
+	((uint8_t *)app_data)[MM_GAME_MOD_1_DIFF_MSB_REG + ((module_pos - 1)* MM_GAME_MOD_1_DIFF_SIZE)] = difficulty_msb;
+
+	//get status register of the module to update
+	status_reg = MM_GAME_MOD_1_DIFF_LSB_REG + (((module_pos - 1) * MM_GAME_MOD_1_DIFF_SIZE));
+
+	//send new game module difficulty
+	i2c_write_IT(dev_addr, GM_GAME_MOD_DIFF_LSB_REG, status_reg, GM_GAME_MOD_DIFF_SIZE);
+}
+
 
 //function that returns the device address of a module based on its position (1-11)
 uint8_t get_dev_addr_from_pos(uint8_t position)

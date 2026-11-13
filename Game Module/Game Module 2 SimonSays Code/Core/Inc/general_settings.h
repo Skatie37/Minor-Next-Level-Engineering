@@ -237,6 +237,74 @@ typedef struct __attribute__((packed))
 	//BYTE 108 - 111 (0x6C - 0x6F)
 	uint8_t RESERVED_17[4];
 
+	//BYTE 112 (0x70)
+	uint8_t GAME_MOD_1_DIFF_LSB;
+
+	//BYTE 112 (0x71)
+	uint8_t GAME_MOD_1_DIFF_MSB;
+
+	//BYTE 112 (0x72)
+	uint8_t GAME_MOD_2_DIFF_LSB;
+
+	//BYTE 112 (0x73)
+	uint8_t GAME_MOD_2_DIFF_MSB;
+
+	//BYTE 112 (0x74)
+	uint8_t GAME_MOD_3_DIFF_LSB;
+
+	//BYTE 112 (0x75)
+	uint8_t GAME_MOD_3_DIFF_MSB;
+
+	//BYTE 112 (0x76)
+	uint8_t GAME_MOD_4_DIFF_LSB;
+
+	//BYTE 112 (0x77)
+	uint8_t GAME_MOD_4_DIFF_MSB;
+
+	//BYTE 112 (0x78)
+	uint8_t GAME_MOD_5_DIFF_LSB;
+
+	//BYTE 112 (0x79)
+	uint8_t GAME_MOD_5_DIFF_MSB;
+
+	//BYTE 112 (0x7A)
+	uint8_t GAME_MOD_6_DIFF_LSB;
+
+	//BYTE 112 (0x7B)
+	uint8_t GAME_MOD_6_DIFF_MSB;
+
+	//BYTE 112 (0x7C)
+	uint8_t GAME_MOD_7_DIFF_LSB;
+
+	//BYTE 112 (0x7D)
+	uint8_t GAME_MOD_7_DIFF_MSB;
+
+	//BYTE 112 (0x7E)
+	uint8_t GAME_MOD_8_DIFF_LSB;
+
+	//BYTE 112 (0x7F)
+	uint8_t GAME_MOD_8_DIFF_MSB;
+
+	//BYTE 112 (0x80)
+	uint8_t GAME_MOD_9_DIFF_LSB;
+
+	//BYTE 112 (0x81)
+	uint8_t GAME_MOD_9_DIFF_MSB;
+
+	//BYTE 112 (0x82)
+	uint8_t GAME_MOD_10_DIFF_LSB;
+
+	//BYTE 112 (0x83)
+	uint8_t GAME_MOD_10_DIFF_MSB;
+
+	//BYTE 112 (0x84)
+	uint8_t GAME_MOD_11_DIFF_LSB;
+
+	//BYTE 112 (0x85)
+	uint8_t GAME_MOD_11_DIFF_MSB;
+
+	//BYTE 112 (0x86 - 0x8F)
+	uint8_t RESERVED[10];
 
 }Data_Structure_MainModule_TypeDef;
 
@@ -268,10 +336,13 @@ typedef struct __attribute__((packed))
 	uint8_t GAME_MOD_SUB;
 
 	//BYTE 6 (0x06)
-	uint8_t RESERVED;
+	uint8_t GAME_MOD_DIFF_LSB;
 
-	//BYTE 7-12 (0x07 - 0x0C)
-	uint8_t RESERVED_1[6];
+	//BYTE 7 (0x07)
+	uint8_t GAME_MOD_DIFF_MSB;
+
+	//BYTE 8-12 (0x08 - 0x0C)
+	uint8_t RESERVED_1[5];
 
 	//BYTE 13-15 (0x0D - 0x0F)
 	uint8_t SS_TIME[3];
@@ -379,6 +450,52 @@ typedef struct
  * MAIN MODULE DEFINES
  ****************************************/
 #define MM_MODULE_DATA_STRUCT_SIZE								0xFF
+
+#define MM_GAME_MOD_11_DIFF_MSB_REG								UINT8_C(0x85)
+#define MM_GAME_MOD_11_DIFF_LSB_REG								UINT8_C(0x84)
+#define MM_GAME_MOD_11_DIFF_SIZE								UINT8_C(0x02)
+
+#define MM_GAME_MOD_10_DIFF_MSB_REG								UINT8_C(0x83)
+#define MM_GAME_MOD_10_DIFF_LSB_REG								UINT8_C(0x82)
+#define MM_GAME_MOD_10_DIFF_SIZE								UINT8_C(0x02)
+
+#define MM_GAME_MOD_9_DIFF_MSB_REG								UINT8_C(0x81)
+#define MM_GAME_MOD_9_DIFF_LSB_REG								UINT8_C(0x80)
+#define MM_GAME_MOD_9_DIFF_SIZE									UINT8_C(0x02)
+
+#define MM_GAME_MOD_8_DIFF_MSB_REG								UINT8_C(0x7F)
+#define MM_GAME_MOD_8_DIFF_LSB_REG								UINT8_C(0x7E)
+#define MM_GAME_MOD_8_DIFF_SIZE									UINT8_C(0x02)
+
+#define MM_GAME_MOD_7_DIFF_MSB_REG								UINT8_C(0x7D)
+#define MM_GAME_MOD_7_DIFF_LSB_REG								UINT8_C(0x7C)
+#define MM_GAME_MOD_7_DIFF_SIZE									UINT8_C(0x02)
+
+#define MM_GAME_MOD_6_DIFF_MSB_REG								UINT8_C(0x7B)
+#define MM_GAME_MOD_6_DIFF_LSB_REG								UINT8_C(0x7A)
+#define MM_GAME_MOD_6_DIFF_SIZE									UINT8_C(0x02)
+
+#define MM_GAME_MOD_5_DIFF_MSB_REG								UINT8_C(0x79)
+#define MM_GAME_MOD_5_DIFF_LSB_REG								UINT8_C(0x78)
+#define MM_GAME_MOD_5_DIFF_SIZE									UINT8_C(0x02)
+
+#define MM_GAME_MOD_4_DIFF_MSB_REG								UINT8_C(0x77)
+#define MM_GAME_MOD_4_DIFF_LSB_REG								UINT8_C(0x76)
+#define MM_GAME_MOD_4_DIFF_SIZE									UINT8_C(0x02)
+
+#define MM_GAME_MOD_3_DIFF_MSB_REG								UINT8_C(0x75)
+#define MM_GAME_MOD_3_DIFF_LSB_REG								UINT8_C(0x74)
+#define MM_GAME_MOD_3_DIFF_SIZE									UINT8_C(0x02)
+
+#define MM_GAME_MOD_2_DIFF_MSB_REG								UINT8_C(0x73)
+#define MM_GAME_MOD_2_DIFF_LSB_REG								UINT8_C(0x72)
+#define MM_GAME_MOD_2_DIFF_SIZE									UINT8_C(0x02)
+
+#define MM_GAME_MOD_1_DIFF_MSB_REG								UINT8_C(0x71)
+#define MM_GAME_MOD_1_DIFF_LSB_REG								UINT8_C(0x70)
+#define MM_GAME_MOD_1_DIFF_SIZE									UINT8_C(0x02)
+
+
 
 #define MM_GAME_MOD_11_STATUS_REG								UINT8_C(0x6B)
 #define MM_GAME_MOD_11_STATUS_SIZE								UINT8_C(0x01)
@@ -596,6 +713,12 @@ typedef struct
 #define GM_SS_TIME_MS_LSB_REG									UINT8_C(0x0D)
 #define GM_SS_TIME_MS_LSB_SIZE									UINT8_C(0x01)
 
+//DIFFICULTY
+#define GM_GAME_MOD_DIFF_MSB_REG								UINT8_C(0x07)
+#define GM_GAME_MOD_DIFF_LSB_REG								UINT8_C(0x06)
+#define GM_GAME_MOD_DIFF_SIZE									UINT8_C(0x02)
+
+//SUBSCRIBTIONS
 #define GM_GAME_MOD_SUB_REG										UINT8_C(0x05)
 #define GM_GAME_MOD_SUB_SIZE									UINT8_C(0x01)
 #define GM_GAME_MOD_SUB_SS_TIME_MASK							UINT8_C(0x01)
