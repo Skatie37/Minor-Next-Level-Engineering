@@ -240,6 +240,8 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
+	  app_communication_test2();
+
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 
 	  if(timer_is_flag(T10MS))

@@ -50,5 +50,7 @@ void app_gm_init(void);
 void gm_process_comm_do(void);
 void app_ss_timer_sub(uint8_t sub);
 void app_ss_timer_do(void);
+void app_communication_test(void);
+void app_communication_test2(void);
 
 #endif /* INC_SPEL_MODULE_H_ */

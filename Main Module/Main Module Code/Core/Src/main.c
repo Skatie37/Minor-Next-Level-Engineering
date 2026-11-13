@@ -248,6 +248,9 @@ int main(void)
 
   SS_set_numbers(0,0);
 
+  //test variables
+  uint8_t SS_first_digit = 0;
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -296,15 +299,41 @@ int main(void)
 	  }
 	  if(btn2_state == BTN_SHORT_PRESS)
 	  {
-	  SS_set_numbers(2,0);
+		  SS_set_numbers(2,0);
 	  }
 	  if(btn3_state == BTN_SHORT_PRESS)
 	  {
-	  SS_set_numbers(3,0);
+		  SS_set_numbers(3,0);
 	  }
 	  if(btn4_state == BTN_SHORT_PRESS)
 	  {
-	  SS_set_numbers(4,0);
+		  switch(SS_first_digit)
+		  {
+		  case 0:
+			  SS_set_numbers(1000,0);
+			  SS_first_digit = 1;
+			  break;
+		  case 1:
+			  SS_set_numbers(2000,0);
+			  SS_first_digit = 2;
+			  break;
+		  case 2:
+			  SS_set_numbers(3000,0);
+			  SS_first_digit = 3;
+			  break;
+		  case 3:
+			  SS_set_numbers(4000,0);
+			  SS_first_digit = 4;
+			  break;
+		  case 4:
+			  SS_set_numbers(5000,0);
+			  SS_first_digit = 5;
+			  break;
+		  case 5:
+			  SS_set_numbers(0000,0);
+			  SS_first_digit = 0;
+			  break;
+		  }
 	  }
 
 	  if(btn1_state == BTN_LONG_PRESS)
@@ -322,7 +351,26 @@ int main(void)
 	  }
 	  if(btn4_state == BTN_LONG_PRESS)
 	  {
-		  SS_set_numbers(40,0);
+		  switch(SS_first_digit)
+		  {
+		  case 0:
+			  break;
+		  case 1:
+			  i2c_write_IT(GAME_MODULE_1_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+			  break;
+		  case 2:
+			  i2c_write_IT(GAME_MODULE_2_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+			  break;
+		  case 3:
+			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+			  break;
+		  case 4:
+			  i2c_write_IT(GAME_MODULE_4_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+			  break;
+		  case 5:
+			  i2c_write_IT(GAME_MODULE_5_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
+			  break;
+		  }
 	  }
 
 

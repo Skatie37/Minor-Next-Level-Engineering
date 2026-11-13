@@ -260,3 +260,14 @@ uint8_t get_module_position(void)
 
 	return position;
 }
+
+void app_communication_test(void)
+{
+	i2c_write_IT(MM_DUMMY_ADDR_6_REG, GM_DUMMY_ADDR_3_REG, 1);
+}
+
+void app_communication_test2(void)
+{
+	if(game_module_data.DUMMY_ADDR_5 != 0x55)
+		HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
+}

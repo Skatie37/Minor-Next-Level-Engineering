@@ -172,6 +172,8 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
+	  app_communication_test2();
+
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 	  BTN_State_t btn2_state = button_get_state(&hbtn2);
 	  BTN_State_t btn3_state = button_get_state(&hbtn3);

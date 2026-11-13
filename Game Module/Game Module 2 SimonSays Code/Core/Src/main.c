@@ -181,6 +181,7 @@ int main(void)
 	  //button 4 (left) tied to hled2
 	  BTN_State_t btn4_state = button_get_state(&hbtn4);
 
+	  app_communication_test2();
 
 
 	  if(btn1_state == BTN_SHORT_PRESS)
