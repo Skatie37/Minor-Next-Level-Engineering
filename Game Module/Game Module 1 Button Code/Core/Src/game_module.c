@@ -145,7 +145,7 @@ void app_gm_init(void)
 	app_data->DEV_ADDR					= MODULE_DEV_ADDR;
 
 	app_data->DUMMY_ADDR_1 				= 0x11;	//17
-// dummy addr doesnt exist
+	app_data->DUMMY_ADDR_2 				= 0x22;
 	app_data->DUMMY_ADDR_3 				= 0x33;	//51
 	app_data->DUMMY_ADDR_4 				= 0x44; //68
 	app_data->DUMMY_ADDR_5 				= 0x55;	//85
@@ -263,6 +263,70 @@ uint8_t get_module_position(void)
 	uint8_t position = (app_data->DEV_ADDR - GAME_MODULE_1_DEV_ADDR) + 1;
 
 	return position;
+}
+
+
+/*
+ * returns game status
+ * active = 1
+ * inactive = 0
+ */
+uint8_t app_get_active_status(void)
+{
+	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
+
+	//extract active status
+	uint8_t active_status = app_data->GAME_STATUS & GM_GAME_STATUS_ACTIVE_MASK;
+
+	return active_status;
+}
+
+
+/*!**********************************************************************************
+ * @fn		void app_gm_read_ext_rgb_led_color(void)
+ *
+ * @brief	application function that requests external rgb led value from the main module
+ *
+ * @note	24bit rgb value
+ * 			NOTE:	This is not a blocking function, therefore the rgb data is not
+ * 					immediately available after calling this function.
+ *
+ * @return 	NULL
+ *
+ ************************************************************************************/
+void app_gm_read_ext_rgb_led_color(void)
+{
+	i2c_read_IT(MM_EXTERNAL_RGB_LED_REG, GM_EXTERNAL_RGB_LED_REG, GM_EXTERNAL_RGB_LED_SIZE);
+}
+
+/*!**********************************************************************************
+ * @fn		uint32_t app_gm_get_ext_rgb_led_color(void)
+ *
+ * @brief	application function that returns the external rgb color
+ *
+ * @note	the external rgb led color data is read from its corresponding register.
+ * 			- MM_EXTERNAL_RGB_LED_REG
+ *
+ * @return 	uint32_t color : 24bit rgb color
+ *
+ ************************************************************************************/
+uint32_t app_gm_get_ext_rgb_led_color(void)
+{
+
+	Data_Structure_GameModule_TypeDef *app_data	= &game_module_data;
+
+	//extract individual 8 bit colors from the registers
+	uint8_t red = app_data->EXTERNAL_RGB_LED[0];
+	uint8_t green = app_data->EXTERNAL_RGB_LED[1];
+	uint8_t blue = app_data->EXTERNAL_RGB_LED[2];
+
+	//stitch the individual colors together
+	uint32_t color;
+
+	//combine individual rgb colors
+	color = ((uint32_t)red << 16) | ((uint32_t)green << 8) | blue;
+
+	return color;
 }
 
 

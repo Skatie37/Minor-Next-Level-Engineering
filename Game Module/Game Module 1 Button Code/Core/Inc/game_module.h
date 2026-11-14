@@ -50,6 +50,11 @@ void app_gm_init(void);
 void gm_process_comm_do(void);
 void app_ss_timer_sub(uint8_t sub);
 void app_ss_timer_do(void);
+uint8_t app_get_active_status(void);
+void app_gm_read_ext_rgb_led_color(void);
+uint32_t app_gm_get_ext_rgb_led_color(void);
+
+
 void app_communication_test(void);
 void app_communication_test2(void);
 

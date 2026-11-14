@@ -10,6 +10,10 @@
 #include "app_button_module.h"
 #include "button.h"
 
+//for testing
+#include <led.h>
+extern RGB_HandleTypeDef hrgb1;
+
 extern BTN_HandleTypeDef hbtn1;						//button handler
 static app_btn_state_Enum gamestate = APP_BUTTON_GAMESTATE_IDLE;
 static app_btn_gamedata_TypeDef gamedata = {0};
@@ -64,6 +68,10 @@ void app_button_init(void)
  *
  */
 
+	//TODO delay untill there is a communication que
+	HAL_Delay(20);
+	app_gm_read_ext_rgb_led_color();
+
 }
 
 void app_button_gameloop(void)
@@ -78,10 +86,14 @@ void app_button_gameloop(void)
 	************************************************/
 	case APP_BUTTON_GAMESTATE_IDLE:
 
+		//read active status
+		uint8_t game_status = app_get_active_status();
+
 		//wait for discovery message
-		if(gamedata.game_active == GAME_ACTIVE)
+		if(game_status == GAME_ACTIVE)
 		{
 			gamestate = APP_BUTTON_GAMESTATE_INIT;
+			led_rgb_set_color(&hrgb1, LED_RED, 20);
 		}
 
 		//TODO TEMP, FOR TESTING PURPOSES
@@ -132,7 +144,11 @@ void app_button_gameloop(void)
 //		HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, RESET);
 //		HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, RESET);
 
-		gamestate = APP_BUTTON_GAMESTATE_GAMELOOP;
+		if(app_gm_get_ext_rgb_led_color() == LED_YELLOW)
+		{
+			gamestate = APP_BUTTON_GAMESTATE_GAMELOOP;
+			HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
+		}
 
 		break;
 

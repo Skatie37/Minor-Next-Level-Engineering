@@ -25,7 +25,7 @@
 #include <SS_display.h>
 #include <button.h>
 #include <pwm.h>
-#include <led.h>
+#include <app_led.h>
 #include <timer.h>
 #include <main_module.h>
 #include <i2c_master.h>
@@ -62,7 +62,6 @@ TIM_HandleTypeDef htim15;
 
 /* USER CODE BEGIN PV */
 
-RGB_HandleTypeDef hrgb1;
 
 BTN_HandleTypeDef hbtn1;
 BTN_HandleTypeDef hbtn2;
@@ -230,9 +229,10 @@ int main(void)
   app_mm_init();
 
 
-  led_rgb_init(&hrgb1, &htim1, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
+  app_rgb_led_init();
 
-  led_rgb_set_color(&hrgb1, LED_GREEN, 25);
+  app_mm_set_ext_rgb_led_color(LED_YELLOW);
+
 
   HAL_Delay(500);
 
@@ -250,6 +250,10 @@ int main(void)
 
   //test variables
   uint8_t SS_first_digit = 0;
+
+  main_module_data.CONN_MOD_LSB = 0b0000000;
+//  main_module_data.CONN_MOD_MSB = 0xFF;
+
 
   /* USER CODE END 2 */
 
@@ -304,6 +308,8 @@ int main(void)
 	  if(btn3_state == BTN_SHORT_PRESS)
 	  {
 		  SS_set_numbers(3,0);
+
+		  app_mm_scan_modules();
 	  }
 	  if(btn4_state == BTN_SHORT_PRESS)
 	  {
@@ -360,10 +366,10 @@ int main(void)
 			  break;
 		  case 2:
 //			  i2c_write_IT(GAME_MODULE_2_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
-			  app_set_game_status(GAME_END, 3);
+			  app_set_game_status_all(GAME_END);
 			  break;
 		  case 3:
-			  app_set_game_status(GAME_START, 3);
+			  app_set_game_status_all(GAME_START);
 //			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
 			  break;
 		  case 4:

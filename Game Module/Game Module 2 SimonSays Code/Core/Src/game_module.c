@@ -14,6 +14,10 @@
 #include <i2c_slave.h>
 #include <timer.h>
 
+//for testing
+#include <led.h>
+extern RGB_HandleTypeDef hrgb1;
+
 
 extern uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE_1][HEADER_FRAME_SIZE];
 extern uint8_t RxTxBuffer[MAX_QUEUE_SIZE_1][MAX_BUFFER_SIZE];
@@ -141,7 +145,7 @@ void app_gm_init(void)
 	app_data->DEV_ADDR					= MODULE_DEV_ADDR;
 
 	app_data->DUMMY_ADDR_1 				= 0x11;	//17
-// dummy addr doesnt exist
+	app_data->DUMMY_ADDR_2 				= 0x22;
 	app_data->DUMMY_ADDR_3 				= 0x33;	//51
 	app_data->DUMMY_ADDR_4 				= 0x44; //68
 	app_data->DUMMY_ADDR_5 				= 0x55;	//85
@@ -262,14 +266,79 @@ uint8_t get_module_position(void)
 }
 
 
+/*
+ * returns game status
+ * active = 1
+ * inactive = 0
+ */
+uint8_t app_get_active_status(void)
+{
+	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
+
+	//extract active status
+	uint8_t active_status = app_data->GAME_STATUS & GM_GAME_STATUS_ACTIVE_MASK;
+
+	return active_status;
+}
+
+
+//function that requests external rgb led value from the main module
+void app_gm_read_ext_rgb_led_color(void)
+{
+	i2c_read_IT(MM_EXTERNAL_RGB_LED_REG, GM_EXTERNAL_RGB_LED_REG, GM_EXTERNAL_RGB_LED_SIZE);
+}
+
+/*!**********************************************************************************
+ * @fn		uint32_t app_gm_get_ext_rgb_led_color(void)
+ *
+ * @brief	application function that returns the external rgb color
+ *
+ * @note	the external rgb led color data is read from its corresponding register.
+ * 			- MM_EXTERNAL_RGB_LED_REG
+ *
+ * @return 	uint32_t color : 24bit rgb color
+ *
+ ************************************************************************************/
+uint32_t app_gm_get_ext_rgb_led_color(void)
+{
+
+	Data_Structure_GameModule_TypeDef *app_data	= &game_module_data;
+
+	//extract individual 8 bit colors from the registers
+	uint8_t red = app_data->EXTERNAL_RGB_LED[0];
+	uint8_t green = app_data->EXTERNAL_RGB_LED[1];
+	uint8_t blue = app_data->EXTERNAL_RGB_LED[2];
+
+	//stitch the individual colors together
+	uint32_t color;
+
+	//combine individual rgb colors
+	color = ((uint32_t)red << 16) | ((uint32_t)green << 8) | blue;
+
+	return color;
+}
+
+
 void app_communication_test(void)
 {
 	i2c_write_IT(MM_DUMMY_ADDR_6_REG, GM_DUMMY_ADDR_3_REG, 1);
 }
 
-
 void app_communication_test2(void)
 {
 	if(game_module_data.DUMMY_ADDR_5 != 0x55)
 		HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
+
+	uint8_t game_status = game_module_data.GAME_STATUS & GM_GAME_STATUS_ACTIVE_MASK;
+	uint16_t difficulty = game_module_data.GAME_MOD_DIFF_LSB + (game_module_data.GAME_MOD_DIFF_MSB << 8);
+
+
+	if(game_status == 1 || difficulty != 0)
+	{
+		led_rgb_set_color(&hrgb1, LED_GREEN, 20);
+	}
+	else
+	{
+		led_rgb_set_color(&hrgb1, LED_RED, 20);
+	}
 }

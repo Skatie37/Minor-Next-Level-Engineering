@@ -115,19 +115,22 @@ typedef struct __attribute__((packed))
 	uint8_t RESERVED_2[9];
 
 	//BYTE 48 (0x30)
-	uint8_t DUMMY_ADDR_3;
+	uint8_t DUMMY_ADDR_2;
 
-	//BYTE 49-50 (0x31 - 0x32)
+	//BYTE 49 - 50 (0x31 - 0x32)
 	uint8_t RESERVED_3[2];
 
-	//BYTE 51-53 (0x33 - 0x35)
+	//BYTE 51 - 53 (0x33 - 0x35)
 	uint8_t SS_TIME[3];
 
-	//BYTE 54 - 64 (0x36 - 0x3F)
-	uint8_t RESERVED_4[10];
+	//BYTE 54 - 56 (0x36 - 0x38)
+	uint8_t EXTERNAL_RGB_LED[3];
+
+	//BYTE 54 - 64 (0x39 - 0x3F)
+	uint8_t RESERVED_4[7];
 
 	//BYTE 64 (0x40)
-	uint8_t DUMMY_ADDR_4;
+	uint8_t DUMMY_ADDR_3;
 
 	//BYTE 65 (0x41)
 	uint8_t GAME_MOD_1_SUB;
@@ -199,7 +202,7 @@ typedef struct __attribute__((packed))
 	uint8_t RESERVED_16[9];
 
 	//BYTE 96 (0x60)
-	uint8_t DUMMY_ADDR_6;
+	uint8_t DUMMY_ADDR_4;
 
 	//BYTE 97 (0x61)
 	uint8_t GAME_MOD_1_STATUS;
@@ -240,71 +243,80 @@ typedef struct __attribute__((packed))
 	//BYTE 112 (0x70)
 	uint8_t GAME_MOD_1_DIFF_LSB;
 
-	//BYTE 112 (0x71)
+	//BYTE 113 (0x71)
 	uint8_t GAME_MOD_1_DIFF_MSB;
 
-	//BYTE 112 (0x72)
+	//BYTE 114 (0x72)
 	uint8_t GAME_MOD_2_DIFF_LSB;
 
-	//BYTE 112 (0x73)
+	//BYTE 115 (0x73)
 	uint8_t GAME_MOD_2_DIFF_MSB;
 
-	//BYTE 112 (0x74)
+	//BYTE 116 (0x74)
 	uint8_t GAME_MOD_3_DIFF_LSB;
 
-	//BYTE 112 (0x75)
+	//BYTE 117 (0x75)
 	uint8_t GAME_MOD_3_DIFF_MSB;
 
-	//BYTE 112 (0x76)
+	//BYTE 118 (0x76)
 	uint8_t GAME_MOD_4_DIFF_LSB;
 
-	//BYTE 112 (0x77)
+	//BYTE 119 (0x77)
 	uint8_t GAME_MOD_4_DIFF_MSB;
 
-	//BYTE 112 (0x78)
+	//BYTE 120 (0x78)
 	uint8_t GAME_MOD_5_DIFF_LSB;
 
-	//BYTE 112 (0x79)
+	//BYTE 121 (0x79)
 	uint8_t GAME_MOD_5_DIFF_MSB;
 
-	//BYTE 112 (0x7A)
+	//BYTE 122 (0x7A)
 	uint8_t GAME_MOD_6_DIFF_LSB;
 
-	//BYTE 112 (0x7B)
+	//BYTE 123 (0x7B)
 	uint8_t GAME_MOD_6_DIFF_MSB;
 
-	//BYTE 112 (0x7C)
+	//BYTE 124 (0x7C)
 	uint8_t GAME_MOD_7_DIFF_LSB;
 
-	//BYTE 112 (0x7D)
+	//BYTE 125 (0x7D)
 	uint8_t GAME_MOD_7_DIFF_MSB;
 
-	//BYTE 112 (0x7E)
+	//BYTE 126 (0x7E)
 	uint8_t GAME_MOD_8_DIFF_LSB;
 
-	//BYTE 112 (0x7F)
+	//BYTE 127 (0x7F)
 	uint8_t GAME_MOD_8_DIFF_MSB;
 
-	//BYTE 112 (0x80)
+	//BYTE 128 (0x80)
 	uint8_t GAME_MOD_9_DIFF_LSB;
 
-	//BYTE 112 (0x81)
+	//BYTE 129 (0x81)
 	uint8_t GAME_MOD_9_DIFF_MSB;
 
-	//BYTE 112 (0x82)
+	//BYTE 130 (0x82)
 	uint8_t GAME_MOD_10_DIFF_LSB;
 
-	//BYTE 112 (0x83)
+	//BYTE 131 (0x83)
 	uint8_t GAME_MOD_10_DIFF_MSB;
 
-	//BYTE 112 (0x84)
+	//BYTE 132 (0x84)
 	uint8_t GAME_MOD_11_DIFF_LSB;
 
-	//BYTE 112 (0x85)
+	//BYTE 133 (0x85)
 	uint8_t GAME_MOD_11_DIFF_MSB;
 
-	//BYTE 112 (0x86 - 0x8F)
-	uint8_t RESERVED[10];
+	//BYTE 134 - 143 (0x86 - 0x8F)
+	uint8_t RESERVED_18[10];
+
+	//BYTE 144 (0x90)
+	uint8_t DUMMY_ADDR_5;
+
+	//BYTE 145 - 159 (0x86 - 0x8F)
+	uint8_t RESERVED_19[15];
+
+	//BYTE 160 (0xA0)
+	uint8_t DUMMY_ADDR_6;
 
 }Data_Structure_MainModule_TypeDef;
 
@@ -347,31 +359,37 @@ typedef struct __attribute__((packed))
 	//BYTE 13-15 (0x0D - 0x0F)
 	uint8_t SS_TIME[3];
 
-	//BYTE 16 (0x10)
+	//BYTE 16-18 (0x10 - 0x12)
+	uint8_t EXTERNAL_RGB_LED[3];
+
+	//BYTE 19-31 (0x13 - 0x1F)
+	uint8_t RESERVED_2[13];
+
+	//BYTE 32 (0x20)
 	uint8_t DUMMY_ADDR_1;
 
-	//BYTE 39 - 31 (0x27 - 0x2F)
-	uint8_t RESERVED_2[15];
-
-	//BYTE 48 (0x30)
-	uint8_t DUMMY_ADDR_2;
-
-	//BYTE 39 - 31 (0x27 - 0x2F)
+	//BYTE 33 - 47 (0x21 - 0x2F)
 	uint8_t RESERVED_3[15];
 
 	//BYTE 48 (0x30)
-	uint8_t DUMMY_ADDR_3;
+	uint8_t DUMMY_ADDR_2;
 
 	//BYTE 49 - 63 (0x31 - 0x3F)
 	uint8_t RESERVED_4[15];
 
 	//BYTE 64 (0x40)
-	uint8_t DUMMY_ADDR_4;
+	uint8_t DUMMY_ADDR_3;
 
 	//BYTE 65 - 79 (0x41 - 0x4F)
 	uint8_t RESERVED_5[15];
 
 	//BYTE 80 (0x50)
+	uint8_t DUMMY_ADDR_4;
+
+	//BYTE 81 - 95 (0x51 - 0x5F)
+	uint8_t RESERVED_6[15];
+
+	//BYTE 96 (0x60)
 	uint8_t DUMMY_ADDR_5;
 
 
@@ -450,6 +468,14 @@ typedef struct
  * MAIN MODULE DEFINES
  ****************************************/
 #define MM_MODULE_DATA_STRUCT_SIZE								0xFF
+
+// DUMMY_ADDR_4 default value (0x66)
+#define MM_DUMMY_ADDR_6_REG										UINT8_C(0xA0)
+#define MM_DUMMY_ADDR_6_SIZE									UINT8_C(0x01)
+
+// DUMMY_ADDR_4 default value (0x55)
+#define MM_DUMMY_ADDR_5_REG										UINT8_C(0x90)
+#define MM_DUMMY_ADDR_5_SIZE									UINT8_C(0x01)
 
 #define MM_GAME_MOD_11_DIFF_MSB_REG								UINT8_C(0x85)
 #define MM_GAME_MOD_11_DIFF_LSB_REG								UINT8_C(0x84)
@@ -532,9 +558,9 @@ typedef struct
 
 #define MM_GAME_MOD_STATUS_ACTIVE_MASK							UINT8_C(0x01)
 
-// DUMMY_ADDR_5 default value (0x55)
-#define MM_DUMMY_ADDR_6_REG										UINT8_C(0x60)
-#define MM_DUMMY_ADDR_6_SIZE									UINT8_C(0x01)
+// DUMMY_ADDR_4 default value (0x44)
+#define MM_DUMMY_ADDR_4_REG										UINT8_C(0x60)
+#define MM_DUMMY_ADDR_4_SIZE									UINT8_C(0x01)
 
 #define MM_GAME_MOD_11_SUB_REG									UINT8_C(0x55)
 #define MM_GAME_MOD_11_SUB_SIZE									UINT8_C(0x01)
@@ -569,30 +595,44 @@ typedef struct
 #define MM_GAME_MOD_1_SUB_REG									UINT8_C(0x41)
 #define MM_GAME_MOD_1_SUB_SIZE									UINT8_C(0x01)
 
-// DUMMY_ADDR_4 default value (0x44)
-#define MM_DUMMY_ADDR_4_REG										UINT8_C(0x40)
-#define MM_DUMMY_ADDR_4_SIZE									UINT8_C(0x01)
+// DUMMY_ADDR_3 default value (0x33)
+#define MM_DUMMY_ADDR_3_REG										UINT8_C(0x40)
+#define MM_DUMMY_ADDR_3_SIZE									UINT8_C(0x01)
 
-#define MM_SS_TIME_REG											UINT8_C(0x32)
+// External RGB LED register
+#define MM_EXTERNAL_RGB_LED_REG									UINT8_C(0x36)
+#define MM_EXTERNAL_RGB_LED_SIZE								UINT8_C(0x03)
+// External RGB LED color blue register
+#define MM_EXTERNAL_RGB_LED_BLUE_REG							UINT8_C(0x38)
+#define MM_EXTERNAL_RGB_LED_BLUE_SIZE							UINT8_C(0x01)
+// External RGB LED color green register
+#define MM_EXTERNAL_RGB_LED_GREEN_REG							UINT8_C(0x37)
+#define MM_EXTERNAL_RGB_LED_GREEN_SIZE							UINT8_C(0x01)
+// External RGB LED color red register
+#define MM_EXTERNAL_RGB_LED_RED_REG								UINT8_C(0x36)
+#define MM_EXTERNAL_RGB_LED_RED_SIZE							UINT8_C(0x01)
+
+// Seven segment display time register (defualt 0x00)
+#define MM_SS_TIME_REG											UINT8_C(0x33)
 #define MM_SS_TIME_SIZE											UINT8_C(0x03)
 
-#define MM_SS_TIME_M_REG										UINT8_C(0x34)
+#define MM_SS_TIME_M_REG										UINT8_C(0x35)
 #define MM_SS_TIME_M_SIZE										UINT8_C(0x01)
 
-#define MM_SS_TIME_S_REG										UINT8_C(0x33)
+#define MM_SS_TIME_S_REG										UINT8_C(0x34)
 #define MM_SS_TIME_S_SIZE										UINT8_C(0x01)
 #define MM_SS_TIME_S_MASK										UINT8_C(0xFC)
 
-#define MM_SS_TIME_MS_MSB_REG									UINT8_C(0x33)
+#define MM_SS_TIME_MS_MSB_REG									UINT8_C(0x34)
 #define MM_SS_TIME_MS_MSB_SIZE									UINT8_C(0x01)
 #define MM_SS_TIME_MS_MSB_MASK									UINT8_C(0x03)
-
-#define MM_SS_TIME_MS_LSB_REG									UINT8_C(0x32)
+//TODO change LSB and MSB to one size? not seperate
+#define MM_SS_TIME_MS_LSB_REG									UINT8_C(0x33)
 #define MM_SS_TIME_MS_LSB_SIZE									UINT8_C(0x01)
 
-// DUMMY_ADDR_3 default value (0x33)
-#define MM_DUMMY_ADDR_3_REG										UINT8_C(0x30)
-#define MM_DUMMY_ADDR_3_SIZE									UINT8_C(0x01)
+// DUMMY_ADDR_2 default value (0x22)
+#define MM_DUMMY_ADDR_2_REG										UINT8_C(0x30)
+#define MM_DUMMY_ADDR_2_SIZE									UINT8_C(0x01)
 
 // GAME MODULE 11 ID default value (0x00)
 #define MM_GAME_MOD_11_ID_MSB_REG								UINT8_C(0x26)
@@ -677,24 +717,37 @@ typedef struct
  ****************************************/
 
 // DUMMY_ADDR_5 default value (0x55)
-#define GM_DUMMY_ADDR_5_REG										UINT8_C(0x50)
+#define GM_DUMMY_ADDR_5_REG										UINT8_C(0x60)
 #define GM_DUMMY_ADDR_5_SIZE									UINT8_C(0x01)
 
 // DUMMY_ADDR_4 default value (0x44)
-#define GM_DUMMY_ADDR_4_REG										UINT8_C(0x40)
+#define GM_DUMMY_ADDR_4_REG										UINT8_C(0x50)
 #define GM_DUMMY_ADDR_4_SIZE									UINT8_C(0x01)
 
 // DUMMY_ADDR_3 default value (0x33)
-#define GM_DUMMY_ADDR_3_REG										UINT8_C(0x30)
+#define GM_DUMMY_ADDR_3_REG										UINT8_C(0x40)
 #define GM_DUMMY_ADDR_3_SIZE									UINT8_C(0x01)
 
 // DUMMY_ADDR_1 default value (0x11)
-#define GM_DUMMY_ADDR_2_REG										UINT8_C(0x20)
-#define GM_DUMMY_ADDR_3_SIZE									UINT8_C(0x01)
+#define GM_DUMMY_ADDR_2_REG										UINT8_C(0x30)
+#define GM_DUMMY_ADDR_2_SIZE									UINT8_C(0x01)
 
 // DUMMY_ADDR_1 default value (0x11)
-#define GM_DUMMY_ADDR_1_REG										UINT8_C(0x10)
+#define GM_DUMMY_ADDR_1_REG										UINT8_C(0x20)
 #define GM_DUMMY_ADDR_1_SIZE									UINT8_C(0x01)
+
+// External RGB LED register
+#define GM_EXTERNAL_RGB_LED_REG									UINT8_C(0x10)
+#define GM_EXTERNAL_RGB_LED_SIZE								UINT8_C(0x03)
+// External RGB LED color blue register
+#define GM_EXTERNAL_RGB_LED_BLUE_REG							UINT8_C(0x12)
+#define GM_EXTERNAL_RGB_LED_BLUE_SIZE							UINT8_C(0x01)
+// External RGB LED color green register
+#define GM_EXTERNAL_RGB_LED_GREEN_REG							UINT8_C(0x11)
+#define GM_EXTERNAL_RGB_LED_GREEN_SIZE							UINT8_C(0x01)
+// External RGB LED color red register
+#define GM_EXTERNAL_RGB_LED_RED_REG								UINT8_C(0x10)
+#define GM_EXTERNAL_RGB_LED_RED_SIZE							UINT8_C(0x01)
 
 #define GM_SS_TIME_REG											UINT8_C(0x0D)
 #define GM_SS_TIME_SIZE											UINT8_C(0x03)

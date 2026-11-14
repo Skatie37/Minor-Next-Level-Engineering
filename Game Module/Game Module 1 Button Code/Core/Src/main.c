@@ -167,7 +167,7 @@ int main(void)
 
 //	BTN_State_t btn1_state = button_get_state(&hbtn1);
 
-	app_communication_test2();
+//	app_communication_test2();
 
 	app_button_gameloop();
 
