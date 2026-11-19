@@ -22,10 +22,11 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
-#include <SS_display.h>
+//#include <SS_display.h>
 #include <button.h>
 #include <pwm.h>
 #include <app_led.h>
+#include <app_ss_display.h>
 #include <timer.h>
 #include <main_module.h>
 #include <i2c_master.h>
@@ -150,6 +151,12 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	********************************************/
 	if(EXTI_INT5_Pin ==  GPIO_Pin)
 	{
+		//TODO SLAVE INT COUNTER IS NOT USED? MAKE A FUNCTION TO HANDLE INTERRUPTS
+		/*
+		 * make a struct with data about the interrupt.
+		 * - what pin send an interrupt
+		 * - interrupt counter
+		 */
 		game_data.slave_int_counter++;
 		HAL_I2C_Master_Receive_IT(&hi2c1, (GAME_MODULE_5_DEV_ADDR<<1), &pBufferHeader[HEADER_FRAME_REG], HEADER_FRAME_SIZE);
 	}
@@ -231,25 +238,31 @@ int main(void)
 
   app_rgb_led_init();
 
-  app_mm_set_ext_rgb_led_color(LED_YELLOW);
+  app_set_ext_rgb_led_color(LED_YELLOW);
 
 
   HAL_Delay(500);
 
   HAL_GPIO_WritePin(Device_Power_EN_GPIO_Port, Device_Power_EN_Pin, SET);
 
-  HAL_GPIO_WritePin(EN_3V3_2_GPIO_Port, EN_3V3_2_Pin, SET);
-
   HAL_GPIO_WritePin(EN_5V_1_GPIO_Port, EN_5V_1_Pin, SET);
-  HAL_GPIO_WritePin(EN_5V_2_GPIO_Port, EN_5V_2_Pin, SET);
 
 
   HAL_TIM_Base_Start_IT(&htim3);
 
-  SS_set_numbers(0,0);
+  app_ss_display_set_numbers(0,0);
 
   //test variables
   uint8_t SS_first_digit = 0;
+  uint8_t toggle = 0;
+
+  uint8_t toggle1 = 0;
+
+  uint8_t toggle2 = 0;
+
+  uint8_t toggle3 = 0;
+
+  uint8_t toggle4 = 0;
 
   main_module_data.CONN_MOD_LSB = 0b0000000;
 //  main_module_data.CONN_MOD_MSB = 0xFF;
@@ -264,6 +277,9 @@ int main(void)
 	  timer_do();
 	  button_do();
 	  mm_process_comm_do();
+	  app_ss_display_update_ss_timer_do();
+
+	  app_game_loop_do();
 
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 	  BTN_State_t btn2_state = button_get_state(&hbtn2);
@@ -299,46 +315,74 @@ int main(void)
 
 	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
-		  SS_set_numbers(1,0);
+//		  app_ss_display_set_numbers(1,0);
+		  if(toggle1 == 0)
+			  app_ss_display_show();
+		  else
+			  app_ss_display_hide();
+
+		  toggle1 ^= 1;
 	  }
 	  if(btn2_state == BTN_SHORT_PRESS)
 	  {
-		  SS_set_numbers(2,0);
+//		  app_ss_display_set_numbers(2,0);
+		  if(toggle == 0)
+		  {
+			  app_ss_display_start_timer();
+			  toggle = 1;
+		  }
+		  else if(toggle == 1)
+		  {
+			  app_ss_display_stop_timer();
+			  toggle = 0;
+		  }
+
+
+//		  app_ss_display_set_numbers(2,0);
 	  }
 	  if(btn3_state == BTN_SHORT_PRESS)
 	  {
-		  SS_set_numbers(3,0);
+		  if(toggle3 == 0)
+			  app_ss_display_set_start_time(5, 5);
+		  else
+			  app_ss_display_reset_start_time();
 
-		  app_mm_scan_modules();
+		  toggle3 ^= 1;
+
+//		  app_mm_scan_modules();
 	  }
 	  if(btn4_state == BTN_SHORT_PRESS)
 	  {
+
 		  switch(SS_first_digit)
 		  {
 		  case 0:
-			  SS_set_numbers(1000,0);
+			  app_mm_scan_modules();
+//			  app_ss_display_set_numbers(1000,0);
 			  SS_first_digit = 1;
 			  break;
 		  case 1:
-			  SS_set_numbers(2000,0);
-			  SS_first_digit = 2;
-			  break;
-		  case 2:
-			  SS_set_numbers(3000,0);
-			  SS_first_digit = 3;
-			  break;
-		  case 3:
-			  SS_set_numbers(4000,0);
-			  SS_first_digit = 4;
-			  break;
-		  case 4:
-			  SS_set_numbers(5000,0);
-			  SS_first_digit = 5;
-			  break;
-		  case 5:
-			  SS_set_numbers(0000,0);
+//			  app_ss_display_set_numbers(2000,0);
+			  uint16_t mask;
+			  mask = app_get_conn_modules_mask();
 			  SS_first_digit = 0;
 			  break;
+//		  case 2:
+//			  app_ss_display_set_numbers(3000,0);
+//			  SS_first_digit = 3;
+//			  break;
+//		  case 3:
+//			  app_ss_display_set_numbers(4000,0);
+//			  SS_first_digit = 4;
+//			  break;
+//		  case 4:
+//			  app_ss_display_set_numbers(5000,0);
+//			  SS_first_digit = 5;
+//			  break;
+//		  case 5:
+//			  app_ss_display_set_numbers(0000,0);
+//			  SS_first_digit = 0;
+//			  break;
 		  }
 	  }
 
@@ -349,37 +393,16 @@ int main(void)
 	  }
 	  if(btn2_state == BTN_LONG_PRESS)
 	  {
-		  SS_set_numbers(20,0);
+		  app_ss_display_stop_timer();
+//		  app_ss_display_set_numbers(20,0);
 	  }
 	  if(btn3_state == BTN_LONG_PRESS)
 	  {
-		  SS_set_numbers(30,0);
+		  app_ss_display_set_numbers(30,0);
 	  }
 	  if(btn4_state == BTN_LONG_PRESS)
 	  {
-		  switch(SS_first_digit)
-		  {
-		  case 0:
-			  break;
-		  case 1:
-			  i2c_write_IT(GAME_MODULE_1_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
-			  break;
-		  case 2:
-//			  i2c_write_IT(GAME_MODULE_2_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
-			  app_set_game_status_all(GAME_END);
-			  break;
-		  case 3:
-			  app_set_game_status_all(GAME_START);
-//			  i2c_write_IT(GAME_MODULE_3_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
-			  break;
-		  case 4:
-//			  i2c_write_IT(GAME_MODULE_4_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
-			  app_set_gm_difficulty(1000, 3);
-			  break;
-		  case 5:
-			  i2c_write_IT(GAME_MODULE_5_DEV_ADDR, GM_DUMMY_ADDR_5_REG, MM_DUMMY_ADDR_1_REG, 1);
-			  break;
-		  }
+		  app_set_game_loop_state(GAME_IDLE);
 	  }
 
 
@@ -867,7 +890,7 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOB, SS_CA1_Pin|SS_CA2_Pin|SS_CA3_Pin|SS_CA4_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, EN_5V_4_Pin|EN_3V3_EN_Pin|LCD__DC_Pin|LCD__CS_Pin
+  HAL_GPIO_WritePin(GPIOB, EN_5V_4_Pin|EN_3V3_4_Pin|LCD__DC_Pin|LCD__CS_Pin
                           |User_LED_1_Pin|User_LED_2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pins : Button_3_Pin Button_2_Pin Button_4_Pin */
@@ -903,10 +926,10 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /*Configure GPIO pins : SS_CA1_Pin SS_CA2_Pin SS_CA3_Pin SS_CA4_Pin
-                           EN_5V_4_Pin EN_3V3_EN_Pin LCD__DC_Pin LCD__CS_Pin
+                           EN_5V_4_Pin EN_3V3_4_Pin LCD__DC_Pin LCD__CS_Pin
                            User_LED_1_Pin User_LED_2_Pin */
   GPIO_InitStruct.Pin = SS_CA1_Pin|SS_CA2_Pin|SS_CA3_Pin|SS_CA4_Pin
-                          |EN_5V_4_Pin|EN_3V3_EN_Pin|LCD__DC_Pin|LCD__CS_Pin
+                          |EN_5V_4_Pin|EN_3V3_4_Pin|LCD__DC_Pin|LCD__CS_Pin
                           |User_LED_1_Pin|User_LED_2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;

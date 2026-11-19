@@ -142,7 +142,11 @@ void app_gm_init(void)
 
 	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
 
+	//TODO TEMP device address, this needs to be read from a resistor on the connector plate
 	app_data->DEV_ADDR					= MODULE_DEV_ADDR;
+
+	app_data->GAME_ID_LSB				= (uint8_t)MODULE_ID_SIMONSAYS;
+	app_data->GAME_ID_MSB				= (uint8_t)(MODULE_ID_SIMONSAYS >> 8);
 
 	app_data->DUMMY_ADDR_1 				= 0x11;	//17
 	app_data->DUMMY_ADDR_2 				= 0x22;
@@ -153,7 +157,7 @@ void app_gm_init(void)
 
 
 //function that gets ss_timer data from main module.
-void app_get_ss_timer(void)
+void app_get_timer(void)
 {
 	i2c_read_IT(MM_SS_TIME_REG, GM_SS_TIME_REG, GM_SS_TIME_SIZE);
 }
@@ -162,7 +166,7 @@ void app_get_ss_timer(void)
 //fucntiopn that updates subscribtion to the seven segment display data
 // 1 = subscribe
 // 0 = unsubscribe
-void app_ss_timer_sub(uint8_t sub)
+void app_timer_sub(uint8_t sub)
 {
 	//invalid input
 	if(sub != 0 && sub != 1)
@@ -190,7 +194,7 @@ void app_ss_timer_sub(uint8_t sub)
 }
 
 //function that counts down, must be placed inside main()
-void app_ss_timer_do(void)
+void app_update_timer_do(void)
 {
 	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
 
@@ -200,7 +204,7 @@ void app_ss_timer_do(void)
 	//extract seven segment display subscribe bit
 	uint8_t ss_time_sub = app_data->GAME_MOD_SUB & GM_GAME_MOD_SUB_SS_TIME_MASK;
 
-	if(ss_time_sub == SS_TIME_SUBSCIBED && game_active == GAME_ACTIVE)
+	if(ss_time_sub == SS_TIME_SUBSCIBED && game_active == GAME_START)
 	{
 		if(timer_is_flag(T1MS))
 		{
@@ -268,21 +272,29 @@ uint8_t get_module_position(void)
 
 /*
  * returns game status
- * active = 1
- * inactive = 0
+ *
  */
 uint8_t app_get_active_status(void)
 {
 	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
 
-	//extract active status
-	uint8_t active_status = app_data->GAME_STATUS & GM_GAME_STATUS_ACTIVE_MASK;
-
-	return active_status;
+	//return game status
+	return app_data->GAME_STATUS;;
 }
 
 
-//function that requests external rgb led value from the main module
+/*!**********************************************************************************
+ * @fn		void app_gm_read_ext_rgb_led_color(void)
+ *
+ * @brief	application function that requests external rgb led value from the main module
+ *
+ * @note	24bit rgb value
+ * 			NOTE:	This is not a blocking function, therefore the rgb data is not
+ * 					immediately available after calling this function.
+ *
+ * @return 	NULL
+ *
+ ************************************************************************************/
 void app_gm_read_ext_rgb_led_color(void)
 {
 	i2c_read_IT(MM_EXTERNAL_RGB_LED_REG, GM_EXTERNAL_RGB_LED_REG, GM_EXTERNAL_RGB_LED_SIZE);
@@ -333,7 +345,7 @@ void app_communication_test2(void)
 	uint16_t difficulty = game_module_data.GAME_MOD_DIFF_LSB + (game_module_data.GAME_MOD_DIFF_MSB << 8);
 
 
-	if(game_status == 1 || difficulty != 0)
+	if(game_status == GAME_START || difficulty != 0)
 	{
 		led_rgb_set_color(&hrgb1, LED_GREEN, 20);
 	}

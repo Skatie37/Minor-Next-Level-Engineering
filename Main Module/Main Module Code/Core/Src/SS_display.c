@@ -10,12 +10,14 @@
 
 extern SPI_HandleTypeDef hspi1;
 
-volatile uint8_t current_digit 		= 0;
-volatile uint8_t display_buffer[4]	= {0xFF, 0xFF, 0xFF, 0xFF};
-volatile bool display_dots[4]		= {false, false, false, false};
+volatile uint8_t current_digit 						= 0;
+volatile uint8_t display_status 					= DISPLAY_DISABLED;
+volatile uint8_t display_buffer[2][DISPLAY_SIZE]	=	{{0xFF, 0xFF, 0xFF, 0xFF},
+														 {0xFF, 0xFF, 0xFF, 0xFF}};
+volatile bool display_dots[DISPLAY_SIZE]			= {NULL};
 
 
-uint8_t NUMBER_MAP[10] =
+uint8_t NUMBER_MAP[11] =
 {
 		[0] = NUMBER_0,
 		[1] = NUMBER_1,
@@ -27,43 +29,100 @@ uint8_t NUMBER_MAP[10] =
 		[7] = NUMBER_7,
 		[8] = NUMBER_8,
 		[9] = NUMBER_9,
+		[10] = EMPTY
 };
 
 
-//TODO ADD AN EMPTY OPTION
-void SS_set_number(uint8_t number, bool show_dot, uint8_t set_digit)
+void SS_set_number(uint8_t number, uint8_t dot, uint8_t digit)
 {
     // Check voor correcte invoer (0 t/m 3 voor de 4 cijfers)
-    if(number > 9 || set_digit > 3)
-        return;
+    if(number > 10 || digit > 3)
+    {
+    	return;
+    }
 
-    // Sla de data op in de globale buffers
-    display_buffer[set_digit] = NUMBER_MAP[number];
-    display_dots[set_digit]   = show_dot;
+	// Store data in the global buffer
+	display_buffer[DISPLAY_ENABLED][digit] = NUMBER_MAP[number];
+	display_dots[digit]   = dot;
 }
 
-void SS_set_numbers(uint16_t number, uint8_t show_dot)
+
+void SS_set_numbers(uint16_t number, uint8_t dot_pos, uint8_t fill_empty_space)
 {
-	if(number > 9999)
-		return;
+    if (number > 9999)
+        number = 9999;
 
-	uint8_t dot1 = 0, dot2 = 0, dot3 = 0, dot4 = 0;
+    // split number into separate digits
+    uint8_t digits[DISPLAY_SIZE];
+    digits[0] = number / 1000;
+    digits[1] = (number / 100) % 10;
+    digits[2] = (number / 10) % 10;
+    digits[3] = number % 10;
 
-	switch (show_dot)
-	{
-	case 0: dot1 = 1; break;
-	case 1: dot2 = 1; break;
-	case 2: dot3 = 1; break;
-	case 3: dot4 = 1; break;
-	}
+    // Loop through all 4 digits from left (0) to right (3)
+    for (uint8_t i = 0; i < DISPLAY_SIZE; i++)
+    {
+        // Skip leading zeros if fill_empty_space is 0
+        if (!fill_empty_space && i < 3)
+        {
+            if ((i == 0 && number < 1000) || (i == 1 && number < 100)  || (i == 2 && number < 10))
+            {
+                digits[i] = 10;
+            }
+        }
 
+        uint8_t has_dot = (dot_pos == (i + 1)) ? 1 : 0;
 
-	SS_set_number(number / 1000, 			dot1, 0);
-	SS_set_number((number % 1000) / 100, 	dot2, 1);
-	SS_set_number((number % 100) / 10, 		dot3, 2);
-	SS_set_number(number % 10, 				dot4, 3);
+        SS_set_number(digits[i], has_dot, i);
+    }
 }
 
+
+uint16_t SS_get_numbers(void)
+{
+    uint16_t result = 0;
+
+    for (uint8_t i = 0; i < DISPLAY_SIZE; i++)
+    {
+        // Set bit 7 (0x80) to 1 so an active decimal point (bit 7 = 0)
+        // doesn't prevent matching your NUMBER_x defines
+        uint8_t raw_digit = display_buffer[DISPLAY_ENABLED][i] | 0x80;
+        uint8_t digit_val = 0;
+
+        switch (raw_digit)
+        {
+            case NUMBER_0: digit_val = 0; break;
+            case NUMBER_1: digit_val = 1; break;
+            case NUMBER_2: digit_val = 2; break;
+            case NUMBER_3: digit_val = 3; break;
+            case NUMBER_4: digit_val = 4; break;
+            case NUMBER_5: digit_val = 5; break;
+            case NUMBER_6: digit_val = 6; break;
+            case NUMBER_7: digit_val = 7; break;
+            case NUMBER_8: digit_val = 8; break;
+            case NUMBER_9: digit_val = 9; break;
+            case EMPTY:    digit_val = 0; break;
+            default:       digit_val = 0; break;
+        }
+
+        // Shift existing digits left by one decimal place and add the new digit
+        result = (result * 10) + digit_val;
+    }
+
+    return result;
+}
+
+
+void SS_set_display_enabled(void)
+{
+	display_status 	= DISPLAY_ENABLED;
+}
+
+
+void SS_set_display_disabled(void)
+{
+	display_status 	= DISPLAY_DISABLED;
+}
 
 
 void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
@@ -88,6 +147,8 @@ void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
 }
 
 
+
+//TODO this timer should be set to 1000hz to correctly display the ms on the display1
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
     if (htim->Instance == SS_TIM)
@@ -98,10 +159,18 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
         // 2. Bereid de byte voor (inclusief eventuele punt)
         // Static zorgt ervoor dat deze variabele in het RAM blijft bestaan voor de DMA!
         static uint8_t spi_data;
-        spi_data = display_buffer[current_digit];
 
-        if (display_dots[current_digit] == true)
-            spi_data &= DOT;
+
+        if(display_status == DISPLAY_ENABLED)
+        {
+        	spi_data = display_buffer[DISPLAY_ENABLED][current_digit];
+
+        	if (display_dots[current_digit] == true)
+        		spi_data &= DOT;
+        }
+        else if(display_status == DISPLAY_DISABLED)
+        	spi_data = display_buffer[DISPLAY_DISABLED][current_digit];
+
 
         // 3. OPEN HET SCHUIFREGISTER: Latch laag
         HAL_GPIO_WritePin(SS_RCLK_GPIO_Port, SS_RCLK_Pin, GPIO_PIN_RESET);

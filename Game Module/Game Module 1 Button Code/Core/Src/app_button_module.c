@@ -6,6 +6,7 @@
  */
 
 #include "game_module.h"
+#include "general_settings.h"
 #include "app_addr_led.h"
 #include "app_button_module.h"
 #include "button.h"
@@ -90,7 +91,7 @@ void app_button_gameloop(void)
 		uint8_t game_status = app_get_active_status();
 
 		//wait for discovery message
-		if(game_status == GAME_ACTIVE)
+		if(game_status == GAME_START)
 		{
 			gamestate = APP_BUTTON_GAMESTATE_INIT;
 			led_rgb_set_color(&hrgb1, LED_RED, 20);

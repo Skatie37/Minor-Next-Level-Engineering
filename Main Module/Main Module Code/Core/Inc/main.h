@@ -116,8 +116,8 @@ void Error_Handler(void);
 #define SS_CA4_GPIO_Port GPIOB
 #define EN_5V_4_Pin GPIO_PIN_11
 #define EN_5V_4_GPIO_Port GPIOB
-#define EN_3V3_EN_Pin GPIO_PIN_12
-#define EN_3V3_EN_GPIO_Port GPIOB
+#define EN_3V3_4_Pin GPIO_PIN_12
+#define EN_3V3_4_GPIO_Port GPIOB
 #define LCD_SPI2_SCK_Pin GPIO_PIN_13
 #define LCD_SPI2_SCK_GPIO_Port GPIOB
 #define LCD_SPI2_MISO_Pin GPIO_PIN_14
