@@ -91,7 +91,7 @@ void app_button_gameloop(void)
 		uint8_t game_status = app_get_active_status();
 
 		//wait for discovery message
-		if(game_status == GAME_START)
+		if(game_status == GAME_STATUS_START)
 		{
 			gamestate = APP_BUTTON_GAMESTATE_INIT;
 			led_rgb_set_color(&hrgb1, LED_RED, 20);

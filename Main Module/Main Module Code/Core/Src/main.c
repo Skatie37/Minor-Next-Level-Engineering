@@ -72,15 +72,14 @@ BTN_HandleTypeDef hbtn4;
 extern  BTN_HandleTypeDef* pbuttonhandler[MAX_BUTTONS];
 extern uint8_t button_count;
 
+
 extern Data_Structure_MainModule_TypeDef main_module_data;
 extern uint8_t RxTxBuffer[MAX_QUEUE_SIZE][MAX_BUFFER_SIZE];
 extern uint8_t RxTxBufferHeader[MAX_QUEUE_SIZE][HEADER_FRAME_SIZE];
 extern Game_Data_TypeDef game_data;
-
 extern uint8_t QueCounter;
 
-uint8_t *pGameData = (uint8_t *)&main_module_data;
-
+Game_Data_TypeDef *pgame_data = &game_data;
 
 /* USER CODE END PV */
 
@@ -265,6 +264,8 @@ int main(void)
   uint8_t toggle4 = 0;
 
   main_module_data.CONN_MOD_LSB = 0b0000000;
+
+  HAL_GPIO_WritePin(User_LED_2_GPIO_Port, User_LED_2_Pin, SET);
 //  main_module_data.CONN_MOD_MSB = 0xFF;
 
 
@@ -279,7 +280,11 @@ int main(void)
 	  mm_process_comm_do();
 	  app_ss_display_update_ss_timer_do();
 
-	  app_game_loop_do();
+	  app_update_data_do();
+
+	  app_gameloop_do();
+
+
 
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 	  BTN_State_t btn2_state = button_get_state(&hbtn2);
@@ -402,7 +407,10 @@ int main(void)
 	  }
 	  if(btn4_state == BTN_LONG_PRESS)
 	  {
-		  app_set_game_loop_state(GAME_IDLE);
+//		  pgame_data->game_state = GAME_IDLE;
+
+		  app_set_mm_game_status(GAME_IDLE);
+		  app_ss_display_show();
 	  }
 
 

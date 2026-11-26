@@ -29,6 +29,7 @@
 #include <button.h>
 #include <general_settings.h>
 #include <game_module.h>
+#include <adc.h>
 
 //for testing purposes
 #include <i2c_slave.h>
@@ -140,6 +141,8 @@ int main(void)
 
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
+  adc_configure_channels();
+
   pwm_init(&htim1);
   timer_init();
   addr_led_init();
@@ -151,13 +154,14 @@ int main(void)
   app_gm_init();
 
 
-  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
+//  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
 
-//  uint8_t test = 0;
+  uint8_t test = 0;
   uint8_t red = 0;
   	  uint8_t green = 0;
   	  uint8_t blue = 0;
   	  uint8_t yellow = 0;
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -168,49 +172,54 @@ int main(void)
 	  addr_led_do();
 	  button_do();
 	  gm_process_comm_do();
+
+	  app_update_timer_do();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
 
-	  app_communication_test2();
+//	  app_communication_test2();
 
-	  BTN_State_t btn1_state = button_get_state(&hbtn1);
-	  BTN_State_t btn2_state = button_get_state(&hbtn2);
-	  BTN_State_t btn3_state = button_get_state(&hbtn3);
-	  BTN_State_t btn4_state = button_get_state(&hbtn4);
+	  app_gameloop_do();
 
 
-		if(btn1_state == BTN_SHORT_PRESS)
-		{
-			i2c_write_IT(MM_DUMMY_ADDR_4_REG, GM_DUMMY_ADDR_3_REG, 1);
-
-			red += 10;
-			addr_led_set_color_all(RED, red);
-		}
-		if(btn2_state == BTN_SHORT_PRESS)
-		{
-			green += 10;
-			addr_led_set_color_all(GREEN, green);
-		}
-		if(btn3_state == BTN_SHORT_PRESS)
-		{
-			blue += 10;
-			addr_led_set_color_all(BLUE, blue);
-		}
-		if(btn4_state == BTN_SHORT_PRESS)
-		{
-			yellow += 10;
-			addr_led_set_color_all(YELLOW, yellow);
-		}
-
-		if((btn1_state == BTN_LONG_PRESS) || (btn2_state == BTN_LONG_PRESS) || (btn3_state == BTN_LONG_PRESS) || (btn4_state == BTN_LONG_PRESS))
-		{
-			red = 0;
-			blue = 0;
-			green = 0;
-			yellow = 0;
-		  addr_led_set_color_all(BLACK, 100);
-		}
+//	  BTN_State_t btn1_state = button_get_state(&hbtn1);
+//	  BTN_State_t btn2_state = button_get_state(&hbtn2);
+//	  BTN_State_t btn3_state = button_get_state(&hbtn3);
+//	  BTN_State_t btn4_state = button_get_state(&hbtn4);
+//
+//
+//		if(btn1_state == BTN_SHORT_PRESS)
+//		{
+//			i2c_write_IT(MM_DUMMY_ADDR_4_REG, GM_DUMMY_ADDR_3_REG, 1);
+//
+//			red += 10;
+//			addr_led_set_color_all(RED, red);
+//		}
+//		if(btn2_state == BTN_SHORT_PRESS)
+//		{
+//			green += 10;
+//			addr_led_set_color_all(GREEN, green);
+//		}
+//		if(btn3_state == BTN_SHORT_PRESS)
+//		{
+//			blue += 10;
+//			addr_led_set_color_all(BLUE, blue);
+//		}
+//		if(btn4_state == BTN_SHORT_PRESS)
+//		{
+//			yellow += 10;
+//			addr_led_set_color_all(YELLOW, yellow);
+//		}
+//
+//		if((btn1_state == BTN_LONG_PRESS) || (btn2_state == BTN_LONG_PRESS) || (btn3_state == BTN_LONG_PRESS) || (btn4_state == BTN_LONG_PRESS))
+//		{
+//			red = 0;
+//			blue = 0;
+//			green = 0;
+//			yellow = 0;
+//		  addr_led_set_color_all(BLACK, 100);
+//		}
 
 //	  if(timer_is_flag(T1S))
 //	  {

@@ -19,6 +19,9 @@
 
 //temp
 #include <button.h>
+extern BTN_HandleTypeDef hbtn1;
+extern BTN_HandleTypeDef hbtn2;
+extern BTN_HandleTypeDef hbtn3;
 extern BTN_HandleTypeDef hbtn4;
 
 
@@ -40,6 +43,7 @@ extern I2C_HandleTypeDef hi2c1;
  * levels
  *
  * - start time
+ * - strikes before game ends
  * - module count
  * - module ID [MAX_GAME_MODULES]
  * - module difficulty [MAX_GAME_MODULES]
@@ -47,13 +51,15 @@ extern I2C_HandleTypeDef hi2c1;
  * - external led difficulty
  */
 
-Level_TypeDef levels[5] =
+Level_TypeDef levels[6] =
 {
-    {{10,0}, 1, {MODULE_ID_BUTTON}, {1,1}, 1, 1}, // Level 1
-    {{10,0}, 2, {MODULE_ID_BUTTON, MODULE_ID_MAZE},	{1,1}, 1, 1}, // Level 2
-    {{10,0}, 3, {MODULE_ID_BUTTON, MODULE_ID_BUTTON, MODULE_ID_MAZE},	{1,1}, 1, 1}, // Level 3
-    {{10,0}, 4, {MODULE_ID_BUTTON},	{1,1}, 1, 1}, // Level 4
-    {{10,0}, 5, {MODULE_ID_BUTTON},	{1,1}, 1, 1} // Level 5
+	{{0}},
+    {{0,10}, 3, 1, {MODULE_ID_MAZE}, {1}, 1, 1}, // Level 1
+    {{5,0}, 3, 2, {MODULE_ID_BUTTON, MODULE_ID_MAZE},	{1,1}, 1, 1}, // Level 2
+    {{10,0}, 3, 3, {MODULE_ID_BUTTON, MODULE_ID_BUTTON, MODULE_ID_MAZE},{1,1,1}, 1, 1}, // Level 3
+    {{10,0}, 3, 4, {MODULE_ID_BUTTON, MODULE_ID_COLORMIXER, MODULE_ID_MAZE, MODULE_ID_SIMONSAYS},	{1,1,1,1}, 1, 1}, // Level 4
+    {{10,0}, 3, 5, {MODULE_ID_BUTTON, MODULE_ID_BUTTON, MODULE_ID_MAZE, MODULE_ID_SIMONSAYS, MODULE_ID_COLORMIXER},	{1,1,1,1,1}, 1, 1} // Level 5
+
 };
 
 
@@ -198,10 +204,10 @@ uint16_t app_get_conn_modules_mask(void)
 {
 	uint8_t *app_data	= (uint8_t*)&main_module_data;
 
-	uint8_t connected_modules_mask_lsb = app_data[MM_CONN_MOD_LSB_REG];
-	uint8_t connected_modules_mask_msb = app_data[MM_CONN_MOD_MSB_REG] & MM_CONN_MOD_MSB_MASK;
+	uint16_t connected_modules_mask_lsb = app_data[MM_CONN_MOD_LSB_REG];
+	uint16_t connected_modules_mask_msb = app_data[MM_CONN_MOD_MSB_REG] & MM_CONN_MOD_MSB_MASK;
 
-	uint16_t connected_modules = (uint16_t)(connected_modules_mask_msb << 8) | connected_modules_mask_lsb;
+	uint16_t connected_modules = (connected_modules_mask_msb << 8) | connected_modules_mask_lsb;
 
 	return connected_modules;
 }
@@ -209,29 +215,58 @@ uint16_t app_get_conn_modules_mask(void)
 /********************************
  * GAME LOOP
  *******************************/
-void app_game_loop_do(void)
+void app_gameloop_do(void)
 {
 	Game_Data_TypeDef *pgame_data = &game_data;
-	Level_TypeDef *plevel = levels;
+//	Level_TypeDef *plevel = levels;
 
 	GAME_State_t current_state = pgame_data->game_state;
+
+	//TODO test variable
+	static uint8_t test_ss_num = 0;
 
 	switch (current_state)
 	{
 	    case GAME_IDLE:
 
+	    	BTN_State_t btn1_state = button_get_state(&hbtn1);
+	    	BTN_State_t btn2_state = button_get_state(&hbtn2);
+	    	BTN_State_t btn3_state = button_get_state(&hbtn3);
 	    	BTN_State_t btn4_state = button_get_state(&hbtn4);
 
-	    	if(btn4_state == BTN_SHORT_PRESS)
+	    	if(btn1_state == BTN_SHORT_PRESS)
 	    	{
-	    		//generate random seed
-	    		rng_seed();
 
 	    		//TODO this is a placeholder levelselect
-	    		pgame_data->level = &plevel[2];
+//	    		pgame_data->level = levels[test_ss_num - 1]; //plevel[test_ss_num - 1];
+	    		app_set_mm_level(test_ss_num);
 
-	    		pgame_data->game_state = GAME_INIT_LEVEL_SETUP;
+	    		//TODO make a function that sets all level data to the main module registers
+	    		app_set_mm_max_strikes();
+
+	    		app_set_mm_game_status(GAME_INIT_LEVEL_SETUP);
+//	    		pgame_data->game_state = GAME_INIT_LEVEL_SETUP;
+
 	    	}
+	    	if(btn2_state == BTN_SHORT_PRESS)
+			{
+	    		if(test_ss_num < 5)
+	    			test_ss_num++;
+
+	    		app_ss_display_set_numbers(test_ss_num, 0);
+			}
+	    	if(btn3_state == BTN_SHORT_PRESS)
+			{
+	    		if(test_ss_num != 0)
+	    			test_ss_num--;
+
+	    		app_ss_display_set_numbers(test_ss_num, 0);
+			}
+	    	if(btn4_state == BTN_SHORT_PRESS)
+			{
+
+			}
+
 	        break;
 
 	    case GAME_INIT_LEVEL_SETUP:
@@ -252,105 +287,198 @@ void app_game_loop_do(void)
 			 *
 			 */
 
-
-	    	//TODO tidy this up
-	    	//enable all 3v3 power rails (to power the microcontroller)
+//	    	TODO tidy this up
+//	    	enable all 3v3 power rails (to power the microcontroller)
 	    	app_set_3v3_pwr_rail(GAME_MODULE_1_DEV_ADDR);
 	    	app_set_3v3_pwr_rail(GAME_MODULE_2_DEV_ADDR);
 	    	app_set_3v3_pwr_rail(GAME_MODULE_3_DEV_ADDR);
 	    	app_set_3v3_pwr_rail(GAME_MODULE_4_DEV_ADDR);
 	    	app_set_3v3_pwr_rail(GAME_MODULE_5_DEV_ADDR);
-	    	HAL_Delay(100);
-
-	    	uint8_t time_m = pgame_data->level->start_time[0];
-	    	uint8_t time_s = pgame_data->level->start_time[1];
-
-	    	app_ss_display_set_start_time(time_m, time_s);
-	    	app_ss_display_show();
-
-	    	// set GM ID's in gamedata struct
-	    	// set GM count in gamedata struct
-
-
-	    	pgame_data->game_state = GAME_INIT_DISCOVERY;
-
-	        break;
-
-	    case GAME_INIT_DISCOVERY:
-
-	    	app_mm_scan_modules();
-	    	uint16_t conn_mod_mask = app_get_conn_modules_mask();
-
-	    	app_set_game_status_all(GAME_START);
-	    	//loop through all module slots
-	    	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
-	    	{
-	    		//if a module is connected
-	    		if((conn_mod_mask >> i) & 0x01)
-	    		{
-	    			Game_Data_TypeDef *pgame_data = &game_data;
-
-	    			//read the connected game module ID
-	    			app_read_game_module_id(get_dev_addr_from_pos(i+1));
-	    			uint16_t mod_id = app_get_game_module_id(get_dev_addr_from_pos(i+1));
-
-	    			//store mod_id in game struct at the position it is connected in
-	    			pgame_data->connected_modules[i] = mod_id;
-	    		}
-	    	}
-
-	    	//check if the modules specified in pgame_data->level->game_module_ID are present
-	    	// check this in pgame_data->connected_modules one by one
-
-
-	    	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
-	    	{
-
-	    	}
-
-	    	//no?
-	    	// make a variable with what modules are missing
-	    	// send standby msg to game modules that are connected
-
-	    	// yes?
-	    	// put them in the correct position in pgame_data->level->game_module_ID
-	    	// send standby message to game modules that are connected
-
-	    	// read button input for start signal
-	    	// button press detected?
-	    	// pgame_data->game_state = GAME_INIT_CONFIGURE;
-
-	    	uint16_t missing_modules[MAX_GAME_MODULES] = {0};
-	    	uint8_t missing_count;
-
-	    	uint8_t error = map_level_modules(pgame_data->level, pgame_data->connected_modules, missing_modules, &missing_count);
-
-
-
-	    	uint32_t random_num = get_random_number(1, 5);
-
-
-
-	    	//scan connected modules
-	    	//scan what module ID's all connected modules have
-	    	// store module ID's in connected_modules[MAX_GAME_MODULES];
-
 	    	//TODO temp 5v enable
 	    	app_set_5v_pwr_rail(GAME_MODULE_1_DEV_ADDR);
 	    	app_set_5v_pwr_rail(GAME_MODULE_2_DEV_ADDR);
 	    	app_set_5v_pwr_rail(GAME_MODULE_3_DEV_ADDR);
 	    	app_set_5v_pwr_rail(GAME_MODULE_4_DEV_ADDR);
 	    	app_set_5v_pwr_rail(GAME_MODULE_5_DEV_ADDR);
+	    	HAL_Delay(1000);
 
-	    	pgame_data->game_state = GAME_INIT_CONFIGURE;
+	    	app_set_mm_start_time();
+	    	app_ss_display_display_start_time();
+	    	// set GM ID's in gamedata struct
+	    	// set GM count in gamedata struct
+
+	    	app_set_mm_game_status(GAME_INIT_DISCOVERY);
+
+	        break;
+
+	    case GAME_INIT_DISCOVERY:
+
+	    	btn4_state = button_get_state(&hbtn4);
+
+
+			uint16_t conn_mod_mask = app_get_conn_modules_mask();
+
+			//loop through all module slots
+			for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+			{
+				//if a module is connected
+				if((conn_mod_mask >> i) & 0x01)
+				{
+					Game_Data_TypeDef *pgame_data = &game_data;
+					//read the connected game module ID
+					uint16_t mod_id = app_get_game_module_id(get_dev_addr_from_pos(i+1));
+
+					//store mod_id in game struct at the position it is connected in
+					pgame_data->connected_modules[i] = mod_id;
+				}
+				else
+				{
+					//store empty module
+					pgame_data->connected_modules[i] = 0;
+				}
+			}
+
+				//check if the modules specified in pgame_data->level->game_module_ID are present
+				// check this in pgame_data->connected_modules one by one
+
+
+				//no?
+				// make a variable with what modules are missing
+				// send standby msg to game modules that are connected
+
+				// yes?
+				// put them in the correct position in pgame_data->level->game_module_ID
+				// send standby message to game modules that are connected
+
+				// read button input for start signal
+				// button press detected?
+				// pgame_data->game_state = GAME_INIT_CONFIGURE;
+
+			uint16_t missing_modules[MAX_GAME_MODULES] = {0};
+			uint8_t missing_count = 0;
+
+			uint8_t error = map_level_modules(&pgame_data->level, pgame_data->connected_modules, missing_modules, &missing_count);
+
+			//update
+
+			if(timer_is_flag(T1S))
+			{
+
+				app_set_gm_module_status_play(GAME_STATUS_STANDBY);
+
+				//if no modules are missing
+				if(error == 0)
+				{
+					app_set_mm_game_status(GAME_INIT_CONFIGURE);
+					//small delay to give GM time to configure
+					HAL_Delay(100);//todo change to state where we wait for confirmation from all active modules in play to give the ready signal
+				}
+				// if modules are missing
+				else
+				{
+					// empty
+				}
+			}
+
+	    	//scan connected modules
+	    	//scan what module ID's all connected modules have
+	    	// store module ID's in connected_modules[MAX_GAME_MODULES];
 	        break;
 
 	    case GAME_INIT_CONFIGURE:
 	        // Configure connected modules for the selected level
+
+	    	//read status of the modules selected to be played in the level
+	    	//if its good, continue like normal.
+	    	//else, return to GAME_INIT_DISCOVERY
+	    	btn4_state = button_get_state(&hbtn4);
+
+	    	//loop through selected game modules in the level
+	    	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	    	{
+	    		if(pgame_data->level.game_module_ID[i] != 0)
+	    		{
+	    			uint8_t status;
+
+//	    			app_read_gm_game_status(i+1);
+	    			status = app_get_gm_module_status(i+1);
+
+	    			//if the required module is not present in standby mode, return to discovery state
+	    			if(status != GAME_STATUS_STANDBY)
+	    			{
+	    				app_set_mm_game_status(GAME_INIT_DISCOVERY);
+	    			}
+	    		}
+	    	}
+
+
+	    	if(btn4_state == BTN_SHORT_PRESS)
+			{
+	    		app_set_mm_game_status(GAME_LOOP);
+
+	    		//send external rgb led
+	    		app_set_gm_ext_rgb_led_play();
+
+	    		app_set_gm_level_play();
+	    		//send starting time
+				//TODO add start timer trigger on gm side to enable timer when GAME_STATUS_START is called
+				app_set_gm_start_time_play();
+
+				//set max amount of strikes before the game ends
+				app_set_gm_max_strikes_play();
+
+	    		//TODO add a reset option to diff setting
+	    		//send difficulty to active modules
+	    		app_set_gm_difficulty_play();
+
+	    		//start the ss display timer
+	    		app_ss_display_show();
+	    		app_ss_display_start_timer();
+
+	    		//send game start signal to modules currently in play
+	    		app_set_gm_module_status_play(GAME_STATUS_START);
+
+			}
+
 	        break;
 
 	    case GAME_LOOP:
 	        // Main active gameplay logic
+
+	    	//check strikes against max strikes
+	    	static uint8_t strikes = 0;
+
+	    	//get combined strikes of modules currently in play
+	    	strikes = app_get_gm_strike_play();
+
+	    	//if the timer hits 0, end the game on all modules
+	    	if(app_ss_display_get_mm_timer_status() == MM_TIMER_FINISHED)
+	    	{
+	    		app_set_gm_module_status_play(GAME_STATUS_TIMEOUT);
+
+	    		app_set_mm_game_status(GAME_SCORESCREEN);
+	    	}
+
+	    	//check if combined strikes of modules in play equals strikes required to end the game
+	    	else if(strikes == app_get_mm_max_strikes())
+	    	{
+	    		app_ss_display_stop_timer();
+
+	    		app_set_gm_module_status_play(GAME_STATUS_FAILED);
+
+	    		app_set_mm_game_status(GAME_SCORESCREEN);
+	    	}
+
+	    	// check complete status of all modules.
+	    	else if(app_get_gm_module_status_complete_play())
+	    	{
+	    		app_ss_display_stop_timer();
+	    		app_set_mm_game_status(GAME_SCORESCREEN);
+
+	    		//todo send complete status?
+	    	}
+
+
 	        break;
 
 	    case GAME_SCORESCREEN:
@@ -359,29 +487,106 @@ void app_game_loop_do(void)
 
 	    default:
 	        // Fallback in case of an unexpected value
-	        current_state = GAME_IDLE;
+//	        current_state = GAME_IDLE;
 	        break;
 	}
 
 }
 
-//TODO store it in a register?
-void app_set_game_loop_state(GAME_State_t state)
+/*
+ * function that scans the game module slots every 1 second
+ * updates the connected module register
+ * updates the module ID registers
+ * updates the module status registers
+ * updates the module difficulty registers
+ *
+ *
+ *
+ * must be called before gameloop function in main()
+ */
+void app_update_data_do(void)
 {
+	if(timer_is_flag(T1S))
+	{
+		//enable 3V3 for all modules to see who's connected?
+
+		//updates the connected module register
+		app_mm_scan_modules();
+		//updates the module status registers
+		app_read_gm_module_status_all();
+		//
+		app_read_game_module_id_all();
+
+//		app_set_mm_game_status(state)
+
+
+		//reset option for difficulty setting
+
+		//if game is
+
+
+	}
+}
+
+
+void app_set_mm_game_status(GAME_State_t state)
+{
+	uint8_t *app_data	= (uint8_t*)&main_module_data;
+
 	Game_Data_TypeDef *pgame_data = &game_data;
+
+	app_data[MM_GAME_STATUS_REG] = (app_data[MM_GAME_STATUS_REG] & MM_GAME_STATUS_STRIKE_MASK) | (state & MM_GAME_STATUS_STATUS_MASK);
 
 	pgame_data->game_state = state;
 }
 
+//void app_update_gm_game_status(void)
+//{
+//	Data_Structure_MainModule_TypeDef *app_data	= &main_module_data;
+//}
 
-void app_set_level(uint16_t level)
+void app_set_mm_level(uint16_t level)
 {
 
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	// Copy selected level template into game_data
+	pgame_data->level = levels[level];
+
+	//store 16bit value in register
+	MM_SET_U16(MM_LEVEL_LSB_REG, level);
 }
 
-uint16_t app_get_level(void)
+
+uint16_t app_get_mm_level(void)
 {
-	return 0;
+	//return 16 bit level register
+	return MM_GET_U16(MM_LEVEL_LSB_REG);
+}
+
+
+void app_set_gm_level(uint8_t dev_addr)
+{
+	if (dev_addr < GAME_MODULE_1_DEV_ADDR || dev_addr > GAME_MODULE_11_DEV_ADDR)
+	{
+		return;
+	}
+
+	i2c_write(dev_addr, GM_LEVEL_LSB_REG, MM_LEVEL_LSB_REG, MM_LEVEL_SIZE);
+}
+
+
+void app_set_gm_level_play(void)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	for (uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if (pgame_data->level.game_module_ID[i] != 0)
+		{
+			app_set_gm_level(get_dev_addr_from_pos(i + 1));
+		}
+	}
 }
 
 void app_set_3v3_pwr_rail(uint8_t dev_address)
@@ -611,10 +816,12 @@ void app_reset_5v_pwr_rail(uint8_t dev_address)
 
 
 //TODO blocking function
+//reads module ID from game module
 void app_read_game_module_id(uint8_t dev_address)
 {
     // calculate module position based on dev addr
     uint8_t module_pos = (dev_address - GAME_MODULE_1_DEV_ADDR) + 1;
+    uint8_t error;
 
     if (module_pos < 1 || module_pos > 11)
     {
@@ -623,7 +830,46 @@ void app_read_game_module_id(uint8_t dev_address)
 
     uint8_t reg_offset = MM_GAME_MOD_1_ID_LSB_REG + ((module_pos - 1) * 2);
 
-    i2c_read(dev_address, GM_GAME_ID_REG, reg_offset, GM_GAME_ID_SIZE);
+
+    error = i2c_read(dev_address, GM_GAME_ID_REG, reg_offset, GM_GAME_ID_SIZE);
+
+    //if no module is found, reset register
+    if(error != SUCCESS)
+    {
+    	uint8_t *app_data	= (uint8_t*)&main_module_data;
+
+    	//TODO reset to default value
+    	app_data[reg_offset] = 0;
+
+    }
+}
+
+//TODO blocking function
+//reads module ID from all game module
+void app_read_game_module_id_all(void)
+{
+	//get connected modules
+	uint16_t connected_modules = app_get_conn_modules_mask();
+
+	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		// read connected modules
+		if((connected_modules >> i) & 0x01)
+		{
+			uint8_t dev_addr = get_dev_addr_from_pos(i + 1);
+
+			app_read_game_module_id(dev_addr);
+		}
+		//if its not connected set its register to default value
+		else
+		{
+			uint8_t *app_data	= (uint8_t*)&main_module_data;
+
+			//TODO set to default value (update 0 to be defined default value)
+			app_data[MM_GAME_MOD_1_ID_LSB_REG + (i * 2)] = 0;
+			app_data[MM_GAME_MOD_1_ID_MSB_REG + (i * 2)] = 0;
+		}
+	}
 }
 
 uint16_t app_get_game_module_id(uint8_t dev_address)
@@ -645,8 +891,8 @@ uint16_t app_get_game_module_id(uint8_t dev_address)
 	return mod_id;
 }
 
-
-void app_set_game_status(GAME_STATUS_t status, uint8_t module_pos)
+//blocking function
+void app_set_gm_module_status(GAME_STATUS_t status, uint8_t module_pos)
 {
 	uint8_t *app_data	= (uint8_t*)&main_module_data;
 
@@ -656,19 +902,34 @@ void app_set_game_status(GAME_STATUS_t status, uint8_t module_pos)
 	//get device address, tied to its physical position.
 	dev_addr = get_dev_addr_from_pos(module_pos);
 	//get status register of the module to update
-	status_reg = MM_GAME_MOD_1_STATUS_REG + (module_pos - 1);
+	status_reg = MM_MODULE_1_STATUS_REG + (module_pos - 1);
 
 	//update status byte
 	app_data[status_reg] = status;
 
 	//transmit updated status byte
-	i2c_write_IT(dev_addr, GM_GAME_STATUS_REG, status_reg, GM_GAME_STATUS_SIZE);
+	i2c_write(dev_addr, GM_MODULE_STATUS_REG, status_reg, GM_MODULE_STATUS_SIZE);
 
 }
 
+
+void app_set_gm_module_status_play(GAME_STATUS_t status)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if(pgame_data->level.game_module_ID[i] != 0)
+		{
+			app_set_gm_module_status(status, i + 1);
+		}
+	}
+}
+
+
 //TODO its currently a blocking function, make it IT
 //TODO change that it sets connected modules to start (start the required GM only?)
-void app_set_game_status_all(GAME_STATUS_t status)
+void app_set_gm_module_status_all(GAME_STATUS_t status)
 {
 	uint8_t *app_data	= (uint8_t*)&main_module_data;
 
@@ -684,17 +945,97 @@ void app_set_game_status_all(GAME_STATUS_t status)
 			dev_addr = get_dev_addr_from_pos(i+1);
 
 			//update status byte reg with status byte
-			app_data[MM_GAME_MOD_1_STATUS_REG + i] = status;
+			app_data[MM_MODULE_1_STATUS_REG + i] = status;
 
 			//get status register of the module to update
-			status_reg = MM_GAME_MOD_1_STATUS_REG + i;
+			status_reg = MM_MODULE_1_STATUS_REG + i;
 
 			//transmit updated status byte
-			i2c_write(dev_addr, GM_GAME_STATUS_REG, status_reg, GM_GAME_STATUS_SIZE);
+			i2c_write(dev_addr, GM_MODULE_STATUS_REG, status_reg, GM_MODULE_STATUS_SIZE);
 		}
 	}
 }
 
+void app_read_gm_module_status(uint8_t module_pos)
+{
+	uint8_t *app_data	= (uint8_t*)&main_module_data;
+	uint8_t dev_addr;
+	uint8_t status_reg;
+	uint8_t error;
+
+	//get device address, tied to its physical position.
+	dev_addr = get_dev_addr_from_pos(module_pos);
+
+	//get status register of the module to read from
+	status_reg = MM_MODULE_1_STATUS_REG + (module_pos - 1);
+
+	error = i2c_read(dev_addr, GM_MODULE_STATUS_REG, status_reg, MM_MODULE_STATUS_SIZE);
+
+	//error during reading the module
+	if(error != SUCCESS)
+	{
+		//TODO set default values in register
+		//set register to its default value
+		app_data[status_reg] = GAME_STATUS_IDLE;
+	}
+}
+
+void app_read_gm_module_status_all(void)
+{
+	uint8_t *app_data	= (uint8_t*)&main_module_data;
+
+	uint16_t conn_mod_mask = app_get_conn_modules_mask();
+
+	// loop thgouh all connected modules to get theiur status
+	for(uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		//if a connected module is present, scan for status
+		if((conn_mod_mask >> i) & 0x01)
+		{
+			app_read_gm_module_status(i+1);
+		}
+		else
+		{
+			//TODO change 0 to a default value define
+			//TODO move the reset to a seperate function
+			app_data[MM_MODULE_1_STATUS_REG + i] = 0;
+		}
+	}
+
+}
+
+uint8_t app_get_gm_module_status(uint8_t module_pos)
+{
+	uint8_t *app_data	= (uint8_t*)&main_module_data;
+
+	uint8_t reg = MM_MODULE_1_STATUS_REG + (module_pos - 1);
+
+	return app_data[reg] & MM_MODULE_STATUS_STATUS_MASK;
+}
+
+
+// returns 1 if all modules in play have completed status, otherwise 0
+uint8_t app_get_gm_module_status_complete_play(void)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	for (uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if (pgame_data->level.game_module_ID[i] != 0)
+		{
+			uint8_t status = app_get_gm_module_status(i + 1);
+
+			if (status != MM_MODULE_STATUS_STATUS_COMPLETED)
+			{
+				return 0U;
+			}
+		}
+	}
+
+	return 1U;
+}
+
+//blocking function
 void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos)
 {
 	Data_Structure_MainModule_TypeDef *app_data	= &main_module_data;
@@ -721,7 +1062,183 @@ void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos)
 	status_reg = MM_GAME_MOD_1_DIFF_LSB_REG + (((module_pos - 1) * MM_GAME_MOD_1_DIFF_SIZE));
 
 	//send new game module difficulty
-	i2c_write_IT(dev_addr, GM_GAME_MOD_DIFF_LSB_REG, status_reg, GM_GAME_MOD_DIFF_SIZE);
+	i2c_write(dev_addr, GM_GAME_MOD_DIFF_LSB_REG, status_reg, GM_GAME_MOD_DIFF_SIZE);
+}
+
+/*!**********************************************************************************
+ * @fn      void app_set_gm_difficulty_play(void)
+ *
+ * @brief   Iterates through all game module slots and sends the configured level
+ *          difficulty to each active module selected for the current level.
+ *
+ * @return  None.
+ ************************************************************************************/
+void app_set_gm_difficulty_play(void)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	// Loop through all game module slots (0 to MAX_GAME_MODULES - 1)
+	for (uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		// Only send difficulty to slots that have an active module mapped for this level
+		if (pgame_data->level.game_module_ID[i] != 0)
+		{
+			app_set_gm_difficulty(pgame_data->level.game_module_difficulty[i], i + 1);
+		}
+	}
+}
+
+
+void app_set_mm_start_time(void)
+{
+	uint8_t *app_data = (uint8_t *)&main_module_data;
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	uint8_t minutes = pgame_data->level.start_time[0];
+	uint8_t seconds = pgame_data->level.start_time[1];
+
+	// Guard seconds so it stays within 0..59
+	if (seconds > 59)
+	{
+		seconds = 59;
+	}
+
+	// Set start time in Main Module registers
+	app_data[MM_START_TIME_M_REG] = minutes;
+	app_data[MM_START_TIME_S_REG] = seconds;
+
+	// Set start time in the seven-segment time display registers
+	app_data[MM_SS_TIME_M_REG]      = minutes;
+	app_data[MM_SS_TIME_S_REG]      = seconds << 2;
+	app_data[MM_SS_TIME_MS_LSB_REG] = 0;
+}
+
+
+void app_set_gm_start_time(uint8_t dev_addr)
+{
+	//guard for invalid dev_addr
+	if (dev_addr < GAME_MODULE_1_DEV_ADDR || dev_addr > GAME_MODULE_11_DEV_ADDR)
+	{
+	    return; //TODO add errorhandler
+	}
+
+	i2c_write(dev_addr, GM_START_TIME_REG, MM_START_TIME_REG, MM_START_TIME_SIZE);
+
+}
+
+
+void app_set_gm_start_time_play(void)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	for (uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if (pgame_data->level.game_module_ID[i] != 0)
+		{
+			app_set_gm_start_time(get_dev_addr_from_pos(i + 1));
+		}
+	}
+}
+
+
+void app_set_gm_ext_rgb_led(uint8_t dev_addr)
+{
+	if (dev_addr < GAME_MODULE_1_DEV_ADDR || dev_addr > GAME_MODULE_11_DEV_ADDR)
+	{
+		return;	//todo add errorhandler
+	}
+
+	i2c_write(dev_addr, GM_EXTERNAL_RGB_LED_REG, MM_EXTERNAL_RGB_LED_REG, MM_EXTERNAL_RGB_LED_SIZE);
+}
+
+
+void app_set_gm_ext_rgb_led_play(void)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	for (uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if (pgame_data->level.game_module_ID[i] != 0)
+		{
+			app_set_gm_ext_rgb_led(get_dev_addr_from_pos(i + 1));
+		}
+	}
+}
+
+
+//gets current strikes from a module register
+uint8_t app_get_gm_strike(uint8_t module_pos)
+{
+	uint8_t *app_data = (uint8_t *)&main_module_data;
+
+	if(module_pos > MAX_GAME_MODULES)
+		return 0; //todo return errorcode
+
+	//extract strikes from the module status registers
+	uint8_t strikes = (app_data[MM_MODULE_1_STATUS_REG + (module_pos-1)] & MM_MODULE_STATUS_STRIKE_MASK) >> 4;
+
+	return strikes;
+}
+
+// gets combined strikes from all modules currently in play
+uint8_t app_get_gm_strike_play(void)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+	uint8_t strikes = 0;
+
+	// loop through all module slots and sum strikes only for active modules
+	for (uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if (pgame_data->level.game_module_ID[i] != 0)
+		{
+			strikes += app_get_gm_strike(i + 1);
+		}
+	}
+
+	// return combined strikes
+	return strikes;
+}
+
+
+void app_set_mm_max_strikes(void)
+{
+	uint8_t *app_data = (uint8_t *)&main_module_data;
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	app_data[MM_MAX_STRIKES_REG] = pgame_data->level.max_strikes;
+}
+
+
+uint8_t app_get_mm_max_strikes(void)
+{
+	uint8_t *app_data = (uint8_t *)&main_module_data;
+
+	return app_data[MM_MAX_STRIKES_REG];
+}
+
+//set max strikes to selected physical position game modules
+void app_set_gm_max_strikes(uint8_t pos)
+{
+
+	//todo add position guard
+
+	uint8_t dev_addr = get_dev_addr_from_pos(pos);
+
+	i2c_write(dev_addr, GM_MAX_STRIKES_REG, MM_MAX_STRIKES_REG, MM_MAX_STRIKES_SIZE);
+}
+
+//set max strikes to all game modules in play
+void app_set_gm_max_strikes_play(void)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	for (uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if (pgame_data->level.game_module_ID[i] != 0)
+		{
+			app_set_gm_max_strikes(i + 1);
+		}
+	}
 }
 
 
@@ -820,7 +1337,7 @@ uint8_t get_dev_addr_from_pos(uint8_t position)
  * @note    Checks all required modules even if one is missing so that partially matched
  *          modules remain mapped in active_level and all missing module IDs are reported.
  *
- * @return  true if all required modules are connected and mapped; false if one or more are missing.
+ * @return  false if all required modules are connected and mapped; true if one or more are missing.
  ************************************************************************************/
 bool map_level_modules(Level_TypeDef *active_level,
                            uint8_t connected_modules[MAX_GAME_MODULES],
@@ -881,7 +1398,7 @@ bool map_level_modules(Level_TypeDef *active_level,
         *missing_count = miss_idx;
     }
 
-    return (miss_idx == 0);
+    return (miss_idx != 0);
 }
 
 // Call this once to generate a rng seed

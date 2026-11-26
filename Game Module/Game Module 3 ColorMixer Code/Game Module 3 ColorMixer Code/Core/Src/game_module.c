@@ -10,7 +10,6 @@
 #include "string.h"
 
 #include <game_module.h>
-#include <general_settings.h>
 #include <i2c_slave.h>
 #include <timer.h>
 
@@ -27,6 +26,7 @@ extern bool NewDataFlag;
 uint8_t comm_process_counter = 0;
 
 Data_Structure_GameModule_TypeDef game_module_data = {0};
+Game_Data_TypeDef game_data = {0};
 
 
 /***************************************************
@@ -141,6 +141,7 @@ void app_gm_init(void)
 	i2c_init();
 
 	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
+	Game_Data_TypeDef *pgame_data = &game_data;
 
 	//TODO TEMP device address, this needs to be read from a resistor on the connector plate
 	app_data->DEV_ADDR					= MODULE_DEV_ADDR;
@@ -148,12 +149,63 @@ void app_gm_init(void)
 	app_data->GAME_ID_LSB				= (uint8_t)MODULE_ID_COLORMIXER;
 	app_data->GAME_ID_MSB				= (uint8_t)(MODULE_ID_COLORMIXER >> 8);
 
+	pgame_data->game_state				= GAME_IDLE;
+
 	app_data->DUMMY_ADDR_1 				= 0x11;	//17
 	app_data->DUMMY_ADDR_2 				= 0x22;
 	app_data->DUMMY_ADDR_3 				= 0x33;	//51
 	app_data->DUMMY_ADDR_4 				= 0x44; //68
 	app_data->DUMMY_ADDR_5 				= 0x55;	//85
 }
+
+//TODO decide on the gametick duration (most likely 10MS)
+void app_gameloop_do(void)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+	GAME_State_t current_state = pgame_data->game_state;
+
+	switch (current_state)
+	{
+	    case GAME_IDLE:
+
+	    	if(app_get_active_status() == GAME_STATUS_STANDBY)
+			{
+	    		//TODO change to app_led
+				led_rgb_set_color(&hrgb1, LED_BLUE, 20);
+
+				pgame_data->game_state = GAME_STANDBY;
+			}
+	    	break;
+
+	    case GAME_STANDBY:
+
+	    	if(app_get_active_status() == GAME_STATUS_START)
+			{
+				//TODO change to app_led
+				led_rgb_set_color(&hrgb1, LED_RED, 20);
+
+				pgame_data->game_state = GAME_INIT;
+			}
+	    	break;
+
+	    case GAME_INIT:
+	    	break;
+
+	    case GAME_LOOP:
+	    	break;
+
+	    case GAME_SCORESCREEN:
+	    	break;
+
+	    default:
+	    	break;
+	}
+
+
+
+
+}
+
 
 
 //function that gets ss_timer data from main module.
@@ -204,7 +256,7 @@ void app_update_timer_do(void)
 	//extract seven segment display subscribe bit
 	uint8_t ss_time_sub = app_data->GAME_MOD_SUB & GM_GAME_MOD_SUB_SS_TIME_MASK;
 
-	if(ss_time_sub == SS_TIME_SUBSCIBED && game_active == GAME_START)
+	if(ss_time_sub == SS_TIME_SUBSCIBED && game_active == GAME_STATUS_START)
 	{
 		if(timer_is_flag(T1MS))
 		{
@@ -239,7 +291,6 @@ void app_update_timer_do(void)
 			{
 				time_ms--;
 			}
-
 
 			//store new ss_time
 			app_data->SS_TIME[0] = (uint8_t)time_ms;
@@ -279,7 +330,7 @@ uint8_t app_get_active_status(void)
 	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
 
 	//return game status
-	return app_data->GAME_STATUS;;
+	return app_data->GAME_STATUS;
 }
 
 
@@ -345,12 +396,12 @@ void app_communication_test2(void)
 	uint16_t difficulty = game_module_data.GAME_MOD_DIFF_LSB + (game_module_data.GAME_MOD_DIFF_MSB << 8);
 
 
-	if(game_status == GAME_START || difficulty != 0)
+	if(game_status == GAME_STANDBY && difficulty != 0)
 	{
-		led_rgb_set_color(&hrgb1, LED_GREEN, 20);
+		led_rgb_set_color(&hrgb1, LED_BLUE, 20);
 	}
 	else
 	{
-		led_rgb_set_color(&hrgb1, LED_RED, 20);
+		led_rgb_set_color(&hrgb1, LED_BLACK, 20);
 	}
 }

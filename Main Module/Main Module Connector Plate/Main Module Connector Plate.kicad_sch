@@ -3164,6 +3164,27 @@
 		)
 		(uuid "2ea6c5ac-19a0-4522-bbf7-44fc892b9bf2")
 	)
+	(text_box "CURRENTLY ON 6 MODULE TEST BOARD\n			ADC Voltage\npos 0 : 0Ω		3.30V\npos 1 : 1.0kΩ	3.00V\npos 2 : 2.7kΩ	????V\npos 3 :  10kΩ	????V\npos 4 : 100kΩ	????V\n\nAll values are paired with a 10kΩ resistor (R2)."
+		(exclude_from_sim no)
+		(at 101.6 113.03 0)
+		(size 30.48 39.37)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "b06f08f9-b474-4b57-86f7-2c5daf0e5cc5")
+	)
 	(text_box "Resistor values (R1) coupled\nwith DEV addr (position).\n\n			ADC Voltage\npos 0 : 0Ω		3.30V\npos 1 : 1.0kΩ	3.00V\npos 2 : 2.2kΩ	2.70V\npos 3 : 3.6kΩ	2.42V\npos 4 : 5.1kΩ	2.19V\npos 5 : 7.5kΩ	1.89V\npos 6 : 11kΩ	1.57V\npos 7 : 16kΩ	1.27V\npos 8 : 24kΩ	0.97V\npos 9 : 43kΩ	0.62V\npos 10: 100kΩ	0.30V\n\nAll values are paired with a 10kΩ resistor (R2)."
 		(exclude_from_sim no)
 		(at 71.12 113.03 0)

@@ -98,6 +98,7 @@ ErrorStatus i2c_write_IT(uint8_t DevAddress, uint8_t WriteAddr, uint8_t ReadFrom
 ErrorStatus i2c_read(uint8_t DevAddress, uint8_t ReadAddr, uint8_t WriteToAddr, uint16_t RxSize)
 {
 	RxTxBusyFlag = true;
+	ErrorStatus error = 0;
 
 	//check if RxSize is large enough
 	uint8_t *pHframe = (uint8_t*)&header_frame;
@@ -116,10 +117,14 @@ ErrorStatus i2c_read(uint8_t DevAddress, uint8_t ReadAddr, uint8_t WriteToAddr, 
 	pHframe[DATA_SIZE_LSB_REG] 					= RxSize & 0xFF;													// LSB size of data
 
 
-	HAL_I2C_Master_Transmit(&hi2c1, (DevAddress << 1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE, 10);
+	error = HAL_I2C_Master_Transmit(&hi2c1, (DevAddress << 1), &pHframe[HEADER_FRAME_REG], HEADER_FRAME_SIZE, 10);
 
-	HAL_I2C_Master_Receive(&hi2c1, (DevAddress << 1), &pGameData[WriteToAddr], RxSize, 10);
+	error = HAL_I2C_Master_Receive(&hi2c1, (DevAddress << 1), &pGameData[WriteToAddr], RxSize, 10);
 
+	if(error != SUCCESS)
+	{
+		return ERROR;
+	}
 
 	return SUCCESS;
 }

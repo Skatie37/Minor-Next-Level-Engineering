@@ -142,7 +142,7 @@ int main(void)
   led_init(&hled3, &htim1, TIM_CHANNEL_3);
   led_init(&hled4, &htim1, TIM_CHANNEL_4);
 
-  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
+//  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
 
   //init buttons 1-4
   button_init(&hbtn1, EXTI_Button_1_GPIO_Port, EXTI_Button_1_Pin);
@@ -181,8 +181,9 @@ int main(void)
 	  //button 4 (left) tied to hled2
 	  BTN_State_t btn4_state = button_get_state(&hbtn4);
 
-	  app_communication_test2();
+//	  app_communication_test2();
 
+	  app_gameloop_do();
 
 	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
@@ -216,111 +217,111 @@ int main(void)
 
 		  }
 	  }
-
-	  if(btn2_state == BTN_SHORT_PRESS)
-	  {
-		  switch(btn2_test)
-		  {
-		  case 0:
-
-			  led_set_brightness(&hled4, 10);
-
-			  btn2_test = 1;
-			  break;
-
-		  case 1:
-
-			  led_set_brightness(&hled4, 25);
-
-			  btn2_test = 2;
-			  break;
-
-		  case 2:
-
-			  led_set_brightness(&hled4, 100);
-
-			  btn2_test = 0;
-			  break;
-
-		  }
-	  }
-
-	  if(btn3_state == BTN_SHORT_PRESS)
-	  {
-		  switch(btn3_test)
-		  {
-		  case 0:
-
-			  led_set_brightness(&hled1, 10);
-
-			  btn3_test = 1;
-			  break;
-
-		  case 1:
-
-			  led_set_brightness(&hled1, 25);
-
-			  btn3_test = 2;
-			  break;
-
-		  case 2:
-
-			  led_set_brightness(&hled1, 100);
-
-			  btn3_test = 0;
-			  break;
-
-		  }
-	  }
-
-	  if(btn4_state == BTN_SHORT_PRESS)
-	  {
-		  switch(btn4_test)
-		  {
-		  case 0:
-
-			  led_set_brightness(&hled2, 10);
-
-			btn4_test = 1;
-			  break;
-
-		  case 1:
-
-			  led_set_brightness(&hled2, 25);
-
-			btn4_test = 2;
-			  break;
-
-		  case 2:
-
-			  led_set_brightness(&hled2, 100);
-
-			btn4_test = 0;
-			  break;
-
-		  }
-	  }
-
-	  if(btn1_state == BTN_LONG_PRESS)
-	  {
-		  led_set_brightness(&hled3, 0);
-		  btn1_test = 0;
-	  }
-	  if(btn2_state == BTN_LONG_PRESS)
-	  {
-		  led_set_brightness(&hled4, 0);
-		  btn2_test = 0;
-	  }
-	  if(btn3_state == BTN_LONG_PRESS)
-	  {
-		  led_set_brightness(&hled1, 0);
-		  btn3_test = 0;
-	  }
-	  if(btn4_state == BTN_LONG_PRESS)
-	  {
-		  led_set_brightness(&hled2, 0);
-		  btn4_test = 0;
-	  }
+//
+//	  if(btn2_state == BTN_SHORT_PRESS)
+//	  {
+//		  switch(btn2_test)
+//		  {
+//		  case 0:
+//
+//			  led_set_brightness(&hled4, 10);
+//
+//			  btn2_test = 1;
+//			  break;
+//
+//		  case 1:
+//
+//			  led_set_brightness(&hled4, 25);
+//
+//			  btn2_test = 2;
+//			  break;
+//
+//		  case 2:
+//
+//			  led_set_brightness(&hled4, 100);
+//
+//			  btn2_test = 0;
+//			  break;
+//
+//		  }
+//	  }
+//
+//	  if(btn3_state == BTN_SHORT_PRESS)
+//	  {
+//		  switch(btn3_test)
+//		  {
+//		  case 0:
+//
+//			  led_set_brightness(&hled1, 10);
+//
+//			  btn3_test = 1;
+//			  break;
+//
+//		  case 1:
+//
+//			  led_set_brightness(&hled1, 25);
+//
+//			  btn3_test = 2;
+//			  break;
+//
+//		  case 2:
+//
+//			  led_set_brightness(&hled1, 100);
+//
+//			  btn3_test = 0;
+//			  break;
+//
+//		  }
+//	  }
+//
+//	  if(btn4_state == BTN_SHORT_PRESS)
+//	  {
+//		  switch(btn4_test)
+//		  {
+//		  case 0:
+//
+//			  led_set_brightness(&hled2, 10);
+//
+//			btn4_test = 1;
+//			  break;
+//
+//		  case 1:
+//
+//			  led_set_brightness(&hled2, 25);
+//
+//			btn4_test = 2;
+//			  break;
+//
+//		  case 2:
+//
+//			  led_set_brightness(&hled2, 100);
+//
+//			btn4_test = 0;
+//			  break;
+//
+//		  }
+//	  }
+//
+//	  if(btn1_state == BTN_LONG_PRESS)
+//	  {
+//		  led_set_brightness(&hled3, 0);
+//		  btn1_test = 0;
+//	  }
+//	  if(btn2_state == BTN_LONG_PRESS)
+//	  {
+//		  led_set_brightness(&hled4, 0);
+//		  btn2_test = 0;
+//	  }
+//	  if(btn3_state == BTN_LONG_PRESS)
+//	  {
+//		  led_set_brightness(&hled1, 0);
+//		  btn3_test = 0;
+//	  }
+//	  if(btn4_state == BTN_LONG_PRESS)
+//	  {
+//		  led_set_brightness(&hled2, 0);
+//		  btn4_test = 0;
+//	  }
 
 
 

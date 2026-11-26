@@ -220,10 +220,10 @@ int main(void)
   button_init(&hbtn1, EXTI_Button_GPIO_Port, EXTI_Button_Pin);
   app_gm_init();
 
-  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
+//  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
 
   //test variables
-//  uint8_t test = 0;
+  uint8_t test = 0;
   uint8_t btn_test = 0;
   /* USER CODE END 2 */
 
@@ -240,8 +240,10 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-	  app_communication_test2();
+	  app_gameloop_do();
 
+//	  app_communication_test2();
+//
 	  BTN_State_t btn1_state = button_get_state(&hbtn1);
 
 	  if(timer_is_flag(T10MS))
