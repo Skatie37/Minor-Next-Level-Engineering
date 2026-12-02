@@ -5,15 +5,17 @@
  *      Author: A_Wil
  */
 
-#ifndef INC_APP_BUTTON_MODULE_H_
-#define INC_APP_BUTTON_MODULE_H_
+#ifndef INC_APP_GAME_MODULE_H_
+#define INC_APP_GAME_MODULE_H_
 
 #include <stdint.h>
+#include <game_module.h>
 
 #define GAME_INACTIVE								0
 #define GAME_ACTIVE									1
 
-#define APP_BUTTON_TOTAL_LEVELS						12
+#define APP_BUTTON_TOTAL_LEVELS						9
+#define APP_RELEASE_EVENTS							7
 
 
 #define APP_BTN_S_PRESS								0
@@ -39,16 +41,18 @@
 #define APP_SS_8									8
 #define APP_SS_9									9
 #define APP_SS_EVEN									10
-#define APP_SS_UNEVEN								11
+#define APP_SS_ODD									11
 
 
 
 
 typedef enum
 {
-	APP_BUTTON_GAMESTATE_IDLE						= 0,
+	APP_BUTTON_GAMESTATE_POWERUP					= 0,
 	APP_BUTTON_GAMESTATE_INIT,
 	APP_BUTTON_GAMESTATE_GAMELOOP,
+	APP_BUTTON_GAMESTATE_STRIKE,
+	APP_BUTTON_GAMESTATE_COMPLETED
 
 }app_btn_state_Enum;
 
@@ -85,25 +89,34 @@ typedef struct
 	//external seven segment display digits (present on the main module)
 	uint8_t ext_ss_digits;
 
-}app_btn_level_TypeDef;
+}button_level_TypeDef;
 
 typedef struct
 {
-	uint8_t game_active;
-	uint16_t current_level_index;
-	uint8_t current_strikes;
-	uint8_t max_strikes;
+	uint32_t strip_color;
+	//required action to perform upon releasing the button
+	uint8_t release_action;
+} release_action_TypeDef;
 
-	//save previous levels
+typedef struct
+{
+	uint8_t button_level;
 
-}app_btn_gamedata_TypeDef;
+	const button_level_TypeDef *pcurrent_level;
+
+	const release_action_TypeDef *pcurrent_release_action;
+
+	// 1 when the game is finished
+	uint8_t is_finished;
+
+}buttnn_gamedata_TypeDef;
 
 
 
 /************************************************
  * GLOBAL FUNCTION DEFINES
  ************************************************/
-void app_button_init(void);
-void app_button_gameloop(void);
+GAME_State_t app_gameloop(void);
+void app_gameloop_reset(void);
 
-#endif /* INC_APP_BUTTON_MODULE_H_ */
+#endif /* INC_APP_GAME_MODULE_H_ */

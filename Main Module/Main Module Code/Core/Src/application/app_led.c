@@ -9,8 +9,11 @@
 
 
 #include <app_led.h>
+#include <i2c_master.h>
 #include <main_module.h>
+#include <string.h>
 
+extern Game_Data_TypeDef game_data;
 extern Data_Structure_MainModule_TypeDef main_module_data;
 extern TIM_HandleTypeDef htim1;
 RGB_HandleTypeDef hrgb1;
@@ -41,7 +44,7 @@ void app_rgb_led_set_color_blue(void)
 }
 
 /*!**********************************************************************************
- * @fn		void app_set_ext_rgb_led_color(uint32_t color)
+ * @fn		void app_set_mm_ext_rgb_led_color(uint32_t color)
  *
  * @brief	application function that sets the external led color
  *
@@ -56,7 +59,7 @@ void app_rgb_led_set_color_blue(void)
  * @return 	NULL
  *
  ************************************************************************************/
-void app_set_ext_rgb_led_color(uint32_t color)
+void app_set_mm_ext_rgb_led_color(uint32_t color)
 {
 	Data_Structure_MainModule_TypeDef *app_data	= &main_module_data;
 
@@ -121,4 +124,52 @@ uint8_t app_get_ext_rgb_led_green(void)
 uint8_t app_get_ext_rgb_led_blue(void)
 {
 	return 0;
+}
+
+void app_set_gm_ext_rgb_led(uint8_t dev_addr)
+{
+	if (dev_addr < GAME_MODULE_1_DEV_ADDR || dev_addr > GAME_MODULE_11_DEV_ADDR)
+	{
+		return;	//todo add errorhandler
+	}
+
+	i2c_write(dev_addr, GM_EXTERNAL_RGB_LED_REG, MM_EXTERNAL_RGB_LED_REG, MM_EXTERNAL_RGB_LED_SIZE);
+}
+
+
+void app_set_gm_ext_rgb_led_play(void)
+{
+	Game_Data_TypeDef *pgame_data = &game_data;
+
+	for (uint8_t i = 0; i < MAX_GAME_MODULES; i++)
+	{
+		if (pgame_data->level.game_module_ID[i] != 0)
+		{
+			app_set_gm_ext_rgb_led(get_dev_addr_from_pos(i + 1));
+		}
+	}
+}
+
+
+
+void app_set_mm_ext_rgb_led_random_play(void)
+{
+    Game_Data_TypeDef *pgame_data = &game_data;
+
+    // Pick a random number from the valid external LED colors
+    uint32_t random_number = get_random_number(0, (uint32_t)(EXT_LED_COLOR_COUNT - 1));
+    uint32_t chosen_color = ext_led_colors[random_number];
+
+    // Store the selected color in game_data
+    pgame_data->external_led_color = chosen_color;
+
+    // Apply the color to the main module external RGB LED
+    app_set_mm_ext_rgb_led_color(chosen_color);
+}
+
+void app_mm_reset_ext_rgb_led(void)
+{
+	uint8_t *app_data = (uint8_t *)&main_module_data;
+
+	memset(&app_data[MM_EXTERNAL_RGB_LED_REG], MM_EXTERNAL_RGB_LED_DEFAULT, MM_EXTERNAL_RGB_LED_SIZE);
 }

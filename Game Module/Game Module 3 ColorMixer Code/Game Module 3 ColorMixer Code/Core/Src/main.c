@@ -27,6 +27,7 @@
 #include <led.h>
 #include <pwm.h>
 #include <button.h>
+#include <adc.h>
 #include <game_module.h>
 #include <general_settings.h>
 
@@ -103,11 +104,27 @@ void ADC_Configure_Channels(void)
     sConfig.SamplingTime = ADC_SAMPLETIME_239CYCLES_5;
 
     // Channel IN3
+    sConfig.Channel = ADC_CHANNEL_0;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // Channel IN4
+    sConfig.Channel = ADC_CHANNEL_1;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // Channel IN3
+    sConfig.Channel = ADC_CHANNEL_2;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // Channel IN3
     sConfig.Channel = ADC_CHANNEL_3;
     HAL_ADC_ConfigChannel(&hadc, &sConfig);
 
     // Channel IN4
     sConfig.Channel = ADC_CHANNEL_4;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // Channel IN7
+    sConfig.Channel = ADC_CHANNEL_6;
     HAL_ADC_ConfigChannel(&hadc, &sConfig);
 
     // Channel IN5
@@ -119,15 +136,37 @@ void ADC_Configure_Channels(void)
     HAL_ADC_ConfigChannel(&hadc, &sConfig);
 }
 
+uint16_t ADC_IN0_Value;
+uint16_t ADC_IN1_Value;
+uint16_t ADC_IN2_Value;
 uint16_t ADC_IN3_Value;
 uint16_t ADC_IN4_Value;
 uint16_t ADC_IN5_Value;
 uint16_t ADC_IN7_Value;
+uint16_t ADC_IN8_Value;
 
 HAL_StatusTypeDef ADC_Read_All(void)
 {
     if (HAL_ADC_Start(&hadc) != HAL_OK)
         return HAL_ERROR;
+
+    // IN3
+    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
+        goto error;
+
+    ADC_IN0_Value = HAL_ADC_GetValue(&hadc);
+
+    // IN3
+    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
+        goto error;
+
+    ADC_IN1_Value = HAL_ADC_GetValue(&hadc);
+
+    // IN3
+    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
+        goto error;
+
+    ADC_IN2_Value = HAL_ADC_GetValue(&hadc);
 
     // IN3
     if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
@@ -152,6 +191,12 @@ HAL_StatusTypeDef ADC_Read_All(void)
         goto error;
 
     ADC_IN7_Value = HAL_ADC_GetValue(&hadc);
+
+    // IN3
+    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
+        goto error;
+
+    ADC_IN8_Value = HAL_ADC_GetValue(&hadc);
 
     HAL_ADC_Stop(&hadc);
 
@@ -262,7 +307,7 @@ int main(void)
 		  uint32_t val3 = (uint8_t)(ADC_IN5_Value / 64);
 
 
-		  uint32_t val4 = val1 + val2 + val3;
+		  uint32_t val4 = val1 | val2 | val3;
 
 		  addr_led_set_color(0, val1, 100);
 		  addr_led_set_color(1, val2, 100);

@@ -18,6 +18,7 @@
 #define SS_TIM											TIM3
 
 #define	DISPLAY_SIZE									4				//amount of digits on the display
+#define DISPLAY_DEFAULT									0xff			//default value (no segment displayed)
 
 #define NUMBER_0										0xC0
 #define NUMBER_1										0xF9
@@ -119,5 +120,7 @@ void SS_set_display_enabled(void);
  *
  ************************************************************************************/
 void SS_set_display_disabled(void);
+
+void SS_reset_display_buffer(void);
 
 #endif /* INC_SS_DISPLAY_H_ */

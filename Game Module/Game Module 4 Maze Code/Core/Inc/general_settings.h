@@ -18,6 +18,10 @@
 #define MM_GET_U16(lsb_reg)  ((uint16_t)(((uint16_t)((uint8_t *)&main_module_data)[(lsb_reg) + 1] << 8) | \
                                           (uint16_t)((uint8_t *)&main_module_data)[(lsb_reg)]))
 
+//macro that stitches lsb and msb together
+#define GM_GET_U16(lsb_reg)  ((uint16_t)(((uint16_t)((uint8_t *)&game_module_data)[(lsb_reg) + 1] << 8) | \
+                                          (uint16_t)((uint8_t *)&game_module_data)[(lsb_reg)]))
+
 //macro that stores a 16bit value in its register
 #define MM_SET_U16(lsb_reg, val) do { \
     ((uint8_t *)&main_module_data)[(lsb_reg)]     = (uint8_t)((val) & 0xFF); \
@@ -163,71 +167,38 @@ typedef struct __attribute__((packed))
 	//BYTE 64 (0x40)
 	uint8_t DUMMY_ADDR_3;
 
-	//BYTE 65 (0x41)
-	uint8_t GAME_MOD_1_SUB;
+	//BYTE 65-66 (0x41 - 0x42)
+	uint8_t GAME_MOD_1_SUB[2];
 
-	//BYTE 66 (0x42)
-	uint8_t RESERVED_6;
+	//BYTE 67-68 (0x43 - 0x44)
+	uint8_t GAME_MOD_2_SUB[2];
 
-	//BYTE 67 (0x43)
-	uint8_t GAME_MOD_2_SUB;
+	//BYTE 69-70 (0x45 - 0x46)
+	uint8_t GAME_MOD_3_SUB[2];
 
-	//BYTE 68 (0x44)
-	uint8_t RESERVED_7;
+	//BYTE 71-72 (0x47 - 0x48)
+	uint8_t GAME_MOD_4_SUB[2];
 
-	//BYTE 69 (0x45)
-	uint8_t GAME_MOD_3_SUB;
+	//BYTE 73-74 (0x49 - 0x4A)
+	uint8_t GAME_MOD_5_SUB[2];
 
-	//BYTE 70 (0x46)
-	uint8_t RESERVED_8;
+	//BYTE 75-76 (0x4B - 0x4C)
+	uint8_t GAME_MOD_6_SUB[2];
 
-	//BYTE 71 (0x47)
-	uint8_t GAME_MOD_4_SUB;
+	//BYTE 77-78 (0x4D - 0x4E)
+	uint8_t GAME_MOD_7_SUB[2];
 
-	//BYTE 72 (0x48)
-	uint8_t RESERVED_9;
+	//BYTE 79-80 (0x4F - 0x50)
+	uint8_t GAME_MOD_8_SUB[2];
 
-	//BYTE 73 (0x49)
-	uint8_t GAME_MOD_5_SUB;
+	//BYTE 81-82 (0x51 - 0x52)
+	uint8_t GAME_MOD_9_SUB[2];
 
-	//BYTE 74 (0x4A)
-	uint8_t RESERVED_10;
+	//BYTE 83-84 (0x53 - 0x54)
+	uint8_t GAME_MOD_10_SUB[2];
 
-	//BYTE 75 (0x4B)
-	uint8_t GAME_MOD_6_SUB;
-
-	//BYTE 76 (0x4C)
-	uint8_t RESERVED_11;
-
-	//BYTE 77 (0x4D)
-	uint8_t GAME_MOD_7_SUB;
-
-	//BYTE 78 (0x4E)
-	uint8_t RESERVED_12;
-
-	//BYTE 79 (0x4F)
-	uint8_t GAME_MOD_8_SUB;
-
-	//BYTE 80 (0x50)
-	uint8_t RESERVED_13;
-
-	//BYTE 81 (0x51)
-	uint8_t GAME_MOD_9_SUB;
-
-	//BYTE 82 (0x52)
-	uint8_t RESERVED_14;
-
-	//BYTE 83 (0x53)
-	uint8_t GAME_MOD_10_SUB;
-
-	//BYTE 84 (0x54)
-	uint8_t RESERVED_15;
-
-	//BYTE 85 (0x55)
-	uint8_t GAME_MOD_11_SUB;
-
-	//BYTE 86 (0x56)
-	uint8_t RESERVED_16;
+	//BYTE 85-86 (0x55 - 0x56)
+	uint8_t GAME_MOD_11_SUB[2];
 
 	//BYTE 87 - 95 (0x57 - 0x5F)
 	uint8_t RESERVED_17[9];
@@ -526,49 +497,32 @@ typedef struct
 #define MM_DUMMY_ADDR_5_REG										UINT8_C(0x90)
 #define MM_DUMMY_ADDR_5_SIZE									UINT8_C(0x01)
 
+
 #define MM_GAME_MOD_11_DIFF_MSB_REG								UINT8_C(0x85)
 #define MM_GAME_MOD_11_DIFF_LSB_REG								UINT8_C(0x84)
-#define MM_GAME_MOD_11_DIFF_SIZE								UINT8_C(0x02)
-
 #define MM_GAME_MOD_10_DIFF_MSB_REG								UINT8_C(0x83)
 #define MM_GAME_MOD_10_DIFF_LSB_REG								UINT8_C(0x82)
-#define MM_GAME_MOD_10_DIFF_SIZE								UINT8_C(0x02)
-
 #define MM_GAME_MOD_9_DIFF_MSB_REG								UINT8_C(0x81)
 #define MM_GAME_MOD_9_DIFF_LSB_REG								UINT8_C(0x80)
-#define MM_GAME_MOD_9_DIFF_SIZE									UINT8_C(0x02)
-
 #define MM_GAME_MOD_8_DIFF_MSB_REG								UINT8_C(0x7F)
 #define MM_GAME_MOD_8_DIFF_LSB_REG								UINT8_C(0x7E)
-#define MM_GAME_MOD_8_DIFF_SIZE									UINT8_C(0x02)
-
 #define MM_GAME_MOD_7_DIFF_MSB_REG								UINT8_C(0x7D)
 #define MM_GAME_MOD_7_DIFF_LSB_REG								UINT8_C(0x7C)
-#define MM_GAME_MOD_7_DIFF_SIZE									UINT8_C(0x02)
-
 #define MM_GAME_MOD_6_DIFF_MSB_REG								UINT8_C(0x7B)
 #define MM_GAME_MOD_6_DIFF_LSB_REG								UINT8_C(0x7A)
-#define MM_GAME_MOD_6_DIFF_SIZE									UINT8_C(0x02)
-
 #define MM_GAME_MOD_5_DIFF_MSB_REG								UINT8_C(0x79)
 #define MM_GAME_MOD_5_DIFF_LSB_REG								UINT8_C(0x78)
-#define MM_GAME_MOD_5_DIFF_SIZE									UINT8_C(0x02)
-
 #define MM_GAME_MOD_4_DIFF_MSB_REG								UINT8_C(0x77)
 #define MM_GAME_MOD_4_DIFF_LSB_REG								UINT8_C(0x76)
-#define MM_GAME_MOD_4_DIFF_SIZE									UINT8_C(0x02)
-
 #define MM_GAME_MOD_3_DIFF_MSB_REG								UINT8_C(0x75)
 #define MM_GAME_MOD_3_DIFF_LSB_REG								UINT8_C(0x74)
-#define MM_GAME_MOD_3_DIFF_SIZE									UINT8_C(0x02)
-
 #define MM_GAME_MOD_2_DIFF_MSB_REG								UINT8_C(0x73)
 #define MM_GAME_MOD_2_DIFF_LSB_REG								UINT8_C(0x72)
-#define MM_GAME_MOD_2_DIFF_SIZE									UINT8_C(0x02)
-
 #define MM_GAME_MOD_1_DIFF_MSB_REG								UINT8_C(0x71)
 #define MM_GAME_MOD_1_DIFF_LSB_REG								UINT8_C(0x70)
-#define MM_GAME_MOD_1_DIFF_SIZE									UINT8_C(0x02)
+
+#define MM_GAME_MOD_DIFF_SIZE									UINT8_C(0x02)
+#define MM_GAME_MOD_DIFF_DEFAULT								UINT8_C(0x00)
 
 
 
@@ -587,6 +541,7 @@ typedef struct
 #define MM_MODULE_STATUS_SIZE									UINT8_C(0x01)
 #define MM_MODULE_STATUS_STATUS_MASK							UINT8_C(0x0F)
 #define MM_MODULE_STATUS_STRIKE_MASK							UINT8_C(0xF0)
+#define MM_MODULE_STATUS_DEFAULT								UINT8_C(0x00)
 
 #define MM_MODULE_STATUS_STATUS_IDLE							UINT8_C(0x00)
 #define MM_MODULE_STATUS_STATUS_STANDBY							UINT8_C(0x01)
@@ -600,38 +555,21 @@ typedef struct
 #define MM_DUMMY_ADDR_4_REG										UINT8_C(0x60)
 #define MM_DUMMY_ADDR_4_SIZE									UINT8_C(0x01)
 
+
 #define MM_GAME_MOD_11_SUB_REG									UINT8_C(0x55)
-#define MM_GAME_MOD_11_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_10_SUB_REG									UINT8_C(0x53)
-#define MM_GAME_MOD_10_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_9_SUB_REG									UINT8_C(0x51)
-#define MM_GAME_MOD_9_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_8_SUB_REG									UINT8_C(0x4F)
-#define MM_GAME_MOD_8_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_7_SUB_REG									UINT8_C(0x4D)
-#define MM_GAME_MOD_7_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_6_SUB_REG									UINT8_C(0x4B)
-#define MM_GAME_MOD_6_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_5_SUB_REG									UINT8_C(0x49)
-#define MM_GAME_MOD_5_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_4_SUB_REG									UINT8_C(0x47)
-#define MM_GAME_MOD_4_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_3_SUB_REG									UINT8_C(0x45)
-#define MM_GAME_MOD_3_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_2_SUB_REG									UINT8_C(0x43)
-#define MM_GAME_MOD_2_SUB_SIZE									UINT8_C(0x01)
-
 #define MM_GAME_MOD_1_SUB_REG									UINT8_C(0x41)
-#define MM_GAME_MOD_1_SUB_SIZE									UINT8_C(0x01)
+
+#define MM_GAME_MOD_SUB_SIZE									UINT8_C(0x02)
+#define MM_GAME_MOD_SUB_DEFAULT									UINT8_C(0x00)
 
 // DUMMY_ADDR_3 default value (0x33)
 #define MM_DUMMY_ADDR_3_REG										UINT8_C(0x40)
@@ -641,11 +579,13 @@ typedef struct
 // Max strikes
 #define MM_MAX_STRIKES_REG										UINT8_C(0x3A)
 #define MM_MAX_STRIKES_SIZE										UINT8_C(0x01)
+#define MM_MAX_STRIKES_DEFAULT									UINT8_C(0x00)
 
 
 // External RGB LED register
 #define MM_EXTERNAL_RGB_LED_REG									UINT8_C(0x36)
 #define MM_EXTERNAL_RGB_LED_SIZE								UINT8_C(0x04)
+#define MM_EXTERNAL_RGB_LED_DEFAULT								UINT8_C(0x00)
 // External RGB LED difficulty register
 #define MM_EXTERNAL_RGB_LED_DIFF_REG							UINT8_C(0x39)
 #define MM_EXTERNAL_RGB_LED_DIFF_SIZE							UINT8_C(0x01)
@@ -661,8 +601,9 @@ typedef struct
 
 
 // Seven segment display time register (defualt 0x00)
-#define MM_SS_TIME_REG											UINT8_C(0x33)
-#define MM_SS_TIME_SIZE											UINT8_C(0x03)
+#define MM_SS_TIME_REG											UINT8_C(0x32)
+#define MM_SS_TIME_SIZE											UINT8_C(0x04)
+#define MM_SS_TIME_DEFAULT										UINT8_C(0x00)
 
 #define MM_SS_TIME_M_REG										UINT8_C(0x35)
 #define MM_SS_TIME_M_SIZE										UINT8_C(0x01)
@@ -679,12 +620,10 @@ typedef struct
 #define MM_SS_TIME_MS_LSB_SIZE									UINT8_C(0x01)
 //timer active register
 #define MM_SS_TIME_ACT_REG										UINT8_C(0x32)
-#define MM_SS_TIME_ACT_SIZE										UINT8_C(0x01)
 #define MM_SS_TIME_ACT_MASK										UINT8_C(0x01)
 #define MM_SS_TIME_ACTIVE										UINT8_C(0x01)
 //timer display register
 #define MM_SS_TIME_DISPLAY_REG									UINT8_C(0x32)
-#define MM_SS_TIME_DISPLAY_SIZE									UINT8_C(0x01)
 #define MM_SS_TIME_DISPLAY_MASK									UINT8_C(0x02)
 #define MM_SS_TIME_DISPLAY_ACTIVE								UINT8_C(0x02)
 
@@ -774,6 +713,7 @@ typedef struct
 // START TIME register
 #define MM_START_TIME_REG										UINT8_C(0x07)
 #define MM_START_TIME_SIZE										UINT8_C(0x02)
+#define MM_START_TIME_DEFAULT									UINT8_C(0x00)
 
 #define MM_START_TIME_M_REG										UINT8_C(0x08)
 #define MM_START_TIME_M_SIZE									UINT8_C(0x01)
@@ -784,6 +724,7 @@ typedef struct
 
 //LEVEL
 #define MM_LEVEL_REG											UINT8_C(0x05)
+#define MM_LEVEL_DEFAULT										UINT8_C(0x00)
 #define MM_LEVEL_MSB_REG										UINT8_C(0x06)
 #define MM_LEVEL_LSB_REG										UINT8_C(0x05)
 #define MM_LEVEL_SIZE											UINT8_C(0x02)
@@ -847,11 +788,13 @@ typedef struct
 // Max strikes
 #define GM_MAX_STRIKES_REG										UINT8_C(0x24)
 #define GM_MAX_STRIKES_SIZE										UINT8_C(0x01)
+#define GM_MAX_STRIKES_DEFAULT									UINT8_C(0x00)
 
 
 // External RGB LED register
 #define GM_EXTERNAL_RGB_LED_REG									UINT8_C(0x20)
 #define GM_EXTERNAL_RGB_LED_SIZE								UINT8_C(0x03)
+#define GM_EXTERNAL_RGB_LED_DEFAULT								UINT8_C(0x00)
 // External RGB LED difficulty register
 #define GM_EXTERNAL_RGB_LED_DIFF_REG							UINT8_C(0x23)
 #define GM_EXTERNAL_RGB_LED_DIFF_SIZE							UINT8_C(0x01)
@@ -867,8 +810,9 @@ typedef struct
 
 
 
-#define GM_SS_TIME_REG											UINT8_C(0x1D)
-#define GM_SS_TIME_SIZE											UINT8_C(0x03)
+#define GM_SS_TIME_REG											UINT8_C(0x1C)
+#define GM_SS_TIME_SIZE											UINT8_C(0x04)
+#define GM_SS_TIME_DEFAULT										UINT8_C(0x00)
 
 #define GM_SS_TIME_M_REG										UINT8_C(0x1F)
 #define GM_SS_TIME_M_SIZE										UINT8_C(0x01)
@@ -885,13 +829,11 @@ typedef struct
 #define GM_SS_TIME_MS_LSB_REG									UINT8_C(0x1D)
 #define GM_SS_TIME_MS_LSB_SIZE									UINT8_C(0x01)
 
-
 //timer active register
 #define GM_SS_TIME_ACT_REG										UINT8_C(0x1C)
 #define GM_SS_TIME_ACT_SIZE										UINT8_C(0x01)
 #define GM_SS_TIME_ACT_MASK										UINT8_C(0x01)
 #define GM_SS_TIME_ACTIVE										UINT8_C(0x01)
-
 
 //timer display register
 #define GM_SS_TIME_DISPLAY_REG									UINT8_C(0x1C)
@@ -903,6 +845,7 @@ typedef struct
 // START TIME register
 #define GM_START_TIME_REG										UINT8_C(0x1A)
 #define GM_START_TIME_SIZE										UINT8_C(0x02)
+#define GM_START_TIME_DEFAULT									UINT8_C(0x00)
 
 #define GM_START_TIME_M_REG										UINT8_C(0x1B)
 #define GM_START_TIME_M_SIZE									UINT8_C(0x01)
@@ -917,6 +860,7 @@ typedef struct
 #define GM_LEVEL_MSB_REG										UINT8_C(0x19)
 #define GM_LEVEL_LSB_REG										UINT8_C(0x18)
 #define GM_LEVEL_SIZE											UINT8_C(0x02)
+#define GM_LEVEL_DEFAULT										UINT8_C(0x00)
 
 
 //DIFFICULTY
@@ -924,11 +868,13 @@ typedef struct
 #define GM_GAME_MOD_DIFF_MSB_REG								UINT8_C(0x17)
 #define GM_GAME_MOD_DIFF_LSB_REG								UINT8_C(0x16)
 #define GM_GAME_MOD_DIFF_SIZE									UINT8_C(0x02)
+#define GM_GAME_MOD_DIFF_DEFAULT								UINT8_C(0x00)
 
 
 //SUBSCRIBTIONS
 #define GM_GAME_MOD_SUB_REG										UINT8_C(0x15)
 #define GM_GAME_MOD_SUB_SIZE									UINT8_C(0x01)
+#define GM_GAME_MOD_SUB_DEFAULT									UINT8_C(0x00)
 #define GM_GAME_MOD_SUB_SS_TIME_MASK							UINT8_C(0x01)
 
 

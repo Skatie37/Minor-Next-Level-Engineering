@@ -11,6 +11,9 @@
 #include <app_maze_module.h>
 #include <general_settings.h>
 
+//for testing
+#include <led.h>
+extern RGB_HandleTypeDef hrgb1;
 
 //todo update to app_button?
 #include <button.h>
@@ -134,10 +137,10 @@ static Maze_state_TypeDef maze_state;
  *****************************************/
 void app_maze_init(uint8_t maze_level);
 
-e_maze_game_state_t maze_move_up(void);
-e_maze_game_state_t maze_move_down(void);
-e_maze_game_state_t maze_move_right(void);
-e_maze_game_state_t maze_move_left(void);
+e_maze_state_t maze_move_up(void);
+e_maze_state_t maze_move_down(void);
+e_maze_state_t maze_move_right(void);
+e_maze_state_t maze_move_left(void);
 
 void maze_reset_level(void);
 void maze_display_clear(void);
@@ -152,6 +155,8 @@ void app_maze_init(uint8_t maze_level)
 	Maze_state_TypeDef *pmaze = &maze_state;
 
 	pmaze->maze_level = maze_level;
+
+	pmaze->maze_state = APP_MAZE_GAMESTATE_POWERUP;
 
 	pmaze->start_x = start[maze_level][X];
 	pmaze->start_y = start[maze_level][Y];
@@ -178,62 +183,65 @@ GAME_State_t app_gameloop(void)
 	BTN_State_t btn3_state = button_get_state(&hbtn3);
 	BTN_State_t btn4_state = button_get_state(&hbtn4);
 
-	static e_maze_game_state_t maze_state = MAZE_GAME_POWERUP;
+	Maze_state_TypeDef *pmaze = &maze_state;
 
 
-	switch(maze_state)
+	switch(pmaze->maze_state)
 	{
-	case MAZE_GAME_POWERUP:
+	case APP_MAZE_GAMESTATE_POWERUP:
 
 		rng_seed();
-		maze_state = MAZE_GAME_INIT;
+		pmaze->maze_state = APP_MAZE_GAMESTATE_INIT;
 
 		break;
 
-	case MAZE_GAME_INIT:
+	case APP_MAZE_GAMESTATE_INIT:
 
 		uint8_t level =  get_random_number(0,MAX_MAZE_COUNT-1);
 
 		app_maze_init(level);
 
-		maze_state = MAZE_GAME_PLAYING;
+		pmaze->maze_state = APP_MAZE_GAMESTATE_GAMELOOP;
 		break;
 
-	case MAZE_GAME_PLAYING:
+	case APP_MAZE_GAMESTATE_GAMELOOP:
 
 		if(btn1_state == BTN_SHORT_PRESS)
 		{
-			maze_state = maze_move_left();
+			pmaze->maze_state = maze_move_left();
 			maze_display_player();
 		}
 		if(btn2_state == BTN_SHORT_PRESS)
 		{
-			maze_state = maze_move_down();
+			pmaze->maze_state = maze_move_down();
 			maze_display_player();
 		}
 		if(btn3_state == BTN_SHORT_PRESS)
 		{
-			maze_state = maze_move_right();
+			pmaze->maze_state = maze_move_right();
 			maze_display_player();
 		}
 		if(btn4_state == BTN_SHORT_PRESS)
 		{
-			maze_state = maze_move_up();
+			pmaze->maze_state = maze_move_up();
 			maze_display_player();
 		}
 
 		break;
 
-	case MAZE_GAME_STRIKE:
+	case APP_MAZE_GAMESTATE_STRIKE:
 
 		maze_reset_level();
-		maze_state = MAZE_GAME_PLAYING;
+		pmaze->maze_state = APP_MAZE_GAMESTATE_GAMELOOP;
 
 		return GAME_LOOP_STRIKE;
 
 		break;
 
-	case MAZE_GAME_COMPLETED:
+	case APP_MAZE_GAMESTATE_COMPLETED:
+
+		//reset state back to powerup
+		pmaze->maze_state =  APP_MAZE_GAMESTATE_POWERUP;
 
 		return GAME_LOOP_COMPLETED;
 		break;
@@ -246,13 +254,13 @@ GAME_State_t app_gameloop(void)
 	return GAME_LOOP;
 }
 
-e_maze_game_state_t app_maze_step(int8_t dx, int8_t dy)
+e_maze_state_t app_maze_step(int8_t dx, int8_t dy)
 {
 	Maze_state_TypeDef *pmaze = &maze_state;
 
     if (pmaze == NULL || pmaze->is_finished)
     {
-        return MAZE_GAME_COMPLETED;
+        return APP_MAZE_GAMESTATE_COMPLETED;
     }
 
     int8_t wall_check_x = (int8_t)pmaze->player_x + dx;
@@ -262,12 +270,12 @@ e_maze_game_state_t app_maze_step(int8_t dx, int8_t dy)
 
     if (next_x < 0 || next_x >= MAZE_SIZE_X || next_y < 0 || next_y >= MAZE_SIZE_Y)
     {
-        return MAZE_GAME_STRIKE; // Hit outer border -> Strike!
+        return APP_MAZE_GAMESTATE_STRIKE; // Hit outer border -> Strike!
     }
 
     if (mazes[pmaze->maze_level][wall_check_y][wall_check_x] != 0)
     {
-        return MAZE_GAME_STRIKE; // Hit an internal wall -> Strike!
+        return APP_MAZE_GAMESTATE_STRIKE; // Hit an internal wall -> Strike!
     }
 
     // store previous player position
@@ -282,28 +290,28 @@ e_maze_game_state_t app_maze_step(int8_t dx, int8_t dy)
         pmaze->player_y == pmaze->finish_y)
     {
         pmaze->is_finished = 1;
-        return MAZE_GAME_COMPLETED; // Solved!
+        return APP_MAZE_GAMESTATE_COMPLETED; // Solved!
     }
 
-    return MAZE_GAME_PLAYING;
+    return APP_MAZE_GAMESTATE_GAMELOOP;
 }
 
-e_maze_game_state_t maze_move_up(void)
+e_maze_state_t maze_move_up(void)
 {
 	return app_maze_step(0, -1);
 }
 
-e_maze_game_state_t maze_move_down(void)
+e_maze_state_t maze_move_down(void)
 {
 	return app_maze_step(0, 1);
 }
 
-e_maze_game_state_t maze_move_right(void)
+e_maze_state_t maze_move_right(void)
 {
 	return app_maze_step(1, 0);;
 }
 
-e_maze_game_state_t maze_move_left(void)
+e_maze_state_t maze_move_left(void)
 {
 	return app_maze_step(-1, 0);;
 }
@@ -388,4 +396,14 @@ void maze_display_player(void)
     }
 
     // Call your strip update/show function here if addr_led_set_color() only writes to a buffer
+}
+
+void app_gameloop_reset(void)
+{
+	maze_display_clear();
+	//reset maze struct
+	memset(&maze_state, 0, sizeof(maze_state));
+
+	//TODO make app_led function
+	led_rgb_set_color(&hrgb1, LED_BLACK, 100);
 }

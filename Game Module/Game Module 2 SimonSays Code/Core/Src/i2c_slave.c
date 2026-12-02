@@ -38,8 +38,9 @@ void i2c_init(void)
 {
 	HAL_I2C_DeInit(&hi2c1);
 
-	//TODO a scan needs to be added. The game modules needs to discover its dev address by reading a resistor
-	hi2c1.Init.OwnAddress1 = (MODULE_DEV_ADDR << 1);
+	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
+
+	hi2c1.Init.OwnAddress1 = (app_data->DEV_ADDR << 1);
 
 	HAL_I2C_Init(&hi2c1);
 
@@ -55,12 +56,14 @@ ErrorStatus i2c_read_IT(uint8_t ReadFromAddr, uint8_t WriteToAddr, uint16_t RxSi
 
 	RxTxBusyFlag = true;
 
+	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
+
 	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[RxTxQueCounter];
 
 	step = SLAVE_FIRST_TRIG;
 
 	//target device address
-	pRxTxBuffer[HF_DEV_ADDR_REG]						= MODULE_DEV_ADDR;
+	pRxTxBuffer[HF_DEV_ADDR_REG]						= app_data->DEV_ADDR;
 
 	//set READ bit and DATA READY bit
 	pRxTxBuffer[RW_INFO_REG] 							= RW_SET_READ | DRDY_RDY;
@@ -95,12 +98,15 @@ ErrorStatus i2c_write_IT(uint8_t WriteToAddr, uint8_t ReadFromAddr, uint16_t TxS
 	uint8_t *pRxTxBuffer = (uint8_t*)&RxTxBufferHeader[RxTxQueCounter];
 	uint8_t *pBuffer = (uint8_t*)&RxTxBuffer[RxTxQueCounter];
 
+	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
+
+	//todo clean this up
 	uint8_t* pData = (uint8_t*)&game_module_data + ReadFromAddr;
 
 
 	step = SLAVE_FIRST_TRIG;
 
-	pRxTxBuffer[HF_DEV_ADDR_REG]					= MODULE_DEV_ADDR;
+	pRxTxBuffer[HF_DEV_ADDR_REG]					= app_data->DEV_ADDR;
 	//set WRITE bit and DATA READY bit
 	pRxTxBuffer[RW_INFO_REG] 						= RW_SET_WRITE | DRDY_RDY;
 

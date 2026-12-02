@@ -170,6 +170,7 @@ int main(void)
   {
 	  timer_do();
 	  addr_led_do();
+	  led_rgb_do(&hrgb1);
 	  button_do();
 	  gm_process_comm_do();
 

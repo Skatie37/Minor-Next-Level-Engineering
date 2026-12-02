@@ -39,7 +39,7 @@ Game_Data_TypeDef game_data = {0};
 uint8_t get_module_position(void);
 uint8_t get_dev_addr_from_pos(uint8_t position);
 uint8_t get_pos_from_dev_addr(uint8_t dev_addr);
-
+void app_gm_reset_play(void);
 
 
 void gm_process_comm_do(void)
@@ -141,9 +141,6 @@ void gm_handle_i2c_queue_do(void)
 
 void app_gm_init(void)
 {
-	//init i2c communication
-	i2c_init();
-
 	Data_Structure_GameModule_TypeDef *app_data = &game_module_data;
 	Game_Data_TypeDef *pgame_data = &game_data;
 
@@ -160,6 +157,9 @@ void app_gm_init(void)
 	app_data->DUMMY_ADDR_3 				= 0x33;	//51
 	app_data->DUMMY_ADDR_4 				= 0x44; //68
 	app_data->DUMMY_ADDR_5 				= 0x55;	//85
+
+	//init i2c communication
+	i2c_init();
 }
 
 uint8_t app_adc_get_dev_addr(void)
@@ -230,7 +230,6 @@ void app_gameloop_do(void)
 	    	break;
 
 	    case GAME_INIT:
-	    	app_reset_gm_strike();
 	    	pgame_data->game_state = GAME_LOOP;
 
 
@@ -262,7 +261,7 @@ void app_gameloop_do(void)
 			(app_get_active_module_status() == GAME_STATUS_FAILED))
 	    	{
 	    		pgame_data->game_state = GAME_SCORESCREEN;
-	    		led_rgb_set_color(&hrgb1, LED_VIOLET, 40);
+	    		led_rgb_set(&hrgb1, LED_MODE_IDLE, LED_VIOLET, 40, 0, 0, 0, 0);
 	    	}
 	    	else if(pgame_data->game_state == GAME_LOOP_COMPLETED)
 			{
@@ -285,25 +284,10 @@ void app_gameloop_do(void)
 	    	//update module status (this includes strikes)
 	    	app_set_mm_module_status();
 
-	    	static uint8_t strikes = 0;
-
-	    	strikes = app_get_gm_strike();
-
+	    	led_rgb_set(&hrgb1, LED_MODE_BLINK, LED_RED, 20, 250, 3, 1, 1);
 
 	    	pgame_data->game_state = GAME_LOOP;
-	    	//todo change 3 to amount of strikes in the level
-//	    	if(strikes >= app_get_gm_max_strikes())
-//	    	{
-//	    		led_rgb_set_color(&hrgb1, LED_VIOLET, 40);
-//	    		pgame_data->game_state = GAME_SCORESCREEN;
-//	    	}
-//	    	else
-//	    	{
-//	    		//if strikes are not at max strikes, continue to game loop
-//	    		pgame_data->game_state = GAME_LOOP;
-//	    	}
-	    	//if strikes equal max strikes end game
-	    	//pgame_data->game_state = GAME_SCORESCREEN;
+
 	    	break;
 
 	    case GAME_LOOP_COMPLETED:
@@ -323,6 +307,16 @@ void app_gameloop_do(void)
 	    	break;
 
 	    case GAME_SCORESCREEN:
+
+            if(app_get_active_module_status() == GAME_STATUS_IDLE)
+            {
+				//TODO RESET MODULE BACK TO IDLE
+				//TODO STORE DATA USED IN THIS GAME INTO A STRUCTm MAYBE ALSO IN REGISTER
+				app_gm_reset_play();
+				app_gameloop_reset();
+				pgame_data->game_state = GAME_IDLE;
+            }
+
 	    	break;
 
 	    default:
@@ -511,6 +505,58 @@ uint8_t app_get_gm_timer_status(void)
 
 }
 
+void app_reset_gm_start_time(void)
+{
+	uint8_t *app_data = (uint8_t *)&game_module_data;
+
+	//reset start time register
+	memset(&app_data[GM_START_TIME_REG], GM_START_TIME_DEFAULT, GM_START_TIME_SIZE);
+}
+
+void app_reset_gm_timer(void)
+{
+	uint8_t *app_data = (uint8_t *)&game_module_data;
+
+	//reset timer register
+	memset(&app_data[GM_SS_TIME_REG], GM_SS_TIME_DEFAULT, GM_SS_TIME_SIZE);
+}
+
+void app_get_gm_timer_digits(uint8_t digits[4])
+{
+	uint8_t *app_data = (uint8_t *)&game_module_data;
+
+	uint8_t minutes = app_data[GM_SS_TIME_M_REG];
+	uint8_t seconds = app_data[GM_SS_TIME_S_REG] >> 2;
+	uint16_t milliseconds = GM_GET_U16(GM_SS_TIME_MS_LSB_REG);
+
+	// Convert milliseconds (0..999) to two centisecond digits (00..99)
+	uint8_t ms_two_digits = (uint8_t)((milliseconds / 10) % 100);
+
+	if (minutes >= 1)
+	{
+		// MM:SS (at least 1 minute left)
+		digits[0] = (minutes / 10) % 10;
+		digits[1] = minutes % 10;
+		digits[2] = (seconds / 10) % 10;
+		digits[3] = seconds % 10;
+	}
+	else if (seconds >= 1)
+	{
+		// SS:msms (less than 1 minute, at least 1 second left)
+		digits[0] = (seconds / 10) % 10;
+		digits[1] = seconds % 10;
+		digits[2] = (ms_two_digits / 10) % 10;
+		digits[3] = ms_two_digits % 10;
+	}
+	else
+	{
+		// 00:msms (less than 1 second left)
+		digits[0] = 0;
+		digits[1] = 0;
+		digits[2] = (ms_two_digits / 10) % 10;
+		digits[3] = ms_two_digits % 10;
+	}
+}
 
 //get module position, eg, position 1 returns a 1, position 2 returns a 2 ect..
 uint8_t get_module_position(void)
@@ -645,6 +691,12 @@ uint32_t app_gm_get_ext_rgb_led_color(void)
 	return color;
 }
 
+void app_gm_reset_ext_rgb_led(void)
+{
+	uint8_t *app_data = (uint8_t *)&game_module_data;
+
+	memset(&app_data[GM_EXTERNAL_RGB_LED_REG], GM_EXTERNAL_RGB_LED_DEFAULT, GM_EXTERNAL_RGB_LED_SIZE);
+}
 
 //function that reads the strike register from the mm and saves them in gm register
 //used after a crash or accidental restart
@@ -677,7 +729,7 @@ void app_set_mm_module_status(void)
 	//determain register based on physical module position
 	uint8_t write_addr = MM_MODULE_1_STATUS_REG + ((pos - 1) * MM_MODULE_STATUS_SIZE);
 
-	i2c_write_IT(write_addr, GM_GAME_STATUS_REG, GM_GAME_STATUS_REG);
+	i2c_write_IT(write_addr, GM_GAME_STATUS_REG, GM_GAME_STATUS_SIZE);
 }
 
 
@@ -692,8 +744,19 @@ uint8_t app_get_gm_strike(void)
 	return strikes;
 }
 
+//gets total strikes from the register
+uint8_t app_get_gm_total_strikes(void)
+{
+	uint8_t *app_data = (uint8_t *)&game_module_data;
+
+	//extract strikes from the registers
+	uint8_t strikes = (app_data[GM_GAME_STATUS_REG] & GM_GAME_STATUS_STRIKE_MASK) >> 4;
+
+	return strikes;
+}
+
 //reset current strike counter in register
-void app_reset_gm_strike(void)
+void app_gm_reset_strikes(void)
 {
 
 	uint8_t *app_data = (uint8_t *)&game_module_data;
@@ -701,6 +764,13 @@ void app_reset_gm_strike(void)
 	//reset current strike counter.
 	app_data[GM_MODULE_STATUS_REG] &= GM_MODULE_STATUS_STATUS_MASK;
 
+}
+
+void app_gm_reset_max_strikes(void)
+{
+        uint8_t *app_data = (uint8_t *)&game_module_data;
+        //reset max strikes register.
+        memset(&app_data[GM_MAX_STRIKES_REG], GM_MAX_STRIKES_DEFAULT, GM_MAX_STRIKES_SIZE);
 }
 
 //set module complete status in module status register
@@ -719,6 +789,39 @@ uint8_t app_get_gm_max_strikes(void)
 	uint8_t *app_data = (uint8_t *)&game_module_data;
 
 	return app_data[GM_MAX_STRIKES_REG];
+}
+
+void app_reset_gm_level(void)
+{
+        uint8_t *app_data = (uint8_t *)&game_module_data;
+        //reset level register
+        memset(&app_data[GM_LEVEL_REG], GM_LEVEL_DEFAULT, GM_LEVEL_SIZE);
+}
+
+void app_reset_gm_difficulty(void)
+{
+        uint8_t *app_data = (uint8_t *)&game_module_data;
+        //reset difficulty register
+        memset(&app_data[GM_GAME_MOD_DIFF_REG], GM_GAME_MOD_DIFF_DEFAULT, GM_GAME_MOD_DIFF_SIZE);
+}
+void app_reset_gm_subscription(void)
+{
+        uint8_t *app_data = (uint8_t *)&game_module_data;
+        //reset subscription register
+        memset(&app_data[GM_GAME_MOD_SUB_REG], GM_GAME_MOD_SUB_DEFAULT, GM_GAME_MOD_SUB_SIZE);
+}
+//function that resets all registers to default values ready for the next game.
+void app_gm_reset_play(void)
+{
+        app_gm_reset_ext_rgb_led();
+        app_gm_reset_strikes();
+        app_gm_reset_max_strikes();
+        app_reset_gm_start_time();
+        app_reset_gm_timer();
+        app_reset_gm_level();
+        app_reset_gm_difficulty();
+        app_reset_gm_subscription();
+        memset(&game_data, 0, sizeof(game_data));
 }
 
 // Call this once to generate a rng seed

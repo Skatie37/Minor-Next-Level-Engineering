@@ -15,11 +15,23 @@
 #include <addr_led.h>
 
 
+typedef enum
+{
+	APP_MAZE_GAMESTATE_POWERUP						= 0,
+	APP_MAZE_GAMESTATE_INIT,
+	APP_MAZE_GAMESTATE_GAMELOOP,
+	APP_MAZE_GAMESTATE_STRIKE,
+	APP_MAZE_GAMESTATE_COMPLETED,
+}e_maze_state_t;
+
 typedef struct
 {
 
 	// what maze is chosen from the predetermaned mazes.
 	uint8_t maze_level;
+
+	//switch case state
+	e_maze_state_t maze_state;
 
 	// previous player position
 	uint8_t player_x_prev;
@@ -42,15 +54,6 @@ typedef struct
 
 }Maze_state_TypeDef;
 
-typedef enum
-{
-	MAZE_GAME_COMPLETED							= 0,
-	MAZE_GAME_POWERUP,
-	MAZE_GAME_INIT,
-	MAZE_GAME_PLAYING,
-	MAZE_GAME_STRIKE,
-}e_maze_game_state_t;
-
 
 /*****************************************
  * MAZE GAME SETTINGS
@@ -71,6 +74,6 @@ typedef enum
 
 
 GAME_State_t app_gameloop(void);
-
+void app_gameloop_reset(void);
 
 #endif /* INC_APP_MAZE_MODULE_H_ */

@@ -6,15 +6,16 @@
  */
 
 
+#include "string.h"
 #include <SS_display.h>
 
 extern SPI_HandleTypeDef hspi1;
 
 volatile uint8_t current_digit 						= 0;
 volatile uint8_t display_status 					= DISPLAY_DISABLED;
-volatile uint8_t display_buffer[2][DISPLAY_SIZE]	=	{{0xFF, 0xFF, 0xFF, 0xFF},
+uint8_t display_buffer[2][DISPLAY_SIZE]				=	{{0xFF, 0xFF, 0xFF, 0xFF},
 														 {0xFF, 0xFF, 0xFF, 0xFF}};
-volatile bool display_dots[DISPLAY_SIZE]			= {NULL};
+bool display_dots[DISPLAY_SIZE]						= {NULL};
 
 
 uint8_t NUMBER_MAP[11] =
@@ -122,6 +123,12 @@ void SS_set_display_enabled(void)
 void SS_set_display_disabled(void)
 {
 	display_status 	= DISPLAY_DISABLED;
+}
+
+void SS_reset_display_buffer(void)
+{
+	memset(&display_buffer, DISPLAY_DEFAULT, sizeof(display_buffer));
+	memset(&display_dots, 0, sizeof(display_dots));
 }
 
 

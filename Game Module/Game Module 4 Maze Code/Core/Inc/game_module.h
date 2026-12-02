@@ -82,7 +82,7 @@ typedef struct
 /*****************************************
  * GAME MODULE DEFINES
  ****************************************/
-#define MODULE_DEV_ADDR						GAME_MODULE_5_DEV_ADDR	//TODO temp dev addr,this should be read from the resistor on the connector plate
+//#define MODULE_DEV_ADDR						GAME_MODULE_5_DEV_ADDR	//TODO temp dev addr,this should be read from the resistor on the connector plate
 
 #define SS_TIME_UNSUBSCIBED					0x00
 #define SS_TIME_SUBSCIBED					0x01
@@ -167,19 +167,29 @@ void app_get_gm_timer(uint8_t *minutes, uint8_t *seconds, uint16_t *milliseconds
  ************************************************************************************/
 uint8_t app_get_gm_timer_status(void);
 
+void app_reset_gm_start_time(void);
+void app_reset_gm_timer(void);
+void app_get_gm_timer_digits(uint8_t digits[4]);
 
 uint8_t app_get_active_module_status(void);
 void app_gm_read_ext_rgb_led_color(void);
 uint32_t app_gm_get_ext_rgb_led_color(void);
+void app_gm_reset_ext_rgb_led(void);
 
 
 void app_gm_strike_add(void);
 void app_set_mm_module_status(void);
 uint8_t app_get_gm_strike(void);
-void app_reset_gm_strike(void);
+uint8_t app_get_gm_total_strikes(void);
+void app_gm_reset_strikes(void);
+void app_gm_reset_max_strikes(void);
 void app_set_gm_module_status_complete(void);
 
 uint8_t app_get_gm_max_strikes(void);
+
+void app_reset_gm_level(void);
+void app_reset_gm_difficulty(void);
+void app_reset_gm_subscription(void);
 
 void rng_seed(void);
 uint32_t get_random_number(uint32_t min, uint32_t max);

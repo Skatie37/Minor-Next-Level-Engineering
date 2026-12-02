@@ -26,6 +26,7 @@
 #include <led.h>
 #include <pwm.h>
 #include <button.h>
+#include <adc.h>
 #include <general_settings.h>
 #include <game_module.h>
 
@@ -133,14 +134,16 @@ int main(void)
   pwm_init(&htim3);
   timer_init();
 
+  adc_configure_channels();
+
   app_gm_init();
 
   led_rgb_init(&hrgb1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
 
-  led_init(&hled1, &htim1, TIM_CHANNEL_1);
-  led_init(&hled2, &htim1, TIM_CHANNEL_2);
-  led_init(&hled3, &htim1, TIM_CHANNEL_3);
-  led_init(&hled4, &htim1, TIM_CHANNEL_4);
+  led_init(&hled1, &htim1, TIM_CHANNEL_3);
+  led_init(&hled2, &htim1, TIM_CHANNEL_4);
+  led_init(&hled3, &htim1, TIM_CHANNEL_1);
+  led_init(&hled4, &htim1, TIM_CHANNEL_2);
 
 //  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
 
@@ -157,6 +160,12 @@ int main(void)
   uint8_t btn3_test = 0;
   uint8_t btn4_test = 0;
 
+
+//  led_set(&hled1, LED_MODE_IDLE, 60, 10000, 0, 0, 0);
+//  led_set(&hled2, LED_MODE_IDLE, 100, 10000, 0, 0, 0);
+//  led_set(&hled3, LED_MODE_IDLE, 100, 10000, 0, 0, 0);
+//  led_set(&hled4, LED_MODE_IDLE, 100, 10000, 0, 0, 0);
+
 //  HAL_Delay(1000);
 
   /* USER CODE END 2 */
@@ -167,56 +176,63 @@ int main(void)
   {
 	  timer_do();
 	  button_do();
+	  led_do(&hled1);
+	  led_do(&hled2);
+	  led_do(&hled3);
+	  led_do(&hled4);
+	  led_rgb_do(&hrgb1);
 	  gm_process_comm_do();
+
+	  app_update_timer_do();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
 
-	  //button 1 (top) tied to hled3
-	  BTN_State_t btn1_state = button_get_state(&hbtn1);
-	  //button 2 (right) tied to hled4
-	  BTN_State_t btn2_state = button_get_state(&hbtn2);
-	  //button 3 (bottom) tied to hled1
-	  BTN_State_t btn3_state = button_get_state(&hbtn3);
-	  //button 4 (left) tied to hled2
-	  BTN_State_t btn4_state = button_get_state(&hbtn4);
+//	  //button 1 (top) tied to hled3
+//	  BTN_State_t btn1_state = button_get_state(&hbtn1);
+//	  //button 2 (right) tied to hled4
+//	  BTN_State_t btn2_state = button_get_state(&hbtn2);
+//	  //button 3 (bottom) tied to hled1
+//	  BTN_State_t btn3_state = button_get_state(&hbtn3);
+//	  //button 4 (left) tied to hled2
+//	  BTN_State_t btn4_state = button_get_state(&hbtn4);
 
 //	  app_communication_test2();
 
 	  app_gameloop_do();
 
-	  if(btn1_state == BTN_SHORT_PRESS)
-	  {
-
-		  i2c_write_IT(MM_DUMMY_ADDR_4_REG, GM_DUMMY_ADDR_3_REG, 1);
-
-		  HAL_GPIO_WritePin(User_LED_1_GPIO_Port, User_LED_1_Pin, SET);
-
-		  switch(btn1_test)
-		  {
-		  case 0:
-
-			  led_set_brightness(&hled3, 10);
-
-			  btn1_test = 1;
-			  break;
-
-		  case 1:
-
-			  led_set_brightness(&hled3, 25);
-
-			  btn1_test = 2;
-			  break;
-
-		  case 2:
-
-			  led_set_brightness(&hled3, 100);
-
-			  btn1_test = 0;
-			  break;
-
-		  }
-	  }
+//	  if(btn1_state == BTN_SHORT_PRESS)
+//	  {
+//
+//		  i2c_write_IT(MM_DUMMY_ADDR_4_REG, GM_DUMMY_ADDR_3_REG, 1);
+//
+//		  HAL_GPIO_WritePin(User_LED_1_GPIO_Port, User_LED_1_Pin, SET);
+//
+//		  switch(btn1_test)
+//		  {
+//		  case 0:
+//
+//			  led_set_brightness(&hled3, 10);
+//
+//			  btn1_test = 1;
+//			  break;
+//
+//		  case 1:
+//
+//			  led_set_brightness(&hled3, 25);
+//
+//			  btn1_test = 2;
+//			  break;
+//
+//		  case 2:
+//
+//			  led_set_brightness(&hled3, 100);
+//
+//			  btn1_test = 0;
+//			  break;
+//
+//		  }
+//	  }
 //
 //	  if(btn2_state == BTN_SHORT_PRESS)
 //	  {

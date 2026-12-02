@@ -18,7 +18,11 @@ typedef enum
 	GAME_IDLE	= 0,
 	GAME_STANDBY,
 	GAME_INIT,
+	GAME_LOOP_INIT,
 	GAME_LOOP,
+	GAME_LOOP_STRIKE,
+	GAME_LOOP_COMPLETED,
+	GAME_LOOP_TIMEOUT,
 	GAME_SCORESCREEN,
 }GAME_State_t;
 
@@ -78,10 +82,35 @@ typedef struct
 /*****************************************
  * GAME MODULE DEFINES
  ****************************************/
-#define MODULE_DEV_ADDR						GAME_MODULE_1_DEV_ADDR	//TODO temp dev addr,this should be read from the resistor on the connector plate
+//#define MODULE_DEV_ADDR						GAME_MODULE_5_DEV_ADDR	//TODO temp dev addr,this should be read from the resistor on the connector plate
 
 #define SS_TIME_UNSUBSCIBED					0x00
 #define SS_TIME_SUBSCIBED					0x01
+
+
+/*****************************************
+ * TIMER DEFINES
+ ****************************************/
+#define GM_TIMER_FINISHED					0
+#define GM_TIMER_MILLISECONDS				1
+#define GM_TIMER_SECONDS					2
+#define GM_TIMER_MINUTES					3
+#define GM_TIMER_ERROR						4
+
+
+/*****************************************
+ * ADC DEFINES
+ ****************************************/
+#define ADC_DEV_ADDR_1_UPPER_LIMIT			UINT16_C(4096)
+#define ADC_DEV_ADDR_1_LOWER_LIMIT			UINT16_C(3910)
+#define ADC_DEV_ADDR_2_UPPER_LIMIT			UINT16_C(3910)
+#define ADC_DEV_ADDR_2_LOWER_LIMIT			UINT16_C(3476)
+#define ADC_DEV_ADDR_3_UPPER_LIMIT			UINT16_C(3476)
+#define ADC_DEV_ADDR_3_LOWER_LIMIT			UINT16_C(2638)
+#define ADC_DEV_ADDR_4_UPPER_LIMIT			UINT16_C(2638)
+#define ADC_DEV_ADDR_4_LOWER_LIMIT			UINT16_C(1210)
+#define ADC_DEV_ADDR_5_UPPER_LIMIT			UINT16_C(1210)
+#define ADC_DEV_ADDR_5_LOWER_LIMIT			UINT16_C(0)
 
 
 /*****************************************
@@ -97,15 +126,73 @@ typedef struct
  * FUNCTION DEFINES
  ****************************************/
 void app_gm_init(void);
+
+uint8_t app_adc_get_dev_addr(void);
+
 void gm_process_comm_do(void);
 void app_gameloop_do(void);
 void app_get_timer(void);
 void app_timer_sub(uint8_t sub);
 void app_update_timer_do(void);
-uint8_t app_get_active_status(void);
+
+void app_set_gm_timer(void);
+void app_start_gm_timer(void);
+void app_stop_gm_timer(void);
+
+/*!**********************************************************************************
+ * @fn      void app_get_gm_timer(uint8_t *minutes, uint8_t *seconds, uint16_t *milliseconds)
+ *
+ * @brief   Reads the current countdown time from the Game Module's SS_TIME registers.
+ *
+ * @param[out] minutes       Pointer to store minutes (0..255), or NULL if unused.
+ * @param[out] seconds       Pointer to store seconds (0..59), or NULL if unused.
+ * @param[out] milliseconds  Pointer to store milliseconds (0..999), or NULL if unused.
+ *
+ * @return  None.
+ ************************************************************************************/
+void app_get_gm_timer(uint8_t *minutes, uint8_t *seconds, uint16_t *milliseconds);
+
+/*!**********************************************************************************
+ * @fn      uint8_t app_get_gm_timer_status(void)
+ *
+ * @brief   Checks the remaining Game Module timer values and returns the highest
+ *          active time unit or finished status.
+ *
+ * @return  uint8_t  Timer status code:
+ *                   - GM_TIMER_MINUTES:      Minutes remaining.
+ *                   - GM_TIMER_SECONDS:      Only seconds/ms remaining.
+ *                   - GM_TIMER_MILLISECONDS: Only milliseconds remaining.
+ *                   - GM_TIMER_FINISHED:     Timer reached 00:00:000.
+ *                   - GM_TIMER_ERROR:        Error state.
+ ************************************************************************************/
+uint8_t app_get_gm_timer_status(void);
+
+void app_reset_gm_start_time(void);
+void app_reset_gm_timer(void);
+void app_get_gm_timer_digits(uint8_t digits[4]);
+
+uint8_t app_get_active_module_status(void);
 void app_gm_read_ext_rgb_led_color(void);
 uint32_t app_gm_get_ext_rgb_led_color(void);
+void app_gm_reset_ext_rgb_led(void);
 
+
+void app_gm_strike_add(void);
+void app_set_mm_module_status(void);
+uint8_t app_get_gm_strike(void);
+uint8_t app_get_gm_total_strikes(void);
+void app_gm_reset_strikes(void);
+void app_gm_reset_max_strikes(void);
+void app_set_gm_module_status_complete(void);
+
+uint8_t app_get_gm_max_strikes(void);
+
+void app_reset_gm_level(void);
+void app_reset_gm_difficulty(void);
+void app_reset_gm_subscription(void);
+
+void rng_seed(void);
+uint32_t get_random_number(uint32_t min, uint32_t max);
 
 void app_communication_test(void);
 void app_communication_test2(void);

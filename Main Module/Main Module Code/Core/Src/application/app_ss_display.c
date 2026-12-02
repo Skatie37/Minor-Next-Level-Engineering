@@ -311,3 +311,8 @@ uint8_t app_ss_display_get_mm_timer_status(void)
 
 }
 
+
+void app_ss_display_reset_mm_display_buffer(void)
+{
+	SS_reset_display_buffer();
+}

@@ -72,4 +72,6 @@ void app_ss_display_get_mm_timer(uint8_t *minutes, uint8_t *seconds, uint16_t *m
  ************************************************************************************/
 uint8_t app_ss_display_get_mm_timer_status(void);
 
+void app_ss_display_reset_mm_display_buffer(void);
+
 #endif /* INC_APPLICATION_APP_SS_DISPLAY_H_ */

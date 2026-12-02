@@ -12,6 +12,7 @@
 #include "main.h"
 #include "stdbool.h"
 #include <general_settings.h>
+#include <app_led.h>
 
 
 typedef enum
@@ -86,6 +87,15 @@ typedef struct
 
 }Game_Data_TypeDef;
 
+
+static const uint32_t ext_led_colors[] = {
+    LED_RED,
+    LED_BLUE,
+    LED_GREEN,
+    LED_YELLOW
+};
+
+#define EXT_LED_COLOR_COUNT (sizeof(ext_led_colors) / sizeof(ext_led_colors[0]))
 
 typedef struct
 {
@@ -205,6 +215,8 @@ uint16_t app_get_mm_level(void);
  ************************************************************************************/
 void app_set_gm_level(uint8_t dev_addr);
 
+
+void app_reset_mm_level(void);
 
 /*!**********************************************************************************
  * @fn      void app_set_gm_level_play(void)
@@ -353,6 +365,7 @@ void app_read_gm_module_status_all(void);
 uint8_t app_get_gm_module_status(uint8_t module_pos);
 
 uint8_t app_get_gm_module_status_complete_play(void);
+void app_reset_mm_module_status(void);
 
 /*!**********************************************************************************
  * @fn		void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos)
@@ -380,6 +393,9 @@ void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos);
  * @return  None.
  ************************************************************************************/
 void app_set_gm_difficulty_play(void);
+
+
+void app_reset_mm_difficulty(void);
 
 
 /*!**********************************************************************************
@@ -416,37 +432,22 @@ void app_set_gm_start_time(uint8_t dev_addr);
  ************************************************************************************/
 void app_set_gm_start_time_play(void);
 
-
-/*!**********************************************************************************
- * @fn      void app_set_gm_ext_rgb_led(uint8_t dev_addr)
- *
- * @brief   Transmits the Main Module's EXTERNAL_RGB_LED register data via I2C
- *          to a single Game Module.
- *
- * @param[in] dev_addr  I2C device address of the target Game Module (0x11 to 0x1B).
- *
- * @return  None.
- ************************************************************************************/
-void app_set_gm_ext_rgb_led(uint8_t dev_addr);
-
-
-/*!**********************************************************************************
- * @fn      void app_set_gm_ext_rgb_led_play(void)
- *
- * @brief   Iterates through all game module slots and sends the Main Module's
- *          EXTERNAL_RGB_LED configuration to each active module selected for the
- *          current level.
- *
- * @return  None.
- ************************************************************************************/
-void app_set_gm_ext_rgb_led_play(void);
-
-
+void app_reset_mm_start_time(void);
+void app_update_gm_timer(uint8_t dev_addr);
+void app_update_gm_timer_play(void);
+void app_reset_mm_timer(void);
 uint8_t app_get_gm_strike(uint8_t module_pos);
 uint8_t app_get_gm_strike_play(void);
 void app_set_mm_max_strikes(void);
 uint8_t app_get_mm_max_strikes(void);
 void app_set_gm_max_strikes(uint8_t pos);
 void app_set_gm_max_strikes_play(void);
+void app_set_gm_strikes(uint8_t pos);
+void app_set_gm_strikes_play(void);
+void app_mm_reset_max_strikes(void);
+void app_mm_reset_subscribtions(void);
+uint8_t get_dev_addr_from_pos(uint8_t position);
+uint8_t get_pos_from_dev_addr(uint8_t dev_addr);
+uint32_t get_random_number(uint32_t min, uint32_t max);
 
 #endif /* INC_MAIN_MODULE_H_ */
