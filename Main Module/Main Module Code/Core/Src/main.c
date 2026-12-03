@@ -31,6 +31,7 @@
 #include <main_module.h>
 #include <i2c_master.h>
 #include <st7789.h>
+#include <mm_register.h>
 
 /* USER CODE END Includes */
 
@@ -379,7 +380,10 @@ int main(void)
 	  {
 //		  pgame_data->game_state = GAME_IDLE;
 
-		  app_set_mm_game_status(GAME_IDLE);
+
+		  app_set_game_data_status(GAME_IDLE);
+		  mm_reg_set_game_status(GAME_IDLE);
+
 		  app_ss_display_show();
 	  }
 

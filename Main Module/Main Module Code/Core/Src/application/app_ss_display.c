@@ -7,14 +7,13 @@
 
 
 
-
+#include <mm_register.h>
 #include <app_ss_display.h>
 #include <main_module.h>
 #include <general_settings.h>
 #include <timer.h>
 #include <SS_display.h>
 
-extern Data_Structure_MainModule_TypeDef main_module_data;
 extern Game_Data_TypeDef game_data;
 
 
@@ -34,119 +33,66 @@ extern Game_Data_TypeDef game_data;
  ************************************************************************************/
 void app_ss_display_update_ss_timer_do(void)
 {
-	uint8_t *app_data = (uint8_t*)&main_module_data;
+	if (mm_reg_get_ss_time_status_active() != MM_SS_TIME_STATUS_ACTIVE)
+		return;
 
-	//extract timer active value from register
-	uint8_t active = app_data[MM_SS_TIME_ACT_REG] & MM_SS_TIME_ACT_MASK;
-	uint8_t minutes;
-	uint8_t seconds;
-	uint16_t milliseconds;
-
-
-	//if timer is active
-	if(timer_is_flag(T1MS))
+	if (timer_is_flag(T1MS))
 	{
+		timer_t ss_time = mm_reg_get_ss_time();
+
 		/************************************************
-		* UPDATE Seven segment display with timer data
-		*************************************************/
-		uint8_t display_active = app_data[MM_SS_TIME_DISPLAY_REG] & MM_SS_TIME_DISPLAY_MASK;
-
-		if(display_active == MM_SS_TIME_DISPLAY_ACTIVE)
+		 * UPDATE Seven segment display with timer data
+		 *************************************************/
+		if (mm_reg_get_ss_time_status_display() != 0)
 		{
-			if(active == MM_SS_TIME_ACTIVE)
+			if (app_ss_display_get_mm_timer_status() == MM_TIMER_MINUTES)
 			{
-				uint8_t m;
-				uint8_t s;
-				uint16_t ms;
-				//get time left on the display
-				app_ss_display_get_mm_timer(&m, &s, &ms);
-
-				//if the timer has minutes left
-				if(app_ss_display_get_mm_timer_status() == MM_TIMER_MINUTES)
-				{
-					uint16_t comb_time_m_s = ((uint16_t)m * 100) + s;
-					//show mm:ss on the display
-					app_ss_display_set_numbers(comb_time_m_s, 2);
-				}
-				//if the timer has seconds left
-				else if(app_ss_display_get_mm_timer_status() == MM_TIMER_SECONDS)
-				{
-					//only display the highest 2 millisecond digits
-					ms = ms /10;
-					uint16_t comb_time_s_ms = ((uint16_t)s * 100) + ms;
-					//show ss:msms on the display
-					app_ss_display_set_numbers(comb_time_s_ms, 2);
-				}
-				//if the timer has milliseconds left
-				else if(app_ss_display_get_mm_timer_status() == MM_TIMER_MILLISECONDS)
-				{
-					//only display the highest 2 millisecond digits
-					ms = ms /10;
-					uint16_t comb_time_s_ms = ((uint16_t)s * 100) + ms;
-					//show msms on the display
-					app_ss_display_set_numbers(comb_time_s_ms, 0);
-				}
+				uint16_t comb_time_m_s = ((uint16_t)ss_time.minutes * 100) + ss_time.seconds;
+				// show mm:ss on the display
+				app_ss_display_set_numbers(comb_time_m_s, 2);
+			}
+			else if (app_ss_display_get_mm_timer_status() == MM_TIMER_SECONDS)
+			{
+				uint8_t  ms_two_digits  = (uint8_t)(ss_time.milliseconds / 10);
+				uint16_t comb_time_s_ms = ((uint16_t)ss_time.seconds * 100) + ms_two_digits;
+				// show ss:msms on the display
+				app_ss_display_set_numbers(comb_time_s_ms, 2);
+			}
+			else if (app_ss_display_get_mm_timer_status() == MM_TIMER_MILLISECONDS)
+			{
+				uint8_t  ms_two_digits  = (uint8_t)(ss_time.milliseconds / 10);
+				uint16_t comb_time_s_ms = ((uint16_t)ss_time.seconds * 100) + ms_two_digits;
+				// show msms on the display
+				app_ss_display_set_numbers(comb_time_s_ms, 0);
 			}
 		}
-
 
 		/****************************************
-		* UPDATE TIMER
-		***************************************/
-		if(active == MM_SS_TIME_ACTIVE)
+		 * UPDATE TIMER
+		 ***************************************/
+		if (ss_time.milliseconds == 0 && ss_time.seconds == 0 && ss_time.minutes == 0)
 		{
-			//extract minutes from timer register
-			minutes = app_data[MM_SS_TIME_M_REG];
-			//extract seconds from timer register
-			seconds = (app_data[MM_SS_TIME_S_REG] & MM_SS_TIME_S_MASK) >> 2;
-			//extract milliseconds from timer register
-			milliseconds = ((uint16_t)(app_data[MM_SS_TIME_MS_MSB_REG] & MM_SS_TIME_MS_MSB_MASK) << 8) | app_data[MM_SS_TIME_MS_LSB_REG];
-
-			//increment timer
-			if(milliseconds == 0 && seconds == 0 && minutes == 0)
-			{
-				//timer is 0
-				return;
-			}
-			else if(milliseconds == 0 && seconds == 0)
-			{
-				minutes--;
-				seconds = 59;
-				milliseconds = 999;
-
-				//store minutes in the register
-				app_data[MM_SS_TIME_M_REG] = minutes;
-
-				//store seconds and milliseconds msb in the register
-				app_data[MM_SS_TIME_S_REG] = (seconds << 2) | (milliseconds >> 8);
-
-				//store milliseconds lsb in the register
-				app_data[MM_SS_TIME_MS_LSB_REG] = (uint8_t)milliseconds;
-
-			}
-			else if(milliseconds == 0)
-			{
-				seconds--;
-				milliseconds = 999;
-
-				//store seconds and milliseconds msb in the register
-				app_data[MM_SS_TIME_S_REG] = (seconds << 2) | (milliseconds >> 8);
-
-				//store milliseconds lsb in the register
-				app_data[MM_SS_TIME_MS_LSB_REG] = (uint8_t)milliseconds;
-
-			}
-			else
-			{
-				milliseconds--;
-
-				//store seconds and milliseconds msb in the register
-				app_data[MM_SS_TIME_S_REG] = (app_data[MM_SS_TIME_S_REG] & MM_SS_TIME_S_MASK) | (milliseconds >> 8);
-
-				//store milliseconds lsb in the register
-				app_data[MM_SS_TIME_MS_LSB_REG] = (uint8_t)milliseconds;
-			}
+			// timer is 0
+			return;
 		}
+		else if (ss_time.milliseconds == 0 && ss_time.seconds == 0)
+		{
+			ss_time.minutes--;
+			ss_time.seconds      = 59;
+			ss_time.milliseconds = 999;
+		}
+		else if (ss_time.milliseconds == 0)
+		{
+			ss_time.seconds--;
+			ss_time.milliseconds = 999;
+		}
+		else
+		{
+			ss_time.milliseconds--;
+		}
+
+		// store updated time in registers
+		mm_reg_set_ss_time(ss_time);
 	}
 }
 
@@ -160,50 +106,27 @@ void app_ss_display_set_numbers(uint16_t number, uint8_t show_dot)
 	SS_set_numbers(number, show_dot, NOFILL);
 }
 
-void app_ss_display_set_start_time(uint8_t minutes, uint8_t seconds)
-{
-	//put time in start time register
-	//put time in ss time register
-
-	//guard seconds and minutes min not bigger then 8 bits, seconds not bigger then 59
-
-	uint8_t *app_data = (uint8_t*)&main_module_data;
-
-	//set start time minutes in register
-	app_data[MM_START_TIME_M_REG] = minutes;
-	app_data[MM_START_TIME_S_REG] = seconds;
-
-	//set start time in the seven segment time display register
-	app_data[MM_SS_TIME_M_REG] = minutes;
-	app_data[MM_SS_TIME_S_REG] = seconds << 2;
-	app_data[MM_SS_TIME_MS_LSB_REG] = 0;
-
-}
-
 //resets start time back to 0 minutes and 0 seconds
 void app_ss_display_reset_start_time(void)
 {
-	app_ss_display_set_start_time(0, 0);
+	mm_reg_reset_start_time();
+	mm_reg_reset_ss_time();
 }
-
 
 void app_ss_display_display_start_time(void)
 {
-	uint8_t *app_data = (uint8_t *)&main_module_data;
-
-	uint8_t  start_m = app_data[MM_START_TIME_M_REG];
-	uint8_t  start_s = app_data[MM_START_TIME_S_REG];
+	timer_t  start_time      = mm_reg_get_start_time();
 	uint16_t comb_start_time = 0;
 
-	if (start_m == 0)
+	if (start_time.minutes == 0)
 	{
 		// Below 60s: display SS:00 (ms starts at 00)
-		comb_start_time = (uint16_t)start_s * 100U;
+		comb_start_time = (uint16_t)start_time.seconds * 100;
 	}
 	else
 	{
 		// 60s or more: display MM:SS
-		comb_start_time = ((uint16_t)start_m * 100U) + start_s;
+		comb_start_time = ((uint16_t)start_time.minutes * 100) + start_time.seconds;
 	}
 
 	app_ss_display_set_numbers(comb_start_time, 2);
@@ -213,36 +136,26 @@ void app_ss_display_display_start_time(void)
 //requires app_update_timer_do(void) to be in main()
 void app_ss_display_start_timer(void)
 {
-	uint8_t *app_data = (uint8_t*)&main_module_data;
-
-	//set active timer bit
-	app_data[MM_SS_TIME_ACT_REG] |= MM_SS_TIME_ACT_MASK;
+	mm_reg_set_ss_time_status_active(1);
 }
 
 //stops the timer
 //requires app_update_timer_do(void) to be in main()
 void app_ss_display_stop_timer(void)
 {
-	uint8_t *app_data = (uint8_t*)&main_module_data;
-
-	//clear active timer bit
-	app_data[MM_SS_TIME_ACT_REG] &= ~MM_SS_TIME_ACT_MASK;
+	mm_reg_set_ss_time_status_active(0);
 }
 
 void app_ss_display_show(void)
 {
-	uint8_t *app_data = (uint8_t*)&main_module_data;
-
-	app_data[MM_SS_TIME_DISPLAY_REG] |= MM_SS_TIME_DISPLAY_ACTIVE;
+	mm_reg_set_ss_time_status_display(1);
 
 	SS_set_display_enabled();
 }
 
 void app_ss_display_hide(void)
 {
-	uint8_t *app_data = (uint8_t*)&main_module_data;
-
-	app_data[MM_SS_TIME_DISPLAY_REG] &= ~MM_SS_TIME_DISPLAY_ACTIVE;
+	mm_reg_set_ss_time_status_display(0);
 
 	SS_set_display_disabled();
 }
@@ -260,22 +173,21 @@ void app_ss_display_hide(void)
  ************************************************************************************/
 void app_ss_display_get_mm_timer(uint8_t *minutes, uint8_t *seconds, uint16_t *milliseconds)
 {
-	uint8_t *app_data = (uint8_t *)&main_module_data;
+	timer_t ss_time = mm_reg_get_ss_time();
 
 	if (minutes != NULL)
 	{
-		*minutes = app_data[MM_SS_TIME_M_REG];
+		*minutes = ss_time.minutes;
 	}
 
 	if (seconds != NULL)
 	{
-		*seconds = (app_data[MM_SS_TIME_S_REG] >> 2);
+		*seconds = ss_time.seconds;
 	}
 
 	if (milliseconds != NULL)
 	{
-		*milliseconds = (uint16_t)app_data[MM_SS_TIME_MS_LSB_REG] |
-				(((uint16_t)(app_data[MM_SS_TIME_S_REG] & MM_SS_TIME_MS_MSB_MASK)) << 8);
+		*milliseconds = ss_time.milliseconds;
 	}
 }
 

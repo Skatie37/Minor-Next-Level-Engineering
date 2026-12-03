@@ -8,7 +8,9 @@
 #include <app_game_module.h>
 #include "general_settings.h"
 #include "app_addr_led.h"
-#include "button.h"
+#include <button.h>
+#include <gm_register.h>
+#include <game_module.h>
 
 //for testing
 #include <led.h>
@@ -103,14 +105,17 @@ void app_button_init(void)
 // (or a fallback default level if no match is found)
 const button_level_TypeDef* select_level(void)
 {
-    uint32_t ext_rgb_led_color = app_gm_get_ext_rgb_led_color();
+	led_color_t led_color = gm_reg_get_external_led_color();
+
+    uint32_t color = (led_color.red << 16) | (led_color.green << 8) | led_color.blue;
+
     uint8_t matching_indices[APP_BUTTON_TOTAL_LEVELS];
     uint8_t match_count = 0;
 
     // Collect levels that match external led color
     for (uint8_t i = 0; i < APP_BUTTON_TOTAL_LEVELS; i++)
     {
-        if (app_btn_levels[i].ext_rgb_led_color == ext_rgb_led_color)
+        if (app_btn_levels[i].ext_rgb_led_color == color)
         {
             matching_indices[match_count++] = i;
         }

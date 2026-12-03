@@ -10,6 +10,7 @@
 #include "general_settings.h"
 #include "button.h"
 #include "timer.h"
+#include <gm_register.h>
 
 //for testing
 #include <led.h>
@@ -119,9 +120,14 @@ void simonsays_init(void)
 	/*
 	 * tie external led color to a number and set it in the gamedata struct
 	 */
-	uint32_t ext_led_color = app_gm_get_ext_rgb_led_color();
+	led_color_t led_color = gm_reg_get_external_led_color();
 
-	switch(ext_led_color)
+	uint32_t color = (led_color.red << 16) | (led_color.green << 8) | led_color.blue;
+
+
+
+
+	switch(color)
 	{
 	case LED_YELLOW:
 		pgame_data->ext_led_color_num = EXT_LED_YELLOW_NUM;
@@ -297,7 +303,7 @@ GAME_State_t app_gameloop(void)
 //			break;
 		}
 
-		uint8_t strikes = app_get_gm_strike();
+		uint8_t strikes = gm_reg_get_game_status_strikes();
 
 		// Count down 10 seconds of inactivity while waiting for player input
 		if((pgame_data->sequence_stage > 1) || (strikes != 0))
@@ -352,7 +358,7 @@ GAME_State_t app_gameloop(void)
 			//read strikes from main module on button press
 
 			//update current strikes
-			pgame_data->current_strikes = app_get_gm_total_strikes();
+			pgame_data->current_strikes = gm_reg_get_game_status_strikes();
 
 			//check correct answer
 			uint8_t ext_led_num = pgame_data->ext_led_color_num;

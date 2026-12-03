@@ -149,34 +149,20 @@ void mm_process_comm_do(void);
 void app_mm_scan_modules(void);
 //uint8_t mm_handle_int_data(Game_Data_TypeDef *pgame_data);
 
-/*!**********************************************************************************
- * @fn      uint16_t app_get_conn_modules_mask(void)
- *
- * @brief   Reads and returns the 16-bit bitmask of currently connected game modules.
- *
- * @param   None
- *
- * @note    Extracts the LSB and masked MSB registers from main_module_data and
- *          combines them into a single 16-bit bitmask, where bits 0 to 10 (from
- *          LSB to MSB) represent the connection state of game modules 1 to 11.
- *
- * @return  uint16_t  16-bit bitmask of connected modules (game modules 1–11 mapped from LSB to MSB).
- ************************************************************************************/
-uint16_t app_get_conn_modules_mask(void);
+
 void app_gameloop_do(void);
 void app_update_data_do(void);
 
 /*!**********************************************************************************
- * @fn      void app_set_mm_game_status(GAME_State_t state)
+ * @fn      void app_set_game_data_status(GAME_State_t state)
  *
- * @brief   Updates the current game state in both the Main Module's data structure
- *          (GAME_STATUS register) and the game_data struct.
+ * @brief   Updates the current game state in the game_data struct.
  *
  * @param[in] state  The new GAME_State_t value to set.
  *
  * @return  None.
  ************************************************************************************/
-void app_set_mm_game_status(GAME_State_t state);
+void app_set_game_data_status(GAME_State_t state);
 
 
 /*!**********************************************************************************
@@ -191,32 +177,9 @@ void app_set_mm_game_status(GAME_State_t state);
  ************************************************************************************/
 void app_set_mm_level(uint16_t level);
 
-
-/*!**********************************************************************************
- * @fn      uint16_t app_get_mm_level(void)
- *
- * @brief   Reads and reconstructs the 16-bit level value from the Main Module's
- *          level registers (LSB and MSB).
- *
- * @return  The current 16-bit level value stored in the Main Module registers.
- ************************************************************************************/
-uint16_t app_get_mm_level(void);
-
-
-/*!**********************************************************************************
- * @fn      void app_set_gm_level(uint8_t dev_addr)
- *
- * @brief   Transmits the Main Module's selected level (LSB and MSB) via I2C
- *          to a single Game Module.
- *
- * @param[in] dev_addr  I2C device address of the target Game Module (0x11 to 0x1B).
- *
- * @return  None.
- ************************************************************************************/
-void app_set_gm_level(uint8_t dev_addr);
-
-
 void app_reset_mm_level(void);
+
+
 
 /*!**********************************************************************************
  * @fn      void app_set_gm_level_play(void)
@@ -228,22 +191,6 @@ void app_reset_mm_level(void);
  ************************************************************************************/
 void app_set_gm_level_play(void);
 
-
-/*!**********************************************************************************
- * @fn      void app_read_game_module_id(uint8_t dev_address)
- *
- * @brief   Reads the game ID from a connected game module over I2C and stores it
- *          in the main module register map.
- *
- * @param   dev_address  I2C slave address of the target game module (0x11 to 0x1B for modules 1–11).
- *
- * @note    Validates the device address, calculates the corresponding LSB/MSB register
- *          offset in main_module_data (0x11 to 0x26), and reads GM_GAME_ID_SIZE bytes
- *          from the module's GM_GAME_ID_REG register. Invalid addresses are ignored.
- *
- * @return  None
- ************************************************************************************/
-void app_read_game_module_id(uint8_t dev_address);
 
 /*!**********************************************************************************
  * @fn      void app_set_3v3_pwr_rail(uint8_t dev_address)
@@ -317,72 +264,11 @@ void app_reset_3v3_pwr_rail(uint8_t dev_address);
  ************************************************************************************/
 void app_reset_5v_pwr_rail(uint8_t dev_address);
 
-void app_read_game_module_id(uint8_t dev_address);
-void app_read_game_module_id_all(void);
-uint16_t app_get_game_module_id(uint8_t dev_address);
-
-
-
-/*!**********************************************************************************
- * @fn		void app_set_gm_module_status(GAME_STATUS_t status, uint8_t module_pos)
- *
- * @brief	application function that sets the module status (active, not active)
- * 			for a specific module position (1-11)
- *
- * @note
- *
- * @param	status		: GAME_END = inactive (end game)
- * 					  	  GAME_START = active (start game)
- * @param	module_pos	: the physical position of the game module (1-11)
- *
- * @return 	NULL
- *
- ************************************************************************************/
-void app_set_gm_module_status(GAME_STATUS_t status, uint8_t module_pos);
-
 
 void app_set_gm_module_status_play(GAME_STATUS_t status);
 
 
-/*!**********************************************************************************
- * @fn		void app_set_gm_module_status_all(GAME_STATUS_t status)
- *
- * @brief	application function that sets the module status (active, not active)
- * 			for all connected game modules.
- *
- * @note
- *
- * @param	status		: GAME_END = inactive (end game)
- * 					  	  GAME_START = active (start game)
- *
- * @return 	NULL
- *
- ************************************************************************************/
-void app_set_gm_module_status_all(GAME_STATUS_t status);
-
-void app_read_gm_module_status(uint8_t module_pos);
-void app_read_gm_module_status_all(void);
-uint8_t app_get_gm_module_status(uint8_t module_pos);
-
 uint8_t app_get_gm_module_status_complete_play(void);
-void app_reset_mm_module_status(void);
-
-/*!**********************************************************************************
- * @fn		void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos)
- *
- * @brief	application function that sets the game module difficulty
- *
- * @note
- *
- * @param	difficulty	: difficulty of the game module as a 16bit value 0-65535
- *
- * @param	module_pos	: the physical position of the game module (1-11)
- *
- * @return 	NULL
- *
- ************************************************************************************/
-void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos);
-
 
 /*!**********************************************************************************
  * @fn      void app_set_gm_difficulty_play(void)
@@ -393,9 +279,6 @@ void app_set_gm_difficulty(uint16_t difficulty ,uint8_t module_pos);
  * @return  None.
  ************************************************************************************/
 void app_set_gm_difficulty_play(void);
-
-
-void app_reset_mm_difficulty(void);
 
 
 /*!**********************************************************************************
@@ -409,18 +292,6 @@ void app_reset_mm_difficulty(void);
 void app_set_mm_start_time(void);
 
 
-/*!**********************************************************************************
- * @fn      void app_set_gm_start_time(uint8_t dev_addr)
- *
- * @brief   Transmits the Main Module's START_TIME registers (minutes and seconds)
- *          via I2C to a single Game Module.
- *
- * @param[in] dev_addr  I2C device address of the target Game Module (0x11 to 0x1B).
- *
- * @return  None.
- ************************************************************************************/
-void app_set_gm_start_time(uint8_t dev_addr);
-
 
 /*!**********************************************************************************
  * @fn      void app_set_gm_start_time_play(void)
@@ -432,21 +303,13 @@ void app_set_gm_start_time(uint8_t dev_addr);
  ************************************************************************************/
 void app_set_gm_start_time_play(void);
 
-void app_reset_mm_start_time(void);
-void app_update_gm_timer(uint8_t dev_addr);
 void app_update_gm_timer_play(void);
-void app_reset_mm_timer(void);
-uint8_t app_get_gm_strike(uint8_t module_pos);
 uint8_t app_get_gm_strike_play(void);
 void app_set_mm_max_strikes(void);
 uint8_t app_get_mm_max_strikes(void);
-void app_set_gm_max_strikes(uint8_t pos);
 void app_set_gm_max_strikes_play(void);
-void app_set_gm_strikes(uint8_t pos);
 void app_set_gm_strikes_play(void);
 void app_mm_reset_max_strikes(void);
-void app_mm_reset_subscribtions(void);
-uint8_t get_dev_addr_from_pos(uint8_t position);
 uint8_t get_pos_from_dev_addr(uint8_t dev_addr);
 uint32_t get_random_number(uint32_t min, uint32_t max);
 

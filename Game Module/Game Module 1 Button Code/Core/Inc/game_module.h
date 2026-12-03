@@ -131,26 +131,10 @@ uint8_t app_adc_get_dev_addr(void);
 
 void gm_process_comm_do(void);
 void app_gameloop_do(void);
-void app_get_timer(void);
-void app_timer_sub(uint8_t sub);
 void app_update_timer_do(void);
 
-void app_set_gm_timer(void);
 void app_start_gm_timer(void);
 void app_stop_gm_timer(void);
-
-/*!**********************************************************************************
- * @fn      void app_get_gm_timer(uint8_t *minutes, uint8_t *seconds, uint16_t *milliseconds)
- *
- * @brief   Reads the current countdown time from the Game Module's SS_TIME registers.
- *
- * @param[out] minutes       Pointer to store minutes (0..255), or NULL if unused.
- * @param[out] seconds       Pointer to store seconds (0..59), or NULL if unused.
- * @param[out] milliseconds  Pointer to store milliseconds (0..999), or NULL if unused.
- *
- * @return  None.
- ************************************************************************************/
-void app_get_gm_timer(uint8_t *minutes, uint8_t *seconds, uint16_t *milliseconds);
 
 /*!**********************************************************************************
  * @fn      uint8_t app_get_gm_timer_status(void)
@@ -167,34 +151,14 @@ void app_get_gm_timer(uint8_t *minutes, uint8_t *seconds, uint16_t *milliseconds
  ************************************************************************************/
 uint8_t app_get_gm_timer_status(void);
 
-void app_reset_gm_start_time(void);
-void app_reset_gm_timer(void);
 void app_get_gm_timer_digits(uint8_t digits[4]);
 
-uint8_t app_get_active_module_status(void);
 void app_gm_read_ext_rgb_led_color(void);
-uint32_t app_gm_get_ext_rgb_led_color(void);
-void app_gm_reset_ext_rgb_led(void);
-
 
 void app_gm_strike_add(void);
-void app_set_mm_module_status(void);
-uint8_t app_get_gm_strike(void);
-uint8_t app_get_gm_total_strikes(void);
-void app_gm_reset_strikes(void);
-void app_gm_reset_max_strikes(void);
-void app_set_gm_module_status_complete(void);
-
-uint8_t app_get_gm_max_strikes(void);
-
-void app_reset_gm_level(void);
-void app_reset_gm_difficulty(void);
-void app_reset_gm_subscription(void);
 
 void rng_seed(void);
 uint32_t get_random_number(uint32_t min, uint32_t max);
 
-void app_communication_test(void);
-void app_communication_test2(void);
 
 #endif /* INC_SPEL_MODULE_H_ */
