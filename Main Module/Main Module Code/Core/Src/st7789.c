@@ -394,8 +394,7 @@ void ST7789_Test(void)
 {
 	ST7789_Fill_Color(WHITE);
 	HAL_Delay(500);
-//	ST7789_WriteString(10, 20, "Koffietijd!", Font_16x26, RED, WHITE);
-	ST7789_WriteString(10, 60, "Hello Steve!", Font_11x18, BLUE, WHITE);
-	ST7789_WriteString(10, 90, "240x320 Sharp!", Font_7x10, GREEN, BLACK);
+//	ST7789_WriteString(10, 60, "Hello Steve!", Font_11x18, BLUE, WHITE);
+//	ST7789_WriteString(10, 90, "240x320 Sharp!", Font_7x10, GREEN, BLACK);
 	HAL_Delay(1500);
 }

@@ -96,45 +96,6 @@ static void MX_TIM1_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-void ADC_Configure_Channels(void)
-{
-    ADC_ChannelConfTypeDef sConfig = {0};
-
-    sConfig.Rank = ADC_RANK_CHANNEL_NUMBER;
-    sConfig.SamplingTime = ADC_SAMPLETIME_239CYCLES_5;
-
-    // Channel IN3
-    sConfig.Channel = ADC_CHANNEL_0;
-    HAL_ADC_ConfigChannel(&hadc, &sConfig);
-
-    // Channel IN4
-    sConfig.Channel = ADC_CHANNEL_1;
-    HAL_ADC_ConfigChannel(&hadc, &sConfig);
-
-    // Channel IN3
-    sConfig.Channel = ADC_CHANNEL_2;
-    HAL_ADC_ConfigChannel(&hadc, &sConfig);
-
-    // Channel IN3
-    sConfig.Channel = ADC_CHANNEL_3;
-    HAL_ADC_ConfigChannel(&hadc, &sConfig);
-
-    // Channel IN4
-    sConfig.Channel = ADC_CHANNEL_4;
-    HAL_ADC_ConfigChannel(&hadc, &sConfig);
-
-    // Channel IN7
-    sConfig.Channel = ADC_CHANNEL_6;
-    HAL_ADC_ConfigChannel(&hadc, &sConfig);
-
-    // Channel IN5
-    sConfig.Channel = ADC_CHANNEL_5;
-    HAL_ADC_ConfigChannel(&hadc, &sConfig);
-
-    // Channel IN7
-    sConfig.Channel = ADC_CHANNEL_7;
-    HAL_ADC_ConfigChannel(&hadc, &sConfig);
-}
 
 uint16_t ADC_IN0_Value;
 uint16_t ADC_IN1_Value;
@@ -142,71 +103,56 @@ uint16_t ADC_IN2_Value;
 uint16_t ADC_IN3_Value;
 uint16_t ADC_IN4_Value;
 uint16_t ADC_IN5_Value;
+uint16_t ADC_IN6_Value;
 uint16_t ADC_IN7_Value;
 uint16_t ADC_IN8_Value;
 
+void ADC_Configure_Channels(void)
+{
+    ADC_ChannelConfTypeDef sConfig = {0};
+
+    sConfig.Rank = ADC_RANK_CHANNEL_NUMBER;
+    sConfig.SamplingTime = ADC_SAMPLETIME_239CYCLES_5;
+
+    // PA3 - ADC_Potmeter_1
+    sConfig.Channel = ADC_CHANNEL_3;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // PA4 - ADC_Potmeter_2
+    sConfig.Channel = ADC_CHANNEL_4;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // PA5 - ADC_Potmeter_3
+    sConfig.Channel = ADC_CHANNEL_5;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+
+    // PA7 - ADC_POS
+    sConfig.Channel = ADC_CHANNEL_7;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
+}
+
 HAL_StatusTypeDef ADC_Read_All(void)
 {
-    if (HAL_ADC_Start(&hadc) != HAL_OK)
-        return HAL_ERROR;
+    uint16_t *results[4] = { &ADC_IN3_Value, &ADC_IN4_Value, &ADC_IN5_Value, &ADC_IN7_Value };
 
-    // IN3
-    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
-        goto error;
+    for (uint8_t i = 0; i < 4; i++)
+    {
+        if (HAL_ADC_Start(&hadc) != HAL_OK)
+            goto error;
 
-    ADC_IN0_Value = HAL_ADC_GetValue(&hadc);
+        if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
+            goto error;
 
-    // IN3
-    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
-        goto error;
-
-    ADC_IN1_Value = HAL_ADC_GetValue(&hadc);
-
-    // IN3
-    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
-        goto error;
-
-    ADC_IN2_Value = HAL_ADC_GetValue(&hadc);
-
-    // IN3
-    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
-        goto error;
-
-    ADC_IN3_Value = HAL_ADC_GetValue(&hadc);
-
-    // IN4
-    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
-        goto error;
-
-    ADC_IN4_Value = HAL_ADC_GetValue(&hadc);
-
-    // IN5
-    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
-        goto error;
-
-    ADC_IN5_Value = HAL_ADC_GetValue(&hadc);
-
-    // IN7
-    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
-        goto error;
-
-    ADC_IN7_Value = HAL_ADC_GetValue(&hadc);
-
-    // IN3
-    if (HAL_ADC_PollForConversion(&hadc, 10) != HAL_OK)
-        goto error;
-
-    ADC_IN8_Value = HAL_ADC_GetValue(&hadc);
+        *results[i] = HAL_ADC_GetValue(&hadc);
+    }
 
     HAL_ADC_Stop(&hadc);
-
     return HAL_OK;
 
 error:
     HAL_ADC_Stop(&hadc);
     return HAL_TIMEOUT;
 }
-
 /* USER CODE END 0 */
 
 /**
@@ -243,27 +189,37 @@ int main(void)
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
 
-	HAL_ADCEx_Calibration_Start(&hadc);
+//	HAL_ADCEx_Calibration_Start(&hadc);
 
 	ADC_Configure_Channels();
 
   // After MX_GPIO_Init() and MX_SPI1_Init()
 
-  GPIO_InitTypeDef GPIO_InitStruct = {0};
+//  GPIO_InitTypeDef GPIO_InitStruct = {0};
+//
+//  GPIO_InitStruct.Pin = GPIO_PIN_5;
+//  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+//  GPIO_InitStruct.Pull = GPIO_NOPULL;
+//  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+//
+//  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  GPIO_InitStruct.Pin = GPIO_PIN_5;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
 
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+//  HAL_GPIO_WritePin(ADDR_LED_LS_GPIO_Port, ADDR_LED_LS_Pin, SET);
 
   pwm_init(&htim1);
   timer_init();
   addr_led_init();
   led_rgb_init(&hrgb1, &htim1, TIM_CHANNEL_1, TIM_CHANNEL_3, TIM_CHANNEL_2);
   button_init(&hbtn1, EXTI_Button_GPIO_Port, EXTI_Button_Pin);
-  app_gm_init();
+//  app_gm_init();
+
+
+
+  led_rgb_set_color(&hrgb1, LED_WHITE, 20);
+//  addr_led_set_color_all(LED_WHITE, 20);
+
+
 
 //  led_rgb_set_color(&hrgb1, LED_BLUE, 20);
 
@@ -279,13 +235,13 @@ int main(void)
 	  timer_do();
 	  addr_led_do();
 	  button_do();
-	  gm_process_comm_do();
+//	  gm_process_comm_do();
 
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
 
-	  app_gameloop_do();
+//	  app_gameloop_do();
 
 //	  app_communication_test2();
 //
@@ -314,6 +270,10 @@ int main(void)
 		  addr_led_set_color(2, val3, 100);
 
 		  addr_led_set_color(3, val4, 100);
+		  addr_led_set_color(4, val4, 100);
+		  addr_led_set_color(5, val4, 100);
+		  addr_led_set_color(6, val4, 100);
+		  addr_led_set_color(7, val4, 100);
 
 
 
@@ -324,7 +284,7 @@ int main(void)
 	  if(btn1_state == BTN_SHORT_PRESS)
 	  {
 
-		  i2c_write_IT(MM_DUMMY_ADDR_4_REG, GM_DUMMY_ADDR_3_REG, 1);
+//		  i2c_write_IT(MM_DUMMY_ADDR_4_REG, GM_DUMMY_ADDR_3_REG, 1);
 
 		  HAL_GPIO_TogglePin(User_LED_1_GPIO_Port, User_LED_1_Pin);
 
@@ -374,11 +334,11 @@ int main(void)
 
 		  }
 	  }
-
-	  if(btn1_state == BTN_LONG_PRESS)
-	  {
-		  addr_led_set_color_all(BLACK, 100);
-	  }
+//
+//	  if(btn1_state == BTN_LONG_PRESS)
+//	  {
+//		  addr_led_set_color_all(BLACK, 100);
+//	  }
 
 //	  if(timer_is_flag(T1S))
 //	  {
@@ -488,7 +448,7 @@ static void MX_ADC_Init(void)
   hadc.Init.LowPowerAutoWait = DISABLE;
   hadc.Init.LowPowerAutoPowerOff = DISABLE;
   hadc.Init.ContinuousConvMode = DISABLE;
-  hadc.Init.DiscontinuousConvMode = DISABLE;
+  hadc.Init.DiscontinuousConvMode = ENABLE;
   hadc.Init.ExternalTrigConv = ADC_SOFTWARE_START;
   hadc.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
   hadc.Init.DMAContinuousRequests = DISABLE;

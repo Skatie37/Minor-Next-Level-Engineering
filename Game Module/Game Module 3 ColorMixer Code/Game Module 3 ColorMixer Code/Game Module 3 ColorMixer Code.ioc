@@ -1,8 +1,9 @@
 #MicroXplorer Configuration settings - do not modify
 ADC.ContinuousConvMode=DISABLE
 ADC.DataAlign=ADC_DATAALIGN_RIGHT
+ADC.DiscontinuousConvMode=ENABLE
 ADC.EOCSelection=ADC_EOC_SINGLE_CONV
-ADC.IPParameters=ContinuousConvMode,EOCSelection,DataAlign,SamplingTime
+ADC.IPParameters=ContinuousConvMode,EOCSelection,DataAlign,SamplingTime,DiscontinuousConvMode
 ADC.SamplingTime=ADC_SAMPLETIME_239CYCLES_5
 CAD.formats=
 CAD.pinconfig=

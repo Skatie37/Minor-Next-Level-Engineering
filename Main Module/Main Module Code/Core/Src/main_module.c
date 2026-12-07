@@ -56,11 +56,11 @@ extern I2C_HandleTypeDef hi2c1;
 Level_TypeDef levels[6] =
 {
 	{{0}},
-    {{0,10}, 3, 1, {MODULE_ID_MAZE}, {1}, 1, 1}, // Level 1
-    {{5,0}, 3, 2, {MODULE_ID_BUTTON, MODULE_ID_MAZE},	{1,1}, 1, 1}, // Level 2
-    {{5,0}, 3, 3, {MODULE_ID_BUTTON, MODULE_ID_BUTTON, MODULE_ID_MAZE},{1,1,1}, 1, 1}, // Level 3
-    {{5,0}, 3, 4, {MODULE_ID_BUTTON, MODULE_ID_BUTTON, MODULE_ID_MAZE, MODULE_ID_SIMONSAYS},	{1,1,1,1}, 1, 1}, // Level 4
-    {{5,0}, 3, 5, {MODULE_ID_BUTTON, MODULE_ID_BUTTON, MODULE_ID_MAZE, MODULE_ID_SIMONSAYS, MODULE_ID_COLORMIXER},	{1,1,1,1,1}, 1, 1} // Level 5
+    {{3,0}, 3, 1, {MODULE_ID_MAZE}, {1}, 1, 1}, // Level 1
+    {{3,0}, 3, 2, {MODULE_ID_BUTTON, MODULE_ID_MAZE},	{1,1}, 1, 1}, // Level 2
+    {{3,0}, 3, 3, {MODULE_ID_BUTTON, MODULE_ID_BUTTON, MODULE_ID_MAZE},{1,1,1}, 1, 1}, // Level 3
+    {{3,0}, 3, 4, {MODULE_ID_BUTTON, MODULE_ID_BUTTON, MODULE_ID_MAZE, MODULE_ID_SIMONSAYS},	{1,1,1,1}, 1, 1}, // Level 4
+    {{2,0}, 3, 5, {MODULE_ID_BUTTON, MODULE_ID_BUTTON, MODULE_ID_MAZE, MODULE_ID_SIMONSAYS, MODULE_ID_COLORMIXER},	{1,1,1,1,1}, 1, 1} // Level 5
 
 };
 
@@ -68,10 +68,30 @@ Level_TypeDef levels[6] =
 /*****************************************
  * LOCAL FUNCTION DEFINES
  ****************************************/
-static bool map_level_modules(Level_TypeDef *active_level, uint8_t connected_modules[MAX_GAME_MODULES], uint16_t missing_modules[MAX_GAME_MODULES], uint8_t *missing_count);
+static bool map_level_modules(const Level_TypeDef *level_template,
+                              Level_TypeDef *mapped_level,
+                              const uint8_t connected_modules[MAX_GAME_MODULES],
+                              uint16_t missing_modules[MAX_GAME_MODULES],
+                              uint8_t *missing_count);
 static uint8_t get_dev_addr_from_mod_index(uint8_t module_index);
 static void rng_seed(void);
+void setup_exti(uint8_t en);
 
+
+void setup_exti(uint8_t en)
+{
+
+	// Example: Pin 5 (e.g., PA5, PB5, PC5)
+	EXTI->IMR &= ~EXTI_INT1_Pin;   // Disable interrupt
+	EXTI->IMR &= ~EXTI_INT2_Pin;
+	EXTI->IMR &= ~EXTI_INT3_Pin;
+	EXTI->IMR &= ~EXTI_INT4_Pin;
+	EXTI->IMR &= ~EXTI_INT5_Pin;
+
+//	// Re-enable later:
+//	__HAL_GPIO_EXTI_CLEAR_IT(GPIO_PIN_5); // Optional: clear any missed edges while disabled
+//	EXTI->IMR |= GPIO_PIN_5;              // Re-enable interrupt for pin 5
+}
 
 
 void app_mm_init(void)
@@ -217,6 +237,8 @@ void app_gameloop_do(void)
 
 	    		mm_reg_set_max_strikes(pgame_data->level.max_strikes);
 
+	    		//TODO TEST DISABLE EXTI FUNCTION
+	    		setup_exti(1);
 
 	    		app_set_game_data_status(GAME_INIT_LEVEL_SETUP);
 	    		mm_reg_set_game_status(GAME_INIT_LEVEL_SETUP);
@@ -346,8 +368,13 @@ void app_gameloop_do(void)
 
 			uint16_t missing_modules[MAX_GAME_MODULES] = {0};
 			uint8_t missing_count = 0;
+			uint16_t active_lvl_num = mm_reg_get_level(); // Or store selected_level in game_data
 
-			uint8_t error = map_level_modules(&pgame_data->level, pgame_data->connected_modules, missing_modules, &missing_count);
+			bool error = map_level_modules(&levels[active_lvl_num],
+			                               &pgame_data->level,
+			                               pgame_data->connected_modules,
+			                               missing_modules,
+			                               &missing_count);
 
 			//update
 
@@ -440,6 +467,14 @@ void app_gameloop_do(void)
 	    		//send game start signal to modules currently in play
 	    		app_set_gm_module_status_play(GAME_STATUS_START);
 
+
+	    		//set lives
+	    		ST7789_DrawCircle(80*1, 120, 26, RED);
+	    		ST7789_DrawCircle(80*2, 120, 26, RED);
+	    		ST7789_DrawCircle(80*3, 120, 26, RED);
+
+
+	    		ST7789_WriteString(100, 50, "Fouten", Font_16x26, RED, BLACK);
 			}
 
 	        break;
@@ -458,18 +493,18 @@ void app_gameloop_do(void)
 	    	{
 	    		if(strikes == 1)
 	    		{
-	    			ST7789_DrawFilledCircle(50, 50, 25, RED);
+	    			ST7789_DrawFilledCircle(80, 120, 25, RED);
 	    		}
 	    		if(strikes == 2)
 				{
-	    			ST7789_DrawFilledCircle(50, 50, 25, RED);
-					ST7789_DrawFilledCircle(100, 50, 25, RED);
+	    			ST7789_DrawFilledCircle(80, 120, 25, RED);
+					ST7789_DrawFilledCircle(80*2, 120, 25, RED);
 				}
 	    		if(strikes == 3)
 				{
-	    			ST7789_DrawFilledCircle(50, 50, 25, RED);
-	    			ST7789_DrawFilledCircle(100, 50, 25, RED);
-					ST7789_DrawFilledCircle(150, 50, 25, RED);
+	    			ST7789_DrawFilledCircle(80, 120, 25, RED);
+	    			ST7789_DrawFilledCircle(80*2, 120, 25, RED);
+					ST7789_DrawFilledCircle(80*3, 120, 25, RED);
 				}
 	    		new_strikes = strikes;
 	    	}
@@ -1057,24 +1092,25 @@ static uint8_t get_dev_addr_from_mod_index(uint8_t module_index)
  *
  * @return  false if all required modules are connected and mapped; true if one or more are missing.
  ************************************************************************************/
-static bool map_level_modules(Level_TypeDef *active_level,
-                           uint8_t connected_modules[MAX_GAME_MODULES],
-                           uint16_t missing_modules[MAX_GAME_MODULES],
-                           uint8_t *missing_count)
+static bool map_level_modules(const Level_TypeDef *level_template,
+                              Level_TypeDef *mapped_level,
+                              const uint8_t connected_modules[MAX_GAME_MODULES],
+                              uint16_t missing_modules[MAX_GAME_MODULES],
+                              uint8_t *missing_count)
 {
     uint16_t reordered_ids[MAX_GAME_MODULES] = {0};
     uint16_t reordered_diff[MAX_GAME_MODULES] = {0};
     bool slot_claimed[MAX_GAME_MODULES] = {false};
     uint8_t miss_idx = 0;
 
-   // loop through all modules required by the selected level (amount of modules, stored in active_level->game_module_count)
-    for (uint8_t req_idx = 0; req_idx < active_level->game_module_count; req_idx++)
+    // Always read required modules from the unmodified level_template
+    for (uint8_t req_idx = 0; req_idx < level_template->game_module_count; req_idx++)
     {
-        uint16_t target_id = active_level->game_module_ID[req_idx];
+        uint16_t target_id = level_template->game_module_ID[req_idx];
         uint8_t matching_slots[MAX_GAME_MODULES];
         uint8_t match_count = 0;
 
-        // Loop through all physical slots (0-10) to see if a connected module (unclaimed) matches the required module ID.
+        // Find all unclaimed physical slots (0..MAX_GAME_MODULES-1) with a matching connected module
         for (uint8_t slot = 0; slot < MAX_GAME_MODULES; slot++)
         {
             uint16_t connected_id = (uint16_t)connected_modules[slot];
@@ -1085,7 +1121,6 @@ static bool map_level_modules(Level_TypeDef *active_level,
             }
         }
 
-        // store missing modules in the missing_modules array
         if (match_count == 0)
         {
             if (missing_modules != NULL)
@@ -1096,21 +1131,19 @@ static bool map_level_modules(Level_TypeDef *active_level,
             continue;
         }
 
-        // Pick a random module (in case of duplicate modules plugged in, otherwise take the first match)
-        uint8_t chosen_idx = (match_count > 1) ? (uint8_t)get_random_number(0, match_count - 1) : 0;
+        // Pick a random slot if multiple identical modules are plugged in
+        uint8_t chosen_idx  = (match_count > 1) ? (uint8_t)get_random_number(0, match_count - 1) : 0;
         uint8_t chosen_slot = matching_slots[chosen_idx];
 
-        // Assign module ID and difficulty to that physical slot and mark it claimed
         reordered_ids[chosen_slot]  = target_id;
-        reordered_diff[chosen_slot] = active_level->game_module_difficulty[req_idx];
+        reordered_diff[chosen_slot] = level_template->game_module_difficulty[req_idx];
         slot_claimed[chosen_slot]   = true;
     }
 
-    // store the mapped positions so the caller knows which slots are already valid
-    memcpy(active_level->game_module_ID, reordered_ids, sizeof(reordered_ids));
-    memcpy(active_level->game_module_difficulty, reordered_diff, sizeof(reordered_diff));
+    // Write the physical slot mapping into mapped_level (pgame_data->level)
+    memcpy(mapped_level->game_module_ID, reordered_ids, sizeof(reordered_ids));
+    memcpy(mapped_level->game_module_difficulty, reordered_diff, sizeof(reordered_diff));
 
-    // update missing module counter
     if (missing_count != NULL)
     {
         *missing_count = miss_idx;

@@ -252,7 +252,7 @@ int main(void)
 
   app_ss_display_set_numbers(0,0);
 
-  HAL_GPIO_WritePin(User_LED_2_GPIO_Port, User_LED_2_Pin, SET);
+//  HAL_GPIO_WritePin(User_LED_2_GPIO_Port, User_LED_2_Pin, SET);
 
   ST7789_Init();
 
